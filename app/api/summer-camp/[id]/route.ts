@@ -59,6 +59,8 @@ export async function GET (request: NextRequest, context: RouteContext) {
 
 export async function DELETE(request: NextRequest, context: RouteContext) {
   try {
+    await requireAdmin(request);
+
     const { id } = await context.params;
 
     if (!id) {
@@ -100,6 +102,9 @@ export async function DELETE(request: NextRequest, context: RouteContext) {
       { status: 200 },
     );
   } catch (error) {
+    if (error instanceof AuthError) {
+      return NextResponse.json({ error: error.message }, { status: 401 });
+    }
     console.log("delete summer camp error", error);
     return NextResponse.json(
       {

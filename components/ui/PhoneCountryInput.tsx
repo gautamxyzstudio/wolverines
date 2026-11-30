@@ -175,6 +175,9 @@ interface PhoneCountryInputProps {
   defaultCountryCode?: string;
   placeholder?: string;
   required?: boolean;
+  containerClassName?: string;
+  buttonClassName?: string;
+  inputClassName?: string;
 }
 
 export default function PhoneCountryInput({
@@ -185,6 +188,9 @@ export default function PhoneCountryInput({
   defaultCountryCode = "CA",
   placeholder,
   required = false,
+  containerClassName = "",
+  buttonClassName = "",
+  inputClassName = "",
 }: PhoneCountryInputProps) {
   const [internalCountry, setInternalCountry] = useState<CountryItem>(() => {
     return (
@@ -310,12 +316,19 @@ export default function PhoneCountryInput({
   return (
     <div className="relative w-full" ref={dropdownRef}>
       {/* Phone input container matching user screenshot */}
-      <div className="relative flex items-center rounded border border-neutral-300 bg-white focus-within:border-neutral-500 transition">
+      <div
+        className={`relative flex items-center bg-white transition ${
+          containerClassName ||
+          "rounded border border-neutral-300 focus-within:border-neutral-500"
+        }`}
+      >
         {/* Country Flag + Arrow + Dial code button */}
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-1.5 px-3 py-2 hover:bg-neutral-50 border-r border-neutral-200 text-sm text-neutral-800 select-none cursor-pointer transition shrink-0"
+          className={`flex items-center gap-1.5 px-3 hover:bg-neutral-50 border-r border-neutral-200 text-sm text-neutral-800 select-none cursor-pointer transition shrink-0 ${
+            buttonClassName || "py-2 rounded-l"
+          }`}
         >
           {/* Real colorful country flag image */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -346,7 +359,9 @@ export default function PhoneCountryInput({
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
           onPaste={handlePaste}
-          className="w-full px-3.5 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 bg-transparent focus:outline-none font-mono tracking-wide"
+          className={`w-full px-3.5 text-sm text-neutral-900 placeholder:text-neutral-400 bg-transparent focus:outline-none font-mono tracking-wide ${
+            inputClassName || "py-2"
+          }`}
         />
       </div>
 

@@ -103,11 +103,31 @@ export async function DELETE(request: NextRequest) {
   try {
     await requireAdmin(request);
 
-    const { searchParams } = new URL(request.url);
-    const id = searchParams.get("id");
-    const type = searchParams.get("type"); // "pending" | "confirmed"
+    let ids: string[] = [];
+    let type = "";
 
-    if (!id) {
+    const { searchParams } = new URL(request.url);
+    const queryId = searchParams.get("id");
+    const queryIds = searchParams.get("ids");
+    type = searchParams.get("type") || "";
+
+    if (queryIds) {
+      ids = queryIds.split(",").map((s) => s.trim()).filter(Boolean);
+    } else if (queryId) {
+      ids = [queryId];
+    } else {
+      try {
+        const body = await request.json();
+        if (Array.isArray(body.ids)) {
+          ids = body.ids.filter(Boolean);
+        } else if (body.id) {
+          ids = [body.id];
+        }
+        if (body.type) type = body.type;
+      } catch {}
+    }
+
+    if (ids.length === 0) {
       return NextResponse.json(
         { success: false, message: "Registration ID is required" },
         { status: 400 },
@@ -115,19 +135,36 @@ export async function DELETE(request: NextRequest) {
     }
 
     if (type === "pending") {
-      await prisma.pendingYearEndRegistration.delete({
-        where: { id },
+      await prisma.pendingYearEndRegistration.deleteMany({
+        where: {
+          OR: [{ id: { in: ids } }, { registrationId: { in: ids } }],
+        },
+      });
+    } else if (type === "confirmed") {
+      await prisma.yearEndRegistration.deleteMany({
+        where: {
+          OR: [{ id: { in: ids } }, { registrationId: { in: ids } }],
+        },
       });
     } else {
-      await prisma.yearEndRegistration.delete({
-        where: { id },
-      });
+      await Promise.all([
+        prisma.pendingYearEndRegistration.deleteMany({
+          where: {
+            OR: [{ id: { in: ids } }, { registrationId: { in: ids } }],
+          },
+        }),
+        prisma.yearEndRegistration.deleteMany({
+          where: {
+            OR: [{ id: { in: ids } }, { registrationId: { in: ids } }],
+          },
+        }),
+      ]);
     }
 
     return NextResponse.json(
       {
         success: true,
-        message: "Registration deleted successfully",
+        message: `${ids.length} registration(s) deleted successfully`,
       },
       { status: 200 },
     );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   Search,
   Sun,
@@ -14,6 +14,10 @@ import {
   CreditCard,
   RefreshCw,
   Loader2,
+  Trash2,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   adminFetch,
@@ -22,6 +26,7 @@ import {
   formatDateTime,
 } from "@/app/lib/admin-api";
 import DetailModal from "@/components/admin/DetailModal";
+import DeleteModal from "@/components/admin/DeleteModal";
 
 type TabType = "summer" | "winter";
 
@@ -32,6 +37,24 @@ export default function CampRegistrationsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
+  const [itemToDelete, setItemToDelete] = useState<any | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [isBulkDeleting, setIsBulkDeleting] = useState(false);
+  const [isBulkDeleteModalOpen, setIsBulkDeleteModalOpen] = useState(false);
+  const [successToast, setSuccessToast] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 15;
+
+  const showSuccess = (msg: string) => {
+    setSuccessToast(msg);
+    setTimeout(() => setSuccessToast(null), 4000);
+  };
+
+  useEffect(() => {
+    setCurrentPage(1);
+    setSelectedIds([]);
+  }, [activeTab, searchQuery]);
 
   const fetchRegistrations = async () => {
     setIsLoading(true);
@@ -47,6 +70,90 @@ export default function CampRegistrationsPage() {
       console.error("Failed to fetch registrations", error);
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!itemToDelete) return;
+    setIsDeleting(true);
+    try {
+      const endpoint =
+        activeTab === "summer"
+          ? `/api/summer-camp/${itemToDelete.id}`
+          : `/api/winter-camp/${itemToDelete.id}`;
+      const res = await adminFetch(endpoint, { method: "DELETE" });
+
+      if (res.success) {
+        showSuccess(
+          `Registration "${itemToDelete.registrationId}" deleted successfully.`
+        );
+        setItemToDelete(null);
+        await fetchRegistrations();
+      } else {
+        alert(res.message || "Failed to delete registration.");
+      }
+    } catch (err: any) {
+      console.error("Delete registration error:", err);
+      alert(err.message || "Failed to delete registration.");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const toggleSelect = (id: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
+    );
+  };
+
+  const handleSelectPage = () => {
+    const pageIds = paginatedList.map((item) => item.id);
+    const allPageSelected =
+      pageIds.length > 0 && pageIds.every((id) => selectedIds.includes(id));
+    if (allPageSelected) {
+      setSelectedIds((prev) => prev.filter((id) => !pageIds.includes(id)));
+    } else {
+      setSelectedIds((prev) => Array.from(new Set([...prev, ...pageIds])));
+    }
+  };
+
+  const handleSelectAllFiltered = () => {
+    const allIds = filteredList.map((item) => item.id);
+    const allSelected =
+      allIds.length > 0 && allIds.every((id) => selectedIds.includes(id));
+    if (allSelected) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(allIds);
+    }
+  };
+
+  const handleBulkDeleteConfirm = async () => {
+    if (selectedIds.length === 0) return;
+    setIsBulkDeleting(true);
+    try {
+      const endpoint =
+        activeTab === "summer" ? "/api/summer-camp" : "/api/winter-camp";
+      const res = await adminFetch(endpoint, {
+        method: "DELETE",
+        body: JSON.stringify({ ids: selectedIds }),
+      });
+
+      if (res.success) {
+        showSuccess(
+          `${selectedIds.length} ${activeTab === "summer" ? "Summer" : "Winter"} camp registration(s) deleted successfully.`
+        );
+        setSelectedIds([]);
+        setIsBulkDeleteModalOpen(false);
+        await fetchRegistrations();
+      } else {
+        alert(res.message || "Failed to delete registrations.");
+      }
+    } catch (err: any) {
+      console.error("Bulk delete error:", err);
+      alert(err.message || "Failed to delete registrations.");
+    } finally {
+      setIsBulkDeleting(false);
     }
   };
 
@@ -69,8 +176,60 @@ export default function CampRegistrationsPage() {
     );
   });
 
+  const totalPages = Math.max(1, Math.ceil(filteredList.length / ITEMS_PER_PAGE));
+  const validCurrentPage = Math.min(Math.max(currentPage, 1), totalPages);
+
+  const paginatedList = useMemo(() => {
+    const startIdx = (validCurrentPage - 1) * ITEMS_PER_PAGE;
+    return filteredList.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+  }, [filteredList, validCurrentPage]);
+
+  const startIndex =
+    filteredList.length === 0 ? 0 : (validCurrentPage - 1) * ITEMS_PER_PAGE + 1;
+  const endIndex = Math.min(
+    validCurrentPage * ITEMS_PER_PAGE,
+    filteredList.length,
+  );
+
+  const getPageNumbers = () => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    if (validCurrentPage <= 4) {
+      return [1, 2, 3, 4, 5, "...", totalPages];
+    }
+    if (validCurrentPage >= totalPages - 3) {
+      return [
+        1,
+        "...",
+        totalPages - 4,
+        totalPages - 3,
+        totalPages - 2,
+        totalPages - 1,
+        totalPages,
+      ];
+    }
+    return [
+      1,
+      "...",
+      validCurrentPage - 1,
+      validCurrentPage,
+      validCurrentPage + 1,
+      "...",
+      totalPages,
+    ];
+  };
+
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
+      {/* Toast Notification */}
+      {successToast && (
+        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top-4">
+          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+          <span>{successToast}</span>
+        </div>
+      )}
+
       {/* Top Header & Navigation Tabs */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Module Switcher Tabs */}
@@ -121,36 +280,108 @@ export default function CampRegistrationsPage() {
         </div>
       </div>
 
-      {/* Search Bar */}
-      <div className="relative">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={`Search ${activeTab === "summer" ? "Summer" : "Winter"} camp registrations by ID, parent name, email, city...`}
-          className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#141414] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] transition-all"
-        />
+      {/* Search Bar & Select All */}
+      <div className="flex flex-col sm:flex-row items-center gap-3">
+        <div className="relative flex-1 w-full">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={`Search ${activeTab === "summer" ? "Summer" : "Winter"} camp registrations by ID, parent name, email, city...`}
+            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#141414] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] transition-all"
+          />
+        </div>
+
+        {filteredList.length > 0 && (
+          <button
+            type="button"
+            onClick={handleSelectAllFiltered}
+            className="px-4 py-3 rounded-2xl border border-white/10 bg-[#141414] hover:bg-white/10 text-xs font-semibold text-neutral-300 hover:text-white transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto flex items-center justify-center"
+          >
+            {selectedIds.length === filteredList.length && filteredList.length > 0
+              ? "Deselect All"
+              : `Select All (${filteredList.length})`}
+          </button>
+        )}
       </div>
+
+      {/* Bulk Action Bar */}
+      {selectedIds.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-red-950/40 border border-red-500/30 text-white shadow-xl shadow-red-950/30 animate-in slide-in-from-top-2">
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-lg bg-[#D9001B] text-xs font-bold text-white shadow-sm">
+              {selectedIds.length}
+            </span>
+            <span className="text-xs font-bold text-white">
+              {selectedIds.length} registration{selectedIds.length > 1 ? "s" : ""} selected
+            </span>
+            <span className="text-white/20">|</span>
+            <button
+              type="button"
+              onClick={handleSelectAllFiltered}
+              className="text-xs text-red-400 hover:text-red-300 font-semibold underline cursor-pointer"
+            >
+              {selectedIds.length === filteredList.length
+                ? "Deselect all"
+                : `Select all ${filteredList.length} filtered`}
+            </button>
+            <span className="text-white/20">|</span>
+            <button
+              type="button"
+              onClick={() => setSelectedIds([])}
+              className="text-xs text-neutral-400 hover:text-white transition cursor-pointer"
+            >
+              Clear selection
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsBulkDeleteModalOpen(true)}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9001B] hover:bg-[#b90017] text-white text-xs font-bold shadow-lg shadow-red-950/50 transition cursor-pointer"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+            <span>Delete Selected ({selectedIds.length})</span>
+          </button>
+        </div>
+      )}
 
       {/* Registrations Table */}
       <div className="rounded-3xl bg-[#141414] border border-white/10 overflow-hidden shadow-2xl">
-        <div className="overflow-x-auto">
-          {isLoading ? (
-            <div className="py-20 flex flex-col items-center justify-center text-neutral-400">
-              <Loader2 className="h-8 w-8 animate-spin text-[#D32F2F] mb-3" />
-              <p className="text-xs uppercase tracking-wider font-semibold">
-                Loading registrations...
-              </p>
-            </div>
-          ) : filteredList.length === 0 ? (
-            <div className="py-16 text-center text-neutral-500 text-sm">
-              No {activeTab} camp registrations match your search criteria.
-            </div>
-          ) : (
-            <table className="w-full text-left text-xs">
+        {isLoading ? (
+          <div className="py-20 flex flex-col items-center justify-center text-neutral-400">
+            <Loader2 className="h-8 w-8 animate-spin text-[#D32F2F] mb-3" />
+            <p className="text-xs uppercase tracking-wider font-semibold">
+              Loading registrations...
+            </p>
+          </div>
+        ) : filteredList.length === 0 ? (
+          <div className="py-16 text-center text-neutral-500 text-sm">
+            No {activeTab} camp registrations match your search criteria.
+          </div>
+        ) : (
+          <>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-white/10 bg-[#0f0f0f] text-neutral-400 uppercase tracking-wider text-[11px] font-bold">
+                  <th className="py-4 px-4 w-10 text-center">
+                    <input
+                      type="checkbox"
+                      checked={
+                        paginatedList.length > 0 &&
+                        paginatedList.every((item) => selectedIds.includes(item.id))
+                      }
+                      onChange={handleSelectPage}
+                      className="w-4 h-4 rounded border-white/20 bg-white/5 accent-[#D9001B] cursor-pointer align-middle"
+                      title={
+                        paginatedList.every((item) => selectedIds.includes(item.id))
+                          ? "Deselect page"
+                          : "Select current page"
+                      }
+                    />
+                  </th>
                   <th className="py-4 px-6">Registration ID &amp; Parent</th>
                   <th className="py-4 px-6">Contact Info</th>
                   <th className="py-4 px-6">Children</th>
@@ -160,18 +391,32 @@ export default function CampRegistrationsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
-                {filteredList.map((item) => {
+                {paginatedList.map((item) => {
                   const children = Array.isArray(item.children)
                     ? item.children
                     : typeof item.children === "string"
                       ? JSON.parse(item.children || "[]")
                       : [];
+                  const isSelected = selectedIds.includes(item.id);
 
                   return (
                     <tr
                       key={item.id}
-                      className="hover:bg-white/[0.02] transition-colors"
+                      className={`transition-colors ${
+                        isSelected
+                          ? "bg-red-500/10 hover:bg-red-500/15"
+                          : "hover:bg-white/[0.02]"
+                      }`}
                     >
+                      {/* Checkbox */}
+                      <td className="py-4 px-4 text-center align-middle">
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => toggleSelect(item.id)}
+                          className="w-4 h-4 rounded border-white/20 bg-white/5 accent-[#D9001B] cursor-pointer align-middle"
+                        />
+                      </td>
                       {/* Name / ID */}
                       <td className="py-4 px-6">
                         <div>
@@ -217,22 +462,94 @@ export default function CampRegistrationsPage() {
                         {formatDate(item.createdAt)}
                       </td>
 
-                      {/* Action View */}
+                      {/* Action View & Delete */}
                       <td className="py-4 px-6 text-right">
-                        <button
-                          onClick={() => setSelectedItem(item)}
-                          className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-200 hover:text-white border border-white/10 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                        </button>
+                        <div className="flex items-center justify-end gap-1.5">
+                          <button
+                            onClick={() => setSelectedItem(item)}
+                            className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-200 hover:text-white border border-white/10 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                            title="View Details"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            onClick={() => setItemToDelete(item)}
+                            className="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/20 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                            title="Delete Registration"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
-          )}
-        </div>
+          </div>
+
+          {/* Pagination Controls */}
+            <div className="px-6 py-4 border-t border-white/10 bg-[#0f0f0f] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <div className="text-neutral-400">
+                Showing <span className="font-bold text-white">{startIndex}</span> to{" "}
+                <span className="font-bold text-white">{endIndex}</span> of{" "}
+                <span className="font-bold text-white">{filteredList.length}</span> registrations
+              </div>
+
+              {totalPages > 1 && (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    disabled={validCurrentPage === 1}
+                    className="p-2 rounded-xl border border-white/10 bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                    title="Previous Page"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+
+                  {getPageNumbers().map((pageNum, idx) => {
+                    if (pageNum === "...") {
+                      return (
+                        <span key={`ellipsis-${idx}`} className="px-2 text-neutral-500 font-bold">
+                          ...
+                        </span>
+                      );
+                    }
+
+                    const page = Number(pageNum);
+                    const isActive = page === validCurrentPage;
+
+                    return (
+                      <button
+                        key={page}
+                        type="button"
+                        onClick={() => setCurrentPage(page)}
+                        className={`min-w-8 h-8 px-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                          isActive
+                            ? "bg-[#D9001B] text-white shadow-md shadow-red-950/50 font-bold"
+                            : "bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white border border-white/10"
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    type="button"
+                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    disabled={validCurrentPage === totalPages}
+                    className="p-2 rounded-xl border border-white/10 bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                    title="Next Page"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
 
       {/* Details Modal */}
@@ -433,8 +750,52 @@ export default function CampRegistrationsPage() {
                 </div>
               </div>
             )}
+
+            {/* Delete button inside modal */}
+            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+              <span className="text-xs text-neutral-500">Delete this record?</span>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = selectedItem;
+                  setSelectedItem(null);
+                  setItemToDelete(target);
+                }}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 transition cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Delete Registration</span>
+              </button>
+            </div>
           </div>
         </DetailModal>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {itemToDelete && (
+        <DeleteModal
+          isOpen={!!itemToDelete}
+          title={`Delete ${activeTab === "summer" ? "Summer" : "Winter"} Camp Registration`}
+          itemTitle={`${itemToDelete.registrationId} - ${itemToDelete.parentGuardianName}`}
+          description={`Are you sure you want to delete this camp registration for "${itemToDelete.email}"? This action will permanently remove the record and cannot be undone.`}
+          isLoading={isDeleting}
+          onConfirm={handleDeleteConfirm}
+          onClose={() => setItemToDelete(null)}
+        />
+      )}
+
+      {/* Bulk Delete Confirmation Modal */}
+      {isBulkDeleteModalOpen && (
+        <DeleteModal
+          isOpen={isBulkDeleteModalOpen}
+          title={`Delete ${selectedIds.length} ${activeTab === "summer" ? "Summer" : "Winter"} Camp Registrations`}
+          itemTitle={`${selectedIds.length} registration(s) selected`}
+          description={`Are you sure you want to permanently delete all ${selectedIds.length} selected camp registration(s)? This action cannot be undone.`}
+          confirmText={`Delete ${selectedIds.length} Records`}
+          isLoading={isBulkDeleting}
+          onConfirm={handleBulkDeleteConfirm}
+          onClose={() => setIsBulkDeleteModalOpen(false)}
+        />
       )}
     </div>
   );

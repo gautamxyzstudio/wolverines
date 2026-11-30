@@ -540,6 +540,7 @@ export default function YearEndRegistrationForm() {
                               minYear={1926}
                               maxYear={MAX_ATTENDEE_BIRTH_YEAR}
                               maxDate={MAX_ATTENDEE_BIRTH_DATE}
+                              inputClassName="px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm focus-within:ring-2 focus-within:ring-red-500/20 focus-within:border-[#D9001B]"
                             />
                             <p className="text-[11px] text-neutral-500 mt-1">
                               Must be at least 5 years old (born on or before Dec 1, 2021).
@@ -650,6 +651,9 @@ export default function YearEndRegistrationForm() {
                       onCountryChange={setPrimaryCountry}
                       placeholder="Enter your number"
                       required
+                      containerClassName="rounded-xl border border-neutral-300 focus-within:ring-2 focus-within:ring-red-500/20 focus-within:border-[#D9001B]"
+                      buttonClassName="py-3 rounded-l-xl"
+                      inputClassName="py-3"
                     />
                   </div>
 
@@ -664,6 +668,9 @@ export default function YearEndRegistrationForm() {
                       selectedCountry={secondaryCountry}
                       onCountryChange={setSecondaryCountry}
                       placeholder="Alternative number"
+                      containerClassName="rounded-xl border border-neutral-300 focus-within:ring-2 focus-within:ring-red-500/20 focus-within:border-[#D9001B]"
+                      buttonClassName="py-3 rounded-l-xl"
+                      inputClassName="py-3"
                     />
                   </div>
                 </div>

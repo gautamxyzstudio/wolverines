@@ -13,6 +13,7 @@ interface CustomDatePickerProps {
   maxDate?: Date;
   minDate?: Date;
   className?: string;
+  inputClassName?: string;
 }
 
 const MONTH_NAMES = [
@@ -42,6 +43,7 @@ export default function CustomDatePicker({
   maxDate,
   minDate,
   className = "",
+  inputClassName = "",
 }: CustomDatePickerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -235,7 +237,10 @@ export default function CustomDatePicker({
       {/* Normal Clean Form Input */}
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between px-3 py-2 text-sm bg-white border border-neutral-300 rounded hover:border-neutral-400 focus-within:border-neutral-500 cursor-pointer transition select-none"
+        className={`w-full flex items-center justify-between cursor-pointer transition select-none ${
+          inputClassName ||
+          "px-3 py-2 text-sm bg-white border border-neutral-300 rounded hover:border-neutral-400 focus-within:border-neutral-500"
+        }`}
       >
         <span
           className={
