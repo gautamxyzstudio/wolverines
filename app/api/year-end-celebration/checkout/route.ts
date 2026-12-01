@@ -225,6 +225,29 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    // Safety check: what Stripe will charge must equal what we showed the user.
+    const stripeTotalCents = lineItems.reduce(
+      (sum, item) => sum + item.price_data.unit_amount * item.quantity,
+      0,
+    );
+    const expectedTotalCents = Math.round(feeCalculation.totalAmount * 100);
+    if (stripeTotalCents !== expectedTotalCents) {
+      await prisma.pendingYearEndRegistration.delete({
+        where: { id: pendingRegistration.id },
+      });
+      console.error(
+        `Year-end checkout total mismatch: stripe=${stripeTotalCents} expected=${expectedTotalCents}`,
+        lineItems,
+      );
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Pricing error while preparing checkout. Please contact the club.",
+        },
+        { status: 500 },
+      );
+    }
+
     // 6. Create Stripe Checkout Session
     let session;
     try {

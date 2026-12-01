@@ -181,6 +181,10 @@ export function calculateYearEndFee(
         familyOf5Qty = 1;
         const extraAdults = ages11PlusQty - 2;
         const extraKids = child5to10Qty - 3;
+        // Members covered by the package are no longer billed individually.
+        // Only extras beyond the package remain as separate tickets.
+        ages11PlusQty = extraAdults;
+        child5to10Qty = extraKids;
         subtotal = Number(
           (
             tickets.familyOf5.basePrice +
@@ -196,6 +200,10 @@ export function calculateYearEndFee(
         familyOf4Qty = 1;
         const extraAdults = ages11PlusQty - 2;
         const extraKids = child5to10Qty - 2;
+        // Members covered by the package are no longer billed individually.
+        // Only extras beyond the package remain as separate tickets.
+        ages11PlusQty = extraAdults;
+        child5to10Qty = extraKids;
         subtotal = Number(
           (
             tickets.familyOf4.basePrice +

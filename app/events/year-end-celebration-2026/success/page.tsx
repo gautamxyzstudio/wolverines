@@ -160,11 +160,11 @@ function YearEndSuccessContent() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 text-xs text-neutral-600 bg-neutral-50 p-4 rounded-2xl border border-neutral-200">
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4 text-[#D9001B]" />
-            <span>December 19, {YEAR_END_EVENT_CONFIG.eventYear} &bull; 5:30 PM</span>
+            <span>December 12, {YEAR_END_EVENT_CONFIG.eventYear} &bull; 5:00 PM</span>
           </div>
           <div className="flex items-center gap-2">
             <MapPin className="w-4 h-4 text-[#D9001B]" />
-            <span>Abbotsford Banquet Centre, BC</span>
+            <span>Legacy Banquet Hall, Abbotsford, BC</span>
           </div>
         </div>
 

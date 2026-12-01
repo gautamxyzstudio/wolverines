@@ -35,12 +35,12 @@ export default function YearEndEventBanner() {
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs text-neutral-400">
             <span className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-[#D9001B]" />
-              December 19, 2026
+              December 12, 2026
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-[#D9001B]" />
-              Abbotsford Banquet Centre, BC
+              Legacy Banquet Hall, Abbotsford, BC
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="text-amber-400 font-semibold">

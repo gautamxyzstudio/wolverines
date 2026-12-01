@@ -96,11 +96,11 @@ export default function YearEndRegistrationHero() {
                       EVENT DATE
                     </h3>
                     <p className="text-neutral-950 font-bold text-xs sm:text-[13px] mt-1.5">
-                      December 19, 2026
+                      December 12, 2026
                     </p>
                     <p className="text-neutral-600 text-xs sm:text-[12px] leading-snug mt-1 font-normal flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-neutral-500" />
-                      5:30 PM &ndash; 10:30 PM
+                      5:00 PM onwards
                     </p>
                   </div>
 
@@ -147,7 +147,7 @@ export default function YearEndRegistrationHero() {
                     BANQUET VENUE
                   </h3>
                   <p className="text-neutral-950 font-bold text-xs sm:text-[13px] mt-0.5">
-                    Abbotsford Banquet Centre, BC
+                    Legacy Banquet Hall, Abbotsford, BC
                   </p>
                   <p className="text-neutral-600 text-[11px] sm:text-xs leading-snug mt-0.5">
                     Awards, trophies, player honors & buffet dinner.
