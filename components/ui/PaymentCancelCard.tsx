@@ -37,20 +37,20 @@ export default function PaymentCancelCard({
           The payment checkout for {programName} was cancelled or could not be completed. No funds have been deducted from your account.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
           <Link
             href={retryUrl}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#DE2027] hover:bg-[#b91c1c] text-white font-bold text-sm rounded-xl uppercase tracking-wider transition shadow-md shadow-red-500/20"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#DE2027] hover:bg-[#b91c1c] text-white font-bold text-xs sm:text-[13px] leading-none rounded-xl uppercase tracking-wide whitespace-nowrap transition shadow-md shadow-red-500/20 shrink-0"
           >
-            <RefreshCw className="w-4 h-4" />
+            <RefreshCw className="w-4 h-4 shrink-0" />
             <span>Try Again</span>
           </Link>
 
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold text-sm rounded-xl uppercase tracking-wider transition"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold text-xs sm:text-[13px] leading-none rounded-xl uppercase tracking-wide whitespace-nowrap transition shrink-0"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 shrink-0" />
             <span>Return to Home</span>
           </Link>
         </div>

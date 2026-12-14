@@ -795,6 +795,38 @@ export const sendRegistrationNotification = sendContactUsNotification;
 // 2. Summer & Winter Camp Registrations (Payment Successful)
 // ----------------------------------------------------------------------
 
+function buildCampChildrenRows(childrenList: any[]): string {
+  return childrenList
+    .map((c: any, index: number) => {
+      const age =
+        c.age !== undefined && c.age !== null
+          ? c.age
+          : calculateAge(c.dateOfBirth) ?? calculateAge(c.dob);
+      const tierInfo = c.tierLabel
+        ? ` &bull; ${c.tierLabel}${c.discountLabel && c.discountPercent > 0 ? ` (${c.discountLabel})` : ""}`
+        : "";
+      const feePart =
+        c.fee !== undefined && c.fee !== null
+          ? `<div style="font-weight:700;color:#111827;margin-top:2px;">$${Number(c.fee).toFixed(2)} CAD</div>`
+          : "";
+
+      return `
+      <tr style="border-bottom: 1px solid #e5e7eb;">
+        <td style="padding: 10px 12px; font-weight: 600; color: #111827;">
+          ${index + 1}. ${c.name || c.childName || "Child"}${tierInfo ? `<div style="font-size:11px;font-weight:500;color:#6b7280;margin-top:2px;">${tierInfo.replace(/^ &bull; /, "")}</div>` : ""}
+        </td>
+
+        <td style="padding: 10px 12px; color: #4b5563;">
+          ${age !== null && age !== undefined ? `${age} yrs` : "N/A"}
+          (${c.gender || "N/A"})
+          ${feePart}
+        </td>
+      </tr>
+    `;
+    })
+    .join("");
+}
+
 // Sent to Admin
 export async function sendCampRegistrationNotification(
   registration: CampRegistrationData,
@@ -814,32 +846,12 @@ export async function sendCampRegistrationNotification(
       ? JSON.parse(registration.children || "[]")
       : [];
 
-const childrenRows = childrenList
-  .map((c: any, index: number) => {
-    const age =
-      c.age ??
-      calculateAge(c.dateOfBirth) ??
-      calculateAge(c.dob);
-
-    return `
-      <tr style="border-bottom: 1px solid #e5e7eb;">
-        <td style="padding: 10px 12px; font-weight: 600; color: #111827;">
-          ${index + 1}. ${c.name || c.childName || "Child"}
-        </td>
-
-        <td style="padding: 10px 12px; color: #4b5563;">
-          ${age !== null && age !== undefined ? `${age} yrs` : "N/A"}
-          (${c.gender || "N/A"})
-        </td>
-      </tr>
-    `;
-  })
-  .join("");
+  const childrenRows = buildCampChildrenRows(childrenList);
 
   const formattedTotal = Number(registration.totalAmount || 0).toFixed(2);
   const campName =
     registration.campType?.toUpperCase() === "WINTER"
-      ? "Winter Camp"
+      ? "Winter Development Program 2026–2027"
       : "Summer Camp";
 
   const htmlContent = getAdminEmailShell({
@@ -997,32 +1009,12 @@ export async function sendCampParentConfirmation(
       ? JSON.parse(registration.children || "[]")
       : [];
 
- const childrenRows = childrenList
-  .map((c: any, index: number) => {
-    const age =
-      c.age ??
-      calculateAge(c.dateOfBirth) ??
-      calculateAge(c.dob);
-
-    return `
-      <tr style="border-bottom: 1px solid #e5e7eb;">
-        <td style="padding: 10px 12px; font-weight: 600; color: #111827;">
-          ${index + 1}. ${c.name || c.childName || "Child"}
-        </td>
-
-        <td style="padding: 10px 12px; color: #4b5563;">
-          ${age !== null && age !== undefined ? `${age} yrs` : "N/A"}
-          (${c.gender || "N/A"})
-        </td>
-      </tr>
-    `;
-  })
-  .join("");
+  const childrenRows = buildCampChildrenRows(childrenList);
 
   const formattedTotal = Number(registration.totalAmount || 0).toFixed(2);
   const campName =
     registration.campType?.toUpperCase() === "WINTER"
-      ? "Winter Camp"
+      ? "Winter Development Program 2026–2027"
       : "Summer Camp";
 
   const htmlContent = getUserEmailShell({
@@ -1063,17 +1055,51 @@ export async function sendCampParentConfirmation(
       <h3 style="margin: 0 0 10px 0; font-size: 14px; font-weight: 700; text-transform: uppercase; color: #111827;">
         Registered Athletes (${childrenList.length})
       </h3>
-      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 24px; font-size: 13px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 20px; font-size: 13px;">
         <thead>
           <tr style="background-color: #f9fafb; color: #6b7280; font-size: 11px; text-transform: uppercase;">
             <th style="padding: 8px 12px; text-align: left;">Athlete Name</th>
-            <th style="padding: 8px 12px; text-align: left;">Age</th>
+            <th style="padding: 8px 12px; text-align: left;">Age / Fee</th>
           </tr>
         </thead>
         <tbody>
           ${childrenRows}
         </tbody>
       </table>
+
+      <!-- Payment Breakdown -->
+      <div style="background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 13px;">
+          <tr>
+            <td style="padding: 4px 0; color: #6b7280;">Subtotal:</td>
+            <td style="padding: 4px 0; text-align: right; color: #111827;">$${Number(registration.subtotal || registration.totalAmount).toFixed(2)} CAD</td>
+          </tr>
+          ${
+            parseFloat(registration.siblingDiscount || 0) > 0
+              ? `
+          <tr>
+            <td style="padding: 4px 0; color: #d97706;">Sibling Discount Applied:</td>
+            <td style="padding: 4px 0; text-align: right; color: #d97706;">-$${Number(registration.siblingDiscount).toFixed(2)} CAD</td>
+          </tr>
+          `
+              : ""
+          }
+          ${
+            parseFloat(registration.processingFee || 0) > 0
+              ? `
+          <tr>
+            <td style="padding: 4px 0; color: #6b7280;">Processing Fee (3%):</td>
+            <td style="padding: 4px 0; text-align: right; color: #111827;">+$${Number(registration.processingFee).toFixed(2)} CAD</td>
+          </tr>
+          `
+              : ""
+          }
+          <tr style="border-top: 2px solid #e5e7eb;">
+            <td style="padding: 10px 0 0 0; font-size: 15px; font-weight: 800; color: #111827;">Total Paid:</td>
+            <td style="padding: 10px 0 0 0; font-size: 16px; font-weight: 800; color: #16a34a; text-align: right;">$${formattedTotal} CAD</td>
+          </tr>
+        </table>
+      </div>
 
       <!-- What to Bring / Preparation Box -->
       <div style="background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 24px;">

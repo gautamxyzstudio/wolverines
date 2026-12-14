@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import WinterProgramForm from "@/components/registration/WinterProgramForm";
 
 export const metadata: Metadata = {
-  title: "Winter Program Registration | The Wolverines Field Hockey Club",
+  title: "Wolverines Winter Development Program 2026–2027 | The Wolverines Field Hockey Club",
   description:
-    "Register for The Wolverines Winter Program in Abbotsford, BC. Indoor practice, agility, and development camps for junior and youth hockey players.",
+    "Register for the Wolverines Winter Development Program 2026–2027 in Abbotsford, BC. Indoor practice, agility, and development camps for junior and youth hockey players.",
 };
 
 export default function WinterProgramPage() {

@@ -33,8 +33,12 @@ export default function StickyEventCalendar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll(); // Initial check in case user reloaded midway
 
+    const handleOpenCalendar = () => setIsOpen(true);
+    window.addEventListener("wolverines:open-event-calendar", handleOpenCalendar);
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wolverines:open-event-calendar", handleOpenCalendar);
     };
   }, []);
 

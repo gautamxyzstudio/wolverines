@@ -2,7 +2,14 @@
 
 import React, { useState, useEffect } from "react";
 import { API_ENDPOINTS } from "@/constants/endpoints";
-import { CalendarEventItem } from "./calendarEventsData";
+import {
+  CalendarEventItem,
+  formatEventDateUpper,
+  formatEventTimeRange,
+  formatEventWeekdayUpper,
+  getEventUtcYmd,
+  getTodayLocalYmd,
+} from "./calendarEventsData";
 
 interface EventCalendarModalProps {
   isOpen: boolean;
@@ -51,74 +58,42 @@ export default function EventCalendarModal({
             const parsed: CalendarEventItem[] = json.data
               .map((item: any) => {
                 const d = new Date(item.date);
-                if (isNaN(d.getTime())) return null;
+                const ymd = getEventUtcYmd(item.date);
+                if (isNaN(d.getTime()) || !ymd) return null;
 
                 const year = d.getUTCFullYear();
                 const month = d.getUTCMonth(); // 0-indexed
                 const day = d.getUTCDate();
 
-                const dateString = d
-                  .toLocaleDateString("en-US", {
-                    month: "long",
-                    day: "numeric",
-                    year: "numeric",
-                    timeZone: "UTC",
-                  })
-                  .toUpperCase();
-
-                const formatSingleTime = (val?: string | Date) => {
-                  if (!val) return "";
-                  try {
-                    const td = new Date(val);
-                    if (!isNaN(td.getTime())) {
-                      return td.toLocaleTimeString("en-US", {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                        hour12: true,
-                        timeZone: "UTC",
-                      });
-                    }
-                    return String(val);
-                  } catch {
-                    return String(val);
-                  }
-                };
-
-                const start = formatSingleTime(item.startTime);
-                const end = formatSingleTime(item.endTime);
-                const time =
-                  start && end
-                    ? `${start} to ${end}`
-                    : start || end || "05:00 PM to 07:00 PM";
-
                 return {
                   id: item.id,
                   title: "Indoor Practice Session",
                   type: "practice" as const,
-                  dateString,
+                  dateString: formatEventDateUpper(item.date),
+                  ymd,
                   year,
                   month,
                   day,
-                  location: item.location || "32470 Haida Dr. Abbotsford",
-                  time,
+                  weekday: formatEventWeekdayUpper(item.date),
+                  location: item.location || "Address - 32470 Haida Dr, Abbotsford, BC V2T 5A6",
+                  time: formatEventTimeRange(item.startTime, item.endTime),
                 };
               })
               .filter(Boolean) as CalendarEventItem[];
 
             // Sort chronologically
-            parsed.sort((a, b) => {
-              if (a.year !== b.year) return a.year - b.year;
-              if (a.month !== b.month) return a.month - b.month;
-              return a.day - b.day;
-            });
+            parsed.sort((a, b) => a.ymd.localeCompare(b.ymd));
 
             setEvents(parsed);
 
             if (parsed.length > 0) {
-              // Open to the month of the first scheduled event
-              setCurrentYear(parsed[0].year);
-              setCurrentMonth(parsed[0].month);
-              setSelectedDay(parsed[0].day);
+              // Open to the next upcoming session (>= today), or fall back to the latest event
+              const todayYmd = getTodayLocalYmd();
+              const nextUpcoming =
+                parsed.find((e) => e.ymd >= todayYmd) ?? parsed[parsed.length - 1];
+              setCurrentYear(nextUpcoming.year);
+              setCurrentMonth(nextUpcoming.month);
+              setSelectedDay(nextUpcoming.day);
             }
           } else {
             setEvents([]);
@@ -424,6 +399,7 @@ export default function EventCalendarModal({
                   Practice Scheduled
                 </span>
                 <span className="text-xs text-neutral-500 font-semibold">
+                  {activeEvents[0].weekday ? `${activeEvents[0].weekday.slice(0, 3)} • ` : ""}
                   {MONTH_NAMES[currentMonth].slice(0, 3)} {selectedDay},{" "}
                   {currentYear}
                 </span>

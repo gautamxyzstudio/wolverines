@@ -13,6 +13,7 @@ export const API_ENDPOINTS = {
   EVENT: "/api/event",
   PENDING_SUMMER_CAMP: "/api/pending-summer-camp",
   PENDING_WINTER_CAMP: "/api/pending-winter-camp",
+  WINTER_CAMP_PRICING: "/api/winter-camp-pricing",
   BLOG: "/api/blog",
   USERS: "/api/users",
 } as const;

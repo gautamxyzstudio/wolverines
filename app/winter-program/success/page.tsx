@@ -11,9 +11,9 @@ function WinterSuccessContent() {
   return (
     <SweetSuccessAlert
       sessionId={sessionId}
-      title="Winter Program Registration Successful!"
-      subtitle="Your registration and payment have been successfully confirmed. Welcome to The Wolverines Winter Program!"
-      programName="Wolverines Winter Program"
+      title="Winter Development Program Registration Confirmed!"
+      subtitle="Your registration and payment have been successfully confirmed. Welcome to the Wolverines Winter Development Program 2026–2027!"
+      programName="Wolverines Winter Development Program 2026–2027"
       homeUrl="/"
       programUrl="/winter-program"
     />

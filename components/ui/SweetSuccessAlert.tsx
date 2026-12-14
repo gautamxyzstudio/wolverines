@@ -101,7 +101,7 @@ export default function SweetSuccessAlert({
 
       {/* Main SweetAlert Modal Card */}
       <div
-        className={`w-full max-w-xl bg-white border border-neutral-200/80 rounded-3xl shadow-2xl p-6 sm:p-10 text-center relative overflow-hidden transition-all duration-300 ${
+        className={`w-full max-w-[620px] bg-white border border-neutral-200/80 rounded-3xl shadow-2xl p-6 sm:p-10 text-center relative overflow-hidden transition-all duration-300 ${
           showCard ? "swal-modal-anim" : "opacity-0 scale-90"
         }`}
       >
@@ -150,39 +150,41 @@ export default function SweetSuccessAlert({
         </div>
 
         {/* 2. Title & Status Badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full mb-3 border border-emerald-200">
-          <ShieldCheck className="w-3.5 h-3.5" />
-          <span>PAYMENT & REGISTRATION VERIFIED</span>
+        <div className="flex justify-center mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200 whitespace-nowrap">
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+            <span>PAYMENT &amp; REGISTRATION VERIFIED</span>
+          </div>
         </div>
 
         <h1
-          className="text-3xl sm:text-4xl font-normal uppercase tracking-wide text-neutral-900 mb-3 leading-tight"
+          className="text-2xl sm:text-4xl font-normal uppercase tracking-wide text-neutral-900 mb-3 leading-[1.1] max-w-lg mx-auto text-center text-balance"
           style={{ fontFamily: 'var(--font-bebas-neue), "Bebas Neue", sans-serif' }}
         >
           {title}
         </h1>
 
-        <p className="text-neutral-600 text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-6">
+        <p className="text-neutral-600 text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-6 text-center">
           {subtitle}
         </p>
 
         {/* 3. Session Details & Registration Info Box */}
         <div className="bg-neutral-50 border border-neutral-200/80 rounded-2xl p-4 sm:p-5 text-left mb-6 space-y-3">
-          <div className="flex items-center justify-between pb-2.5 border-b border-neutral-200/70 text-xs sm:text-sm">
-            <span className="text-neutral-500 font-medium">Program</span>
-            <span className="font-semibold text-neutral-900">{programName}</span>
+          <div className="flex items-start sm:items-center justify-between gap-4 pb-2.5 border-b border-neutral-200/70 text-xs sm:text-sm">
+            <span className="text-neutral-500 font-medium shrink-0">Program</span>
+            <span className="font-semibold text-neutral-900 text-right">{programName}</span>
           </div>
 
-          <div className="flex items-center justify-between pb-2.5 border-b border-neutral-200/70 text-xs sm:text-sm">
-            <span className="text-neutral-500 font-medium">Payment Status</span>
-            <span className="inline-flex items-center gap-1 font-bold text-emerald-600 bg-emerald-100/60 px-2 py-0.5 rounded text-xs">
+          <div className="flex items-center justify-between gap-4 pb-2.5 border-b border-neutral-200/70 text-xs sm:text-sm">
+            <span className="text-neutral-500 font-medium shrink-0">Payment Status</span>
+            <span className="inline-flex items-center gap-1 font-bold text-emerald-600 bg-emerald-100/60 px-2 py-0.5 rounded text-xs shrink-0">
               <Check className="w-3 h-3" /> Paid
             </span>
           </div>
 
-          <div className="flex items-center justify-between pb-2.5 border-b border-neutral-200/70 text-xs sm:text-sm">
-            <span className="text-neutral-500 font-medium">Confirmation</span>
-            <span className="text-neutral-700 font-medium">Sent to your registered email</span>
+          <div className="flex items-start sm:items-center justify-between gap-4 pb-2.5 border-b border-neutral-200/70 text-xs sm:text-sm">
+            <span className="text-neutral-500 font-medium shrink-0">Confirmation</span>
+            <span className="text-neutral-700 font-medium text-right">Sent to your registered email</span>
           </div>
 
           {sessionId && (
@@ -218,31 +220,31 @@ export default function SweetSuccessAlert({
         </div>
 
         {/* 4. Action Buttons matching SweetAlert style */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
           <Link
             href={homeUrl}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#DE2027] hover:bg-[#b91c1c] active:bg-[#991b1b] text-white font-bold text-sm rounded-xl uppercase tracking-wider transition shadow-md shadow-red-500/20 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#DE2027] hover:bg-[#b91c1c] active:bg-[#991b1b] text-white font-bold text-xs sm:text-[13px] leading-none rounded-xl uppercase tracking-wide whitespace-nowrap transition shadow-md shadow-red-500/20 cursor-pointer shrink-0"
           >
-            <Home className="w-4 h-4" />
+            <Home className="w-4 h-4 shrink-0" />
             <span>Go to Home</span>
           </Link>
 
           <Link
             href={programUrl}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold text-sm rounded-xl uppercase tracking-wider transition cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-bold text-xs sm:text-[13px] leading-none rounded-xl uppercase tracking-wide whitespace-nowrap transition cursor-pointer shrink-0"
           >
             <span>Register Another</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
 
           <button
             type="button"
             onClick={handlePrint}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 border border-neutral-300 hover:bg-neutral-50 text-neutral-700 font-semibold text-sm rounded-xl transition cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 border border-neutral-300 hover:bg-neutral-50 text-neutral-700 font-semibold text-xs sm:text-[13px] leading-none rounded-xl whitespace-nowrap transition cursor-pointer shrink-0"
             title="Print confirmation receipt"
           >
-            <Printer className="w-4 h-4" />
-            <span className="hidden sm:inline">Print</span>
+            <Printer className="w-4 h-4 shrink-0" />
+            <span>Print</span>
           </button>
         </div>
 

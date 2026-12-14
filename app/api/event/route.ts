@@ -60,8 +60,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate date
-    const parsedDate = new Date(`${date}T00:00:00`);
+    // Validate date (UTC midnight so date never shifts across server timezones)
+    const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(date)
+      ? new Date(`${date}T00:00:00.000Z`)
+      : new Date(date);
 
     if (Number.isNaN(parsedDate.getTime())) {
       return NextResponse.json(

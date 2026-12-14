@@ -159,9 +159,11 @@ export async function PUT(request: NextRequest, context: RouteContext) {
       endTime?: Date;
     } = {};
 
-    // Date
+    // Date (UTC midnight so date never shifts across server timezones)
     if (date !== undefined) {
-      const parsedDate = new Date(`${date}T00:00:00`);
+      const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(date)
+        ? new Date(`${date}T00:00:00.000Z`)
+        : new Date(date);
 
       if (Number.isNaN(parsedDate.getTime())) {
         return NextResponse.json(

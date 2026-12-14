@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/app/lib/prisma";
 import { requireAdmin, AuthError } from "@/app/lib/auth";
 import { campRegistrationSchema } from "@/app/validations/camp-validation";
-import { calculateCampFee } from "@/app/lib/camp-fee";
+import {
+  calculateWinterProgramFee,
+  WINTER_PROGRAM_CONFIG,
+} from "@/app/lib/winter-program-fee";
 import { stripe } from "@/app/lib/stripe";
 import { generateRegistrationId } from "@/app/lib/registration-id";
 import { saveEmail } from "@/app/lib/save-email";
@@ -87,39 +90,60 @@ export async function POST(request: NextRequest) {
       children,
     } = result.data;
 
-    // Get current winter camp pricing
+    // Check admin enable/disable toggle & processing fee override
     const pricing = await prisma.winterCampPricing.findFirst({
       orderBy: {
         createdAt: "desc",
       },
     });
 
-    if (!pricing) {
+    if (pricing && !pricing.isEnabled) {
       return NextResponse.json(
         {
-          message: "Winter camp pricing not found",
-        },
-        { status: 404 },
-      );
-    }
-
-    if (!pricing.isEnabled) {
-      return NextResponse.json(
-        {
-          message: "Winter camp registration is currently disabled",
+          message: "Winter Development Program registration is currently disabled",
         },
         { status: 403 },
       );
     }
+
+    const processingFeePercent = pricing
+      ? Number(pricing.processingFeePercent)
+      : WINTER_PROGRAM_CONFIG.defaultProcessingFeePercent;
 
     // Save email if it does not already exist
     const normalizedEmail = email.trim().toLowerCase();
 
     await saveEmail(normalizedEmail);
 
-    // Calculate fee using admin-configured pricing
-    const { subtotal, siblingDiscount, processingFee, totalAmount } =
-      calculateCampFee(children, pricing);
+    // Calculate Wolverines Winter Development Program 2026-2027 fees
+    let feeSummary;
+    try {
+      feeSummary = calculateWinterProgramFee(children, {
+        processingFeePercent,
+        strict: true,
+      });
+    } catch (calcError: any) {
+      return NextResponse.json(
+        { message: calcError?.message || "Invalid child date of birth" },
+        { status: 400 },
+      );
+    }
+
+    const { subtotal, siblingDiscount, processingFee, totalAmount, childrenWithFees } =
+      feeSummary;
+
+    const enrichedChildren = childrenWithFees.map((c) => ({
+      childName: c.childName.trim(),
+      dateOfBirth: c.dateOfBirth,
+      gender: c.gender,
+      age: c.age,
+      tierLabel: c.tierLabel,
+      baseFee: c.baseFee,
+      discountPercent: c.discountPercent,
+      discountLabel: c.discountLabel,
+      discountAmount: c.discountAmount,
+      fee: c.finalFee,
+    }));
 
     // create pending request
     const pendingRegistration =
@@ -138,7 +162,7 @@ export async function POST(request: NextRequest) {
           postalCode: postalCode || null,
           country: country || null,
           message: message || null,
-          children,
+          children: enrichedChildren as any,
           subtotal,
           siblingDiscount,
           processingFee,
@@ -147,7 +171,10 @@ export async function POST(request: NextRequest) {
         },
       });
 
-    const origin = process.env.LIVE_URL
+    const origin =
+      process.env.LIVE_URL ||
+      process.env.NEXT_PUBLIC_APP_URL ||
+      request.nextUrl.origin;
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -159,7 +186,8 @@ export async function POST(request: NextRequest) {
           price_data: {
             currency: "cad",
             product_data: {
-              name: "Winter Camp Registration",
+              name: WINTER_PROGRAM_CONFIG.programName,
+              description: `${enrichedChildren.length} player(s) • Subtotal $${subtotal.toFixed(2)} CAD${siblingDiscount > 0 ? ` • Sibling Discount -$${siblingDiscount.toFixed(2)} CAD` : ""} • Processing Fee (${processingFeePercent}%) $${processingFee.toFixed(2)} CAD`,
             },
             unit_amount: Math.round(totalAmount * 100),
           },

@@ -427,10 +427,10 @@ export default function CampPricingPage() {
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-white">
-                      Winter Camp
+                      Winter Development Program 2026–2027
                     </h3>
                     <p className="text-xs text-neutral-400">
-                      Winter program fee structure
+                      3-tier age pricing &amp; percentage sibling discounts
                     </p>
                   </div>
                 </div>
@@ -466,88 +466,68 @@ export default function CampPricingPage() {
               </div>
 
               {/* Pricing Grid */}
-              {winterPricing ? (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#0f0f0f] border border-white/5">
-                  <div className="p-3 rounded-xl bg-white/[0.02]">
-                    <p className="text-[10px] text-neutral-500 uppercase font-semibold">
-                      Age Range
-                    </p>
-                    <p className="text-base font-extrabold text-white mt-0.5">
-                      {winterPricing.minAge} – {winterPricing.maxAge} yrs
-                    </p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-white/[0.02]">
-                    <p className="text-[10px] text-neutral-500 uppercase font-semibold">
-                      Younger Tier Fee
-                    </p>
-                    <p className="text-base font-extrabold text-emerald-400 mt-0.5">
-                      {formatCurrency(winterPricing.youngerAgePrice)}
-                    </p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-white/[0.02]">
-                    <p className="text-[10px] text-neutral-500 uppercase font-semibold">
-                      Older Tier Fee
-                    </p>
-                    <p className="text-base font-extrabold text-emerald-400 mt-0.5">
-                      {formatCurrency(winterPricing.olderAgePrice)}
-                    </p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-white/[0.02]">
-                    <p className="text-[10px] text-neutral-500 uppercase font-semibold">
-                      Sibling Discount
-                    </p>
-                    <p className="text-base font-extrabold text-amber-400 mt-0.5">
-                      {formatCurrency(winterPricing.siblingDiscount)} OFF
-                    </p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-white/[0.02]">
-                    <p className="text-[10px] text-neutral-500 uppercase font-semibold">
-                      Processing Fee
-                    </p>
-                    <p className="text-base font-extrabold text-neutral-300 mt-0.5">
-                      {winterPricing.processingFeePercent}%
-                    </p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-white/[0.02]">
-                    <p className="text-[10px] text-neutral-500 uppercase font-semibold">
-                      Status
-                    </p>
-                    <p
-                      className={`text-xs font-bold mt-1 ${winterPricing.isEnabled ? "text-emerald-400" : "text-neutral-400"}`}
-                    >
-                      {winterPricing.isEnabled ? "Enabled" : "Disabled"}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div className="py-8 text-center text-neutral-500 border border-dashed border-white/10 rounded-2xl p-6">
-                  <p className="text-xs">
-                    No Winter Camp pricing tier created yet.
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#0f0f0f] border border-white/5">
+                <div className="p-3 rounded-xl bg-white/[0.02]">
+                  <p className="text-[10px] text-neutral-500 uppercase font-semibold">
+                    Under 5
+                  </p>
+                  <p className="text-base font-extrabold text-emerald-400 mt-0.5">
+                    $195.00
                   </p>
                 </div>
-              )}
+
+                <div className="p-3 rounded-xl bg-white/[0.02]">
+                  <p className="text-[10px] text-neutral-500 uppercase font-semibold">
+                    Ages 5–7
+                  </p>
+                  <p className="text-base font-extrabold text-emerald-400 mt-0.5">
+                    $220.00
+                  </p>
+                </div>
+
+                <div className="p-3 rounded-xl bg-white/[0.02]">
+                  <p className="text-[10px] text-neutral-500 uppercase font-semibold">
+                    Ages 8 &amp; Above
+                  </p>
+                  <p className="text-base font-extrabold text-emerald-400 mt-0.5">
+                    $260.00
+                  </p>
+                </div>
+
+                <div className="p-3 rounded-xl bg-white/[0.02] col-span-2 sm:col-span-2">
+                  <p className="text-[10px] text-neutral-500 uppercase font-semibold">
+                    Sibling Discount (Highest Price First)
+                  </p>
+                  <p className="text-xs font-bold text-amber-400 mt-1">
+                    1st: Full Fee &bull; 2nd: 10% Off &bull; 3rd+: 15% Off
+                  </p>
+                </div>
+
+                <div className="p-3 rounded-xl bg-white/[0.02]">
+                  <p className="text-[10px] text-neutral-500 uppercase font-semibold">
+                    Processing Fee
+                  </p>
+                  <p className="text-base font-extrabold text-neutral-300 mt-0.5">
+                    {winterPricing?.processingFeePercent ?? 3}%
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Action */}
-            <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-end">
-              <button
-                onClick={() => handleOpenForm("winter", winterPricing)}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-950/40 hover:brightness-110 flex items-center gap-2 transition-all cursor-pointer"
-              >
-                {winterPricing ? (
-                  <Edit className="h-4 w-4" />
-                ) : (
-                  <Plus className="h-4 w-4" />
-                )}
-                {winterPricing
-                  ? "Edit Winter Pricing"
-                  : "Create Winter Pricing"}
-              </button>
+            <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <span className="text-[11px] text-neutral-500">
+                2026–2027 schedule rates active
+              </span>
+              {winterPricing && (
+                <button
+                  onClick={() => handleToggleStatus("winter", winterPricing)}
+                  disabled={togglingCamp !== null}
+                  className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-neutral-200 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50"
+                >
+                  {winterPricing.isEnabled ? "Pause Registration" : "Enable Registration"}
+                </button>
+              )}
             </div>
           </div>
         </div>

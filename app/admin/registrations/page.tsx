@@ -673,7 +673,19 @@ export default function CampRegistrationsPage() {
                           {c.dateOfBirth && (
                             <span>DOB: {formatDate(c.dateOfBirth)}</span>
                           )}
-                          {c.age && <span>Age: {c.age} yrs</span>}
+                          {c.age !== undefined && c.age !== null && (
+                            <span>Age: {c.age} yrs</span>
+                          )}
+                          {c.tierLabel && (
+                            <span className="text-neutral-300 font-medium">
+                              Tier: {c.tierLabel}
+                            </span>
+                          )}
+                          {c.discountLabel && c.discountPercent > 0 && (
+                            <span className="text-amber-400 font-medium">
+                              {c.discountLabel}
+                            </span>
+                          )}
                           {c.experienceLevel && (
                             <span>Exp: {c.experienceLevel}</span>
                           )}

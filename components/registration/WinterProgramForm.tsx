@@ -10,6 +10,11 @@ import PhoneCountryInput, {
 } from "@/components/ui/PhoneCountryInput";
 import CustomDatePicker from "@/components/ui/CustomDatePicker";
 import { API_ENDPOINTS } from "@/constants/endpoints";
+import {
+  calculateWinterProgramFee,
+  calculateWinterChildAge,
+  WINTER_PROGRAM_CONFIG,
+} from "@/app/lib/winter-program-fee";
 
 interface ChildEntry {
   id: string;
@@ -20,21 +25,6 @@ interface ChildEntry {
 
 const GENDERS = ["Male", "Female", "Other"];
 const RELATIONS = ["Father", "Mother", "Legal Guardian", "Other"];
-
-// Helper to calculate age from YYYY-MM-DD
-function calculateAge(dateStr: string): number | null {
-  if (!dateStr) return null;
-  const birthDate = new Date(`${dateStr}T00:00:00`);
-  if (isNaN(birthDate.getTime())) return null;
-
-  const today = new Date();
-  let age = today.getFullYear() - birthDate.getFullYear();
-  const m = today.getMonth() - birthDate.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-    age--;
-  }
-  return age >= 0 ? age : null;
-}
 
 export default function WinterProgramForm() {
   // 1. Children List (Initial 1 child, user can click Add Child to add more)
@@ -63,13 +53,38 @@ export default function WinterProgramForm() {
   const [secondaryContactNumber, setSecondaryContactNumber] = useState("");
   const [secondaryRelationToChild, setSecondaryRelationToChild] = useState("Select Relation");
 
-  // Minimum age 3 years: Maximum allowed birth date is 3 years ago from today
-  const maxBirthDate = useMemo(() => {
-    const d = new Date();
-    d.setFullYear(d.getFullYear() - 3);
-    return d;
-  }, []);
+  // Allow all valid ages including Under 5 (birth date up to today)
+  const maxBirthDate = useMemo(() => new Date(), []);
   const maxBirthYear = maxBirthDate.getFullYear();
+
+  // Processing fee % from WinterCampPricing (defaults to 3%)
+  const [processingFeePercent, setProcessingFeePercent] = useState<number>(
+    WINTER_PROGRAM_CONFIG.defaultProcessingFeePercent
+  );
+
+  useEffect(() => {
+    let active = true;
+    async function loadPricingConfig() {
+      try {
+        const res = await fetch(API_ENDPOINTS.WINTER_CAMP_PRICING);
+        if (!res.ok) return;
+        const json = await res.json();
+        const latest = Array.isArray(json?.data) ? json.data[0] : null;
+        if (active && latest?.processingFeePercent !== undefined) {
+          const pct = Number(latest.processingFeePercent);
+          if (!Number.isNaN(pct) && pct >= 0) {
+            setProcessingFeePercent(pct);
+          }
+        }
+      } catch {
+        // Keep 3% default
+      }
+    }
+    loadPricingConfig();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // 5. Address (Optional)
   const [address, setAddress] = useState("");
@@ -118,41 +133,22 @@ export default function WinterProgramForm() {
     );
   };
 
-  // Program Fee Calculation matching backend & screenshot
-  const { countUnder7, countAbove7, subtotal, siblingDiscount, processingFee, total } =
-    useMemo(() => {
-      let under7 = 0;
-      let above7 = 0;
-
-      children.forEach((c) => {
-        const age = calculateAge(c.dateOfBirth);
-        if (age !== null) {
-          if (age <= 7) {
-            under7++;
-          } else {
-            above7++;
-          }
-        }
-      });
-
-      const feeUnder7 = under7 * 360;
-      const feeAbove7 = above7 * 560;
-      const sub = feeUnder7 + feeAbove7;
-
-      const totalKids = under7 + above7;
-      const discount = totalKids > 1 ? (totalKids - 1) * 30 : 0;
-      const procFee = 0.0;
-      const finalTotal = Math.max(0, sub - discount + procFee);
-
-      return {
-        countUnder7: under7,
-        countAbove7: above7,
-        subtotal: sub,
-        siblingDiscount: discount,
-        processingFee: procFee,
-        total: finalTotal,
-      };
-    }, [children]);
+  // Program Fee Calculation synced with backend (Under 5: $195, 5-7: $220, 8+: $260;
+  // Sibling Discounts highest-priced first: 1st Full Fee, 2nd 10% off, 3rd+ 15% off; + 3% processing fee)
+  const {
+    tierCounts,
+    subtotal,
+    siblingDiscount,
+    processingFee,
+    totalAmount: total,
+  } = useMemo(
+    () =>
+      calculateWinterProgramFee(children, {
+        processingFeePercent,
+        strict: false,
+      }),
+    [children, processingFeePercent]
+  );
 
   // Form Submit Handler matching /api/pending-winter-camp payload
   const handleSubmit = async (e: React.FormEvent) => {
@@ -189,12 +185,12 @@ export default function WinterProgramForm() {
         });
         return;
       }
-      const age = calculateAge(ch.dateOfBirth);
-      if (age === null || age < 3) {
+      const age = calculateWinterChildAge(ch.dateOfBirth);
+      if (age === null) {
         setToast({
           type: "error",
-          title: "Minimum Age Requirement",
-          message: `${ch.childName} must be at least 3 years old to register.`,
+          title: "Invalid Date of Birth",
+          message: `Please select a valid date of birth for ${ch.childName}.`,
         });
         return;
       }
@@ -707,11 +703,12 @@ export default function WinterProgramForm() {
               </h3>
 
               <div className="space-y-1 text-xs sm:text-[13.5px] font-bold text-neutral-800 uppercase tracking-tight">
-                <p>AFTER AGES (3YRS-7YRS): {countUnder7} × $360</p>
-                <p>BEFORE ABOVE 7YRS: {countAbove7} × $560</p>
-                <p>SUBTOTAL: ${subtotal}</p>
-                <p>SIBLING DISCOUNT: -${siblingDiscount}</p>
-                <p>PROCESSING FEE: +${processingFee.toFixed(2)}</p>
+                <p>UNDER 5: {tierCounts.under5} × $195</p>
+                <p>AGES 5–7: {tierCounts.ages5to7} × $220</p>
+                <p>AGES 8 &amp; ABOVE: {tierCounts.ages8Plus} × $260</p>
+                <p>SUBTOTAL: ${subtotal.toFixed(2)}</p>
+                <p>SIBLING DISCOUNT (2ND: 10%, 3RD+: 15%): -${siblingDiscount.toFixed(2)}</p>
+                <p>PROCESSING FEE ({processingFeePercent}%): +${processingFee.toFixed(2)}</p>
                 <div className="w-48 border-b border-neutral-400 my-1.5" />
                 <p className="text-sm sm:text-base font-extrabold text-black">
                   TOTAL AMOUNT PAYABLE: ${total.toFixed(2)}
