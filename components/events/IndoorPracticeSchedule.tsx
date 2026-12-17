@@ -140,7 +140,7 @@ export default function IndoorPracticeSchedule() {
               fontFamily: 'var(--font-bebas-neue), "Bebas Neue", sans-serif',
             }}
           >
-            INDOOR PRACTICE SCHEDULE
+            Winter PRACTICE SCHEDULE
           </h2>
         </div>
 

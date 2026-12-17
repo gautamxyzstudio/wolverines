@@ -1,4 +1,4 @@
-"use client";
+  "use client";
 
 import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
@@ -136,7 +136,6 @@ export default function WinterProgramForm() {
   // Program Fee Calculation synced with backend (Under 5: $195, 5-7: $220, 8+: $260;
   // Sibling Discounts highest-priced first: 1st Full Fee, 2nd 10% off, 3rd+ 15% off; + 3% processing fee)
   const {
-    tierCounts,
     subtotal,
     siblingDiscount,
     processingFee,
@@ -693,19 +692,16 @@ export default function WinterProgramForm() {
               </label>
             </div>
 
-            {/* PROGRAM FEE BREAKDOWN */}
+            {/* FEE SUMMARY */}
             <div className="pt-2 pb-6 text-neutral-900 font-sans border-t border-neutral-200/80">
               <h3
                 className="text-lg sm:text-xl font-normal uppercase text-black mb-3 tracking-wide"
                 style={{ fontFamily: 'var(--font-bebas-neue), "Bebas Neue", sans-serif' }}
               >
-                PROGRAM FEE BREAKDOWN
+                FEE SUMMARY
               </h3>
 
               <div className="space-y-1 text-xs sm:text-[13.5px] font-bold text-neutral-800 uppercase tracking-tight">
-                <p>UNDER 5: {tierCounts.under5} × $195</p>
-                <p>AGES 5–7: {tierCounts.ages5to7} × $220</p>
-                <p>AGES 8 &amp; ABOVE: {tierCounts.ages8Plus} × $260</p>
                 <p>SUBTOTAL: ${subtotal.toFixed(2)}</p>
                 <p>SIBLING DISCOUNT (2ND: 10%, 3RD+: 15%): -${siblingDiscount.toFixed(2)}</p>
                 <p>PROCESSING FEE ({processingFeePercent}%): +${processingFee.toFixed(2)}</p>
