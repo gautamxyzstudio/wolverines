@@ -118,17 +118,17 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Welcome Banner & Quick Actions */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-red-950/60 via-[#181818] to-[#121212] border border-red-900/30 p-6 sm:p-8 shadow-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-red-50 via-white to-neutral-50 border border-red-200/80 p-6 sm:p-8 shadow-sm">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-xs font-semibold text-red-400 mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-semibold text-[#D32F2F] mb-3">
               <Sparkles className="h-3.5 w-3.5" />
               Live Operations Control
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">
               Wolverines Overview
             </h2>
-            <p className="mt-1 text-sm text-neutral-400 max-w-xl">
+            <p className="mt-1 text-sm text-neutral-600 max-w-xl">
               Monitor camp registrations, revenue, donor contributions, schedule
               events, publish blogs, and review enquiries.
             </p>
@@ -138,7 +138,7 @@ export default function AdminDashboardPage() {
             <button
               onClick={fetchDashboardData}
               disabled={isLoading}
-              className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-neutral-300 hover:text-white flex items-center gap-2 transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-200 text-xs font-semibold text-neutral-700 hover:text-neutral-900 shadow-xs flex items-center gap-2 transition-colors cursor-pointer"
             >
               <RefreshCw
                 className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
@@ -147,7 +147,7 @@ export default function AdminDashboardPage() {
             </button>
             <Link
               href="/admin/events"
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-950/50 hover:brightness-110 flex items-center gap-2 transition-all cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-md shadow-red-600/20 hover:brightness-110 flex items-center gap-2 transition-all cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               New Event
@@ -210,12 +210,12 @@ export default function AdminDashboardPage() {
             {[...Array(4)].map((_, i) => (
               <div
                 key={i}
-                className="p-4 rounded-2xl bg-[#141414] border border-white/5 flex items-center gap-3 animate-pulse"
+                className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-sm flex items-center gap-3 animate-pulse"
               >
-                <div className="h-10 w-10 rounded-xl bg-white/10 shrink-0" />
+                <div className="h-10 w-10 rounded-xl bg-neutral-200 shrink-0" />
                 <div className="space-y-2 flex-1">
-                  <div className="h-3 w-16 bg-white/10 rounded" />
-                  <div className="h-5 w-12 bg-white/15 rounded" />
+                  <div className="h-3 w-16 bg-neutral-200 rounded" />
+                  <div className="h-5 w-12 bg-neutral-200 rounded" />
                 </div>
               </div>
             ))}
@@ -224,16 +224,16 @@ export default function AdminDashboardPage() {
           <>
             <Link
               href="/admin/inquiries"
-              className="p-4 rounded-2xl bg-[#141414] hover:bg-[#181818] border border-white/5 hover:border-white/10 flex items-center gap-3 transition-all group"
+              className="p-4 rounded-2xl bg-white hover:bg-neutral-50 border border-neutral-200 hover:border-neutral-300 shadow-sm flex items-center gap-3 transition-all group"
             >
-              <div className="h-10 w-10 rounded-xl bg-red-950/40 border border-red-500/20 flex items-center justify-center text-red-400 group-hover:scale-110 transition-transform">
+              <div className="h-10 w-10 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-[#D32F2F] group-hover:scale-110 transition-transform">
                 <MessageSquare className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs text-neutral-400 font-medium">
+                <p className="text-xs text-neutral-500 font-medium">
                   Enquiries
                 </p>
-                <p className="text-lg font-bold text-white">
+                <p className="text-lg font-bold text-neutral-900">
                   {stats.inquiryCount}
                 </p>
               </div>
@@ -241,14 +241,14 @@ export default function AdminDashboardPage() {
 
             <Link
               href="/admin/events"
-              className="p-4 rounded-2xl bg-[#141414] hover:bg-[#181818] border border-white/5 hover:border-white/10 flex items-center gap-3 transition-all group"
+              className="p-4 rounded-2xl bg-white hover:bg-neutral-50 border border-neutral-200 hover:border-neutral-300 shadow-sm flex items-center gap-3 transition-all group"
             >
-              <div className="h-10 w-10 rounded-xl bg-orange-950/40 border border-orange-500/20 flex items-center justify-center text-orange-400 group-hover:scale-110 transition-transform">
+              <div className="h-10 w-10 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 group-hover:scale-110 transition-transform">
                 <Calendar className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs text-neutral-400 font-medium">Events</p>
-                <p className="text-lg font-bold text-white">
+                <p className="text-xs text-neutral-500 font-medium">Events</p>
+                <p className="text-lg font-bold text-neutral-900">
                   {stats.eventsCount}
                 </p>
               </div>
@@ -256,28 +256,28 @@ export default function AdminDashboardPage() {
 
             <Link
               href="/admin/blogs"
-              className="p-4 rounded-2xl bg-[#141414] hover:bg-[#181818] border border-white/5 hover:border-white/10 flex items-center gap-3 transition-all group"
+              className="p-4 rounded-2xl bg-white hover:bg-neutral-50 border border-neutral-200 hover:border-neutral-300 shadow-sm flex items-center gap-3 transition-all group"
             >
-              <div className="h-10 w-10 rounded-xl bg-amber-950/40 border border-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+              <div className="h-10 w-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 group-hover:scale-110 transition-transform">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs text-neutral-400 font-medium">Blogs</p>
-                <p className="text-lg font-bold text-white">
+                <p className="text-xs text-neutral-500 font-medium">Blogs</p>
+                <p className="text-lg font-bold text-neutral-900">
                   {stats.blogsCount}
                 </p>
               </div>
             </Link>
 
-            <div className="p-4 rounded-2xl bg-[#141414] border border-white/5 flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-emerald-950/40 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <div className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-sm flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
                 <DollarSign className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs text-neutral-400 font-medium">
+                <p className="text-xs text-neutral-500 font-medium">
                   Total Revenue
                 </p>
-                <p className="text-sm sm:text-base font-bold text-emerald-400 truncate">
+                <p className="text-sm sm:text-base font-bold text-emerald-600 truncate">
                   {formatCurrency(
                     stats.summerRevenue +
                       stats.winterRevenue +
@@ -293,17 +293,17 @@ export default function AdminDashboardPage() {
       {/* Recent Activity Sections */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Recent Summer Camp Registrations */}
-        <div className="rounded-3xl bg-[#141414] border border-white/10 p-6 shadow-xl flex flex-col">
+        <div className="rounded-3xl bg-white border border-neutral-200 p-6 shadow-sm flex flex-col">
           <div className="flex items-center justify-between mb-5">
             <div className="flex items-center gap-2.5">
               <Sun className="h-5 w-5 text-amber-500" />
-              <h3 className="font-bold text-base text-white">
+              <h3 className="font-bold text-base text-neutral-900">
                 Recent Summer Camp Registrations
               </h3>
             </div>
             <Link
               href="/admin/registrations"
-              className="text-xs font-semibold text-[#D32F2F] hover:text-red-400 flex items-center gap-1 transition-colors"
+              className="text-xs font-semibold text-[#D32F2F] hover:text-red-700 flex items-center gap-1 transition-colors"
             >
               View All <ArrowRight className="h-3 w-3" />
             </Link>
@@ -315,15 +315,15 @@ export default function AdminDashboardPage() {
                 {[...Array(4)].map((_, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between py-2 border-b border-white/5 animate-pulse"
+                    className="flex items-center justify-between py-2 border-b border-neutral-100 animate-pulse"
                   >
                     <div className="space-y-1.5 flex-1 pr-4">
-                      <div className="h-3.5 w-32 bg-white/10 rounded" />
-                      <div className="h-2.5 w-20 bg-white/5 rounded" />
+                      <div className="h-3.5 w-32 bg-neutral-200 rounded" />
+                      <div className="h-2.5 w-20 bg-neutral-100 rounded" />
                     </div>
-                    <div className="h-3 w-36 bg-white/5 rounded hidden sm:block mr-4" />
-                    <div className="h-3.5 w-16 bg-white/10 rounded mr-4" />
-                    <div className="h-3 w-16 bg-white/5 rounded" />
+                    <div className="h-3 w-36 bg-neutral-100 rounded hidden sm:block mr-4" />
+                    <div className="h-3.5 w-16 bg-neutral-200 rounded mr-4" />
+                    <div className="h-3 w-16 bg-neutral-100 rounded" />
                   </div>
                 ))}
               </div>
@@ -334,27 +334,27 @@ export default function AdminDashboardPage() {
             ) : (
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-white/10 text-neutral-400 font-semibold">
+                  <tr className="border-b border-neutral-200 text-neutral-500 font-semibold">
                     <th className="pb-3">ID / Parent</th>
                     <th className="pb-3">Email</th>
                     <th className="pb-3 text-right">Amount</th>
                     <th className="pb-3 text-right">Date</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-neutral-100">
                   {recentSummer.map((item) => (
-                    <tr key={item.id} className="hover:bg-white/[0.02]">
-                      <td className="py-3 font-medium text-white">
+                    <tr key={item.id} className="hover:bg-neutral-50">
+                      <td className="py-3 font-medium text-neutral-900">
                         <div>{item.parentGuardianName}</div>
-                        <div className="text-[10px] font-mono text-neutral-400">
+                        <div className="text-[10px] font-mono text-neutral-500">
                           {item.registrationId}
                         </div>
                       </td>
-                      <td className="py-3 text-neutral-300">{item.email}</td>
-                      <td className="py-3 text-right font-semibold text-emerald-400">
+                      <td className="py-3 text-neutral-600">{item.email}</td>
+                      <td className="py-3 text-right font-semibold text-emerald-600">
                         {formatCurrency(item.totalAmount)}
                       </td>
-                      <td className="py-3 text-right text-neutral-400">
+                      <td className="py-3 text-right text-neutral-500">
                         {formatDate(item.createdAt)}
                       </td>
                     </tr>
@@ -366,17 +366,17 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Recent Donations */}
-        <div className="rounded-3xl bg-[#141414] border border-white/10 p-6 shadow-xl flex flex-col">
+        <div className="rounded-3xl bg-white border border-neutral-200 p-6 shadow-sm flex flex-col">
           <div className="flex items-center justify-between mb-5">
             <div className="flex items-center gap-2.5">
-              <HeartHandshake className="h-5 w-5 text-emerald-500" />
-              <h3 className="font-bold text-base text-white">
+              <HeartHandshake className="h-5 w-5 text-emerald-600" />
+              <h3 className="font-bold text-base text-neutral-900">
                 Recent Contributions
               </h3>
             </div>
             <Link
               href="/admin/donations"
-              className="text-xs font-semibold text-[#D32F2F] hover:text-red-400 flex items-center gap-1 transition-colors"
+              className="text-xs font-semibold text-[#D32F2F] hover:text-red-700 flex items-center gap-1 transition-colors"
             >
               View All <ArrowRight className="h-3 w-3" />
             </Link>
@@ -388,15 +388,15 @@ export default function AdminDashboardPage() {
                 {[...Array(4)].map((_, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between py-2 border-b border-white/5 animate-pulse"
+                    className="flex items-center justify-between py-2 border-b border-neutral-100 animate-pulse"
                   >
                     <div className="space-y-1.5 flex-1 pr-4">
-                      <div className="h-3.5 w-28 bg-white/10 rounded" />
-                      <div className="h-2.5 w-16 bg-white/5 rounded" />
+                      <div className="h-3.5 w-28 bg-neutral-200 rounded" />
+                      <div className="h-2.5 w-16 bg-neutral-100 rounded" />
                     </div>
-                    <div className="h-3 w-36 bg-white/5 rounded hidden sm:block mr-4" />
-                    <div className="h-3.5 w-16 bg-white/10 rounded mr-4" />
-                    <div className="h-5 w-14 bg-white/10 rounded-full" />
+                    <div className="h-3 w-36 bg-neutral-100 rounded hidden sm:block mr-4" />
+                    <div className="h-3.5 w-16 bg-neutral-200 rounded mr-4" />
+                    <div className="h-5 w-14 bg-neutral-200 rounded-full" />
                   </div>
                 ))}
               </div>
@@ -407,25 +407,25 @@ export default function AdminDashboardPage() {
             ) : (
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-white/10 text-neutral-400 font-semibold">
+                  <tr className="border-b border-neutral-200 text-neutral-500 font-semibold">
                     <th className="pb-3">Donor</th>
                     <th className="pb-3">Email</th>
                     <th className="pb-3 text-right">Amount</th>
                     <th className="pb-3 text-right">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-neutral-100">
                   {recentDonations.map((item) => (
-                    <tr key={item.id} className="hover:bg-white/[0.02]">
-                      <td className="py-3 font-medium text-white">
+                    <tr key={item.id} className="hover:bg-neutral-50">
+                      <td className="py-3 font-medium text-neutral-900">
                         {item.donorName}
                       </td>
-                      <td className="py-3 text-neutral-300">{item.email}</td>
-                      <td className="py-3 text-right font-semibold text-emerald-400">
+                      <td className="py-3 text-neutral-600">{item.email}</td>
+                      <td className="py-3 text-right font-semibold text-emerald-600">
                         {formatCurrency(item.amount)}
                       </td>
                       <td className="py-3 text-right">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                           {item.paymentStatus}
                         </span>
                       </td>

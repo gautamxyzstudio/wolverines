@@ -106,7 +106,7 @@ export default function ChangePasswordPage() {
       <div>
         <Link
           href="/admin"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-500 hover:text-neutral-900 transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Dashboard
@@ -114,16 +114,16 @@ export default function ChangePasswordPage() {
       </div>
 
       {/* Main Settings Card */}
-      <div className="relative overflow-hidden rounded-3xl bg-[#141414] border border-white/10 p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
-        <div className="flex items-start gap-4 mb-6 pb-6 border-b border-white/10 relative z-10">
-          <div className="h-11 w-11 rounded-2xl bg-red-950/50 border border-red-500/30 flex items-center justify-center text-[#D32F2F] shrink-0">
+      <div className="relative overflow-hidden rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 shadow-sm backdrop-blur-xl">
+        <div className="flex items-start gap-4 mb-6 pb-6 border-b border-neutral-200 relative z-10">
+          <div className="h-11 w-11 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center text-[#D32F2F] shrink-0">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-white tracking-tight">
+            <h2 className="text-xl font-bold text-neutral-900 tracking-tight">
               Change Account Password
             </h2>
-            <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
+            <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
               Ensure your admin account stays secure with a strong password. You will need your
               current password to verify the change.
             </p>
@@ -132,15 +132,15 @@ export default function ChangePasswordPage() {
 
         {/* Alerts */}
         {errorMessage && (
-          <div className="mb-6 p-4 rounded-xl bg-red-950/50 border border-red-500/40 text-red-300 text-xs font-medium flex items-center gap-2.5 animate-in fade-in">
-            <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+          <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2.5 animate-in fade-in">
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#D32F2F]" />
             <span>{errorMessage}</span>
           </div>
         )}
 
         {successMessage && (
-          <div className="mb-6 p-4 rounded-xl bg-green-950/50 border border-green-500/40 text-green-300 text-xs font-medium flex items-center gap-2.5 animate-in fade-in">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />
+          <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium flex items-center gap-2.5 animate-in fade-in">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
             <span>{successMessage}</span>
           </div>
         )}
@@ -148,11 +148,11 @@ export default function ChangePasswordPage() {
         <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
           {/* Current Password */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-2">
               Current Password
             </label>
-            <div className="relative group rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus-within:border-[#D32F2F] focus-within:ring-2 focus-within:ring-[#D32F2F]/20 transition-all">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500 group-focus-within:text-[#D32F2F] transition-colors">
+            <div className="relative group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-neutral-300 focus-within:bg-white focus-within:border-[#D32F2F] focus-within:ring-2 focus-within:ring-[#D32F2F]/20 transition-all">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400 group-focus-within:text-[#D32F2F] transition-colors">
                 <Lock className="h-4 w-4" />
               </div>
               <input
@@ -161,12 +161,12 @@ export default function ChangePasswordPage() {
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Enter your current password"
                 required
-                className="w-full pl-10 pr-11 py-3 bg-transparent text-white placeholder-neutral-500 text-sm focus:outline-none"
+                className="w-full pl-10 pr-11 py-3 bg-transparent text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 hover:text-white transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer"
               >
                 {showCurrentPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -179,11 +179,11 @@ export default function ChangePasswordPage() {
 
           {/* New Password */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-2">
               New Password
             </label>
-            <div className="relative group rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus-within:border-[#D32F2F] focus-within:ring-2 focus-within:ring-[#D32F2F]/20 transition-all">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500 group-focus-within:text-[#D32F2F] transition-colors">
+            <div className="relative group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-neutral-300 focus-within:bg-white focus-within:border-[#D32F2F] focus-within:ring-2 focus-within:ring-[#D32F2F]/20 transition-all">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400 group-focus-within:text-[#D32F2F] transition-colors">
                 <Lock className="h-4 w-4" />
               </div>
               <input
@@ -192,12 +192,12 @@ export default function ChangePasswordPage() {
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Minimum 6 characters"
                 required
-                className="w-full pl-10 pr-11 py-3 bg-transparent text-white placeholder-neutral-500 text-sm focus:outline-none"
+                className="w-full pl-10 pr-11 py-3 bg-transparent text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowNewPassword(!showNewPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 hover:text-white transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer"
               >
                 {showNewPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -212,8 +212,8 @@ export default function ChangePasswordPage() {
               <span
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border transition-colors ${
                   isLongEnough
-                    ? "bg-green-950/40 text-green-400 border-green-500/30"
-                    : "bg-white/[0.02] text-neutral-500 border-white/5"
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    : "bg-neutral-100 text-neutral-500 border-neutral-200"
                 }`}
               >
                 {isLongEnough ? <Check className="h-3 w-3" /> : "•"}
@@ -223,8 +223,8 @@ export default function ChangePasswordPage() {
                 <span
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border transition-colors ${
                     isDifferent
-                      ? "bg-green-950/40 text-green-400 border-green-500/30"
-                      : "bg-red-950/40 text-red-400 border-red-500/30"
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-red-50 text-red-700 border-red-200"
                   }`}
                 >
                   {isDifferent ? <Check className="h-3 w-3" /> : "•"}
@@ -236,11 +236,11 @@ export default function ChangePasswordPage() {
 
           {/* Confirm New Password */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-700 mb-2">
               Confirm New Password
             </label>
-            <div className="relative group rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus-within:border-[#D32F2F] focus-within:ring-2 focus-within:ring-[#D32F2F]/20 transition-all">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500 group-focus-within:text-[#D32F2F] transition-colors">
+            <div className="relative group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-neutral-300 focus-within:bg-white focus-within:border-[#D32F2F] focus-within:ring-2 focus-within:ring-[#D32F2F]/20 transition-all">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400 group-focus-within:text-[#D32F2F] transition-colors">
                 <ShieldCheck className="h-4 w-4" />
               </div>
               <input
@@ -249,12 +249,12 @@ export default function ChangePasswordPage() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm your new password"
                 required
-                className="w-full pl-10 pr-11 py-3 bg-transparent text-white placeholder-neutral-500 text-sm focus:outline-none"
+                className="w-full pl-10 pr-11 py-3 bg-transparent text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 hover:text-white transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-neutral-700 transition-colors cursor-pointer"
               >
                 {showConfirmPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -266,7 +266,7 @@ export default function ChangePasswordPage() {
             {confirmPassword && (
               <p
                 className={`mt-2 text-[11px] flex items-center gap-1 font-medium ${
-                  isMatching ? "text-green-400" : "text-red-400"
+                  isMatching ? "text-emerald-600" : "text-red-600"
                 }`}
               >
                 {isMatching ? (
@@ -280,7 +280,7 @@ export default function ChangePasswordPage() {
             )}
           </div>
 
-          <div className="pt-4 border-t border-white/10 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-neutral-200 flex items-center justify-end gap-3">
             <button
               type="submit"
               disabled={isLoading || (newPassword.length > 0 && (!isLongEnough || !isMatching))}

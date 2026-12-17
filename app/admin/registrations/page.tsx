@@ -224,8 +224,8 @@ export default function CampRegistrationsPage() {
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Toast Notification */}
       {successToast && (
-        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top-4">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shadow-lg flex items-center gap-2 animate-in slide-in-from-top-4">
+          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
           <span>{successToast}</span>
         </div>
       )}
@@ -233,7 +233,7 @@ export default function CampRegistrationsPage() {
       {/* Top Header & Navigation Tabs */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Module Switcher Tabs */}
-        <div className="inline-flex p-1.5 rounded-2xl bg-[#141414] border border-white/10">
+        <div className="inline-flex p-1.5 rounded-2xl bg-neutral-100 border border-neutral-200">
           <button
             onClick={() => {
               setActiveTab("summer");
@@ -241,8 +241,8 @@ export default function CampRegistrationsPage() {
             }}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === "summer"
-                ? "bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg shadow-orange-950/40"
-                : "text-neutral-400 hover:text-white"
+                ? "bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-md shadow-orange-600/20"
+                : "text-neutral-600 hover:text-neutral-900"
             }`}
           >
             <Sun className="h-4 w-4" />
@@ -256,8 +256,8 @@ export default function CampRegistrationsPage() {
             }}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               activeTab === "winter"
-                ? "bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-lg shadow-blue-950/40"
-                : "text-neutral-400 hover:text-white"
+                ? "bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md shadow-blue-600/20"
+                : "text-neutral-600 hover:text-neutral-900"
             }`}
           >
             <Snowflake className="h-4 w-4" />
@@ -270,7 +270,7 @@ export default function CampRegistrationsPage() {
           <button
             onClick={fetchRegistrations}
             disabled={isLoading}
-            className="p-2.5 rounded-xl bg-[#141414] border border-white/10 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl bg-white border border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 shadow-xs transition-colors cursor-pointer"
             title="Refresh list"
           >
             <RefreshCw
@@ -283,13 +283,13 @@ export default function CampRegistrationsPage() {
       {/* Search Bar & Select All */}
       <div className="flex flex-col sm:flex-row items-center gap-3">
         <div className="relative flex-1 w-full">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={`Search ${activeTab === "summer" ? "Summer" : "Winter"} camp registrations by ID, parent name, email, city...`}
-            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#141414] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] transition-all"
+            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-neutral-200 text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] shadow-xs transition-all"
           />
         </div>
 
@@ -297,7 +297,7 @@ export default function CampRegistrationsPage() {
           <button
             type="button"
             onClick={handleSelectAllFiltered}
-            className="px-4 py-3 rounded-2xl border border-white/10 bg-[#141414] hover:bg-white/10 text-xs font-semibold text-neutral-300 hover:text-white transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto flex items-center justify-center"
+            className="px-4 py-3 rounded-2xl border border-neutral-200 bg-white hover:bg-neutral-50 text-xs font-semibold text-neutral-700 hover:text-neutral-900 shadow-xs transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto flex items-center justify-center"
           >
             {selectedIds.length === filteredList.length && filteredList.length > 0
               ? "Deselect All"
@@ -308,29 +308,29 @@ export default function CampRegistrationsPage() {
 
       {/* Bulk Action Bar */}
       {selectedIds.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-red-950/40 border border-red-500/30 text-white shadow-xl shadow-red-950/30 animate-in slide-in-from-top-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-red-50 border border-red-200 text-neutral-900 shadow-sm animate-in slide-in-from-top-2">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-lg bg-[#D9001B] text-xs font-bold text-white shadow-sm">
               {selectedIds.length}
             </span>
-            <span className="text-xs font-bold text-white">
+            <span className="text-xs font-bold text-neutral-900">
               {selectedIds.length} registration{selectedIds.length > 1 ? "s" : ""} selected
             </span>
-            <span className="text-white/20">|</span>
+            <span className="text-neutral-300">|</span>
             <button
               type="button"
               onClick={handleSelectAllFiltered}
-              className="text-xs text-red-400 hover:text-red-300 font-semibold underline cursor-pointer"
+              className="text-xs text-[#D9001B] hover:text-red-800 font-semibold underline cursor-pointer"
             >
               {selectedIds.length === filteredList.length
                 ? "Deselect all"
                 : `Select all ${filteredList.length} filtered`}
             </button>
-            <span className="text-white/20">|</span>
+            <span className="text-neutral-300">|</span>
             <button
               type="button"
               onClick={() => setSelectedIds([])}
-              className="text-xs text-neutral-400 hover:text-white transition cursor-pointer"
+              className="text-xs text-neutral-600 hover:text-neutral-900 transition cursor-pointer"
             >
               Clear selection
             </button>
@@ -339,7 +339,7 @@ export default function CampRegistrationsPage() {
           <button
             type="button"
             onClick={() => setIsBulkDeleteModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9001B] hover:bg-[#b90017] text-white text-xs font-bold shadow-lg shadow-red-950/50 transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9001B] hover:bg-[#b90017] text-white text-xs font-bold shadow-sm transition cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Delete Selected ({selectedIds.length})</span>
@@ -348,9 +348,9 @@ export default function CampRegistrationsPage() {
       )}
 
       {/* Registrations Table */}
-      <div className="rounded-3xl bg-[#141414] border border-white/10 overflow-hidden shadow-2xl">
+      <div className="rounded-3xl bg-white border border-neutral-200 overflow-hidden shadow-sm">
         {isLoading ? (
-          <div className="py-20 flex flex-col items-center justify-center text-neutral-400">
+          <div className="py-20 flex flex-col items-center justify-center text-neutral-500">
             <Loader2 className="h-8 w-8 animate-spin text-[#D32F2F] mb-3" />
             <p className="text-xs uppercase tracking-wider font-semibold">
               Loading registrations...
@@ -365,7 +365,7 @@ export default function CampRegistrationsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-white/10 bg-[#0f0f0f] text-neutral-400 uppercase tracking-wider text-[11px] font-bold">
+                <tr className="border-b border-neutral-200 bg-neutral-50 text-neutral-600 uppercase tracking-wider text-[11px] font-bold">
                   <th className="py-4 px-4 w-10 text-center">
                     <input
                       type="checkbox"
@@ -374,7 +374,7 @@ export default function CampRegistrationsPage() {
                         paginatedList.every((item) => selectedIds.includes(item.id))
                       }
                       onChange={handleSelectPage}
-                      className="w-4 h-4 rounded border-white/20 bg-white/5 accent-[#D9001B] cursor-pointer align-middle"
+                      className="w-4 h-4 rounded border-neutral-300 bg-white accent-[#D9001B] cursor-pointer align-middle"
                       title={
                         paginatedList.every((item) => selectedIds.includes(item.id))
                           ? "Deselect page"
@@ -390,7 +390,7 @@ export default function CampRegistrationsPage() {
                   <th className="py-4 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-neutral-100">
                 {paginatedList.map((item) => {
                   const children = Array.isArray(item.children)
                     ? item.children
@@ -404,8 +404,8 @@ export default function CampRegistrationsPage() {
                       key={item.id}
                       className={`transition-colors ${
                         isSelected
-                          ? "bg-red-500/10 hover:bg-red-500/15"
-                          : "hover:bg-white/[0.02]"
+                          ? "bg-red-50/80 hover:bg-red-100/60"
+                          : "hover:bg-neutral-50"
                       }`}
                     >
                       {/* Checkbox */}
@@ -414,29 +414,29 @@ export default function CampRegistrationsPage() {
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelect(item.id)}
-                          className="w-4 h-4 rounded border-white/20 bg-white/5 accent-[#D9001B] cursor-pointer align-middle"
+                          className="w-4 h-4 rounded border-neutral-300 bg-white accent-[#D9001B] cursor-pointer align-middle"
                         />
                       </td>
                       {/* Name / ID */}
                       <td className="py-4 px-6">
                         <div>
-                          <div className="font-bold text-white text-sm">
+                          <div className="font-bold text-neutral-900 text-sm">
                             {item.parentGuardianName}
                           </div>
-                          <div className="text-[11px] font-mono text-neutral-400 mt-0.5">
+                          <div className="text-[11px] font-mono text-neutral-500 mt-0.5">
                             {item.registrationId}
                           </div>
                         </div>
                       </td>
 
                       {/* Contact */}
-                      <td className="py-4 px-6 text-neutral-300 space-y-0.5">
+                      <td className="py-4 px-6 text-neutral-700 space-y-0.5">
                         <div className="flex items-center gap-1.5">
-                          <Mail className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                          <Mail className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
                           <span>{item.email}</span>
                         </div>
-                        <div className="flex items-center gap-1.5 text-neutral-400 text-[11px]">
-                          <Phone className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                        <div className="flex items-center gap-1.5 text-neutral-500 text-[11px]">
+                          <Phone className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
                           <span>
                             {item.countryCode} {item.contactNumber}
                           </span>
@@ -445,20 +445,20 @@ export default function CampRegistrationsPage() {
 
                       {/* Children Count */}
                       <td className="py-4 px-6">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-neutral-200">
-                          <Users className="h-3.5 w-3.5 text-neutral-400" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-neutral-100 border border-neutral-200 text-neutral-700">
+                          <Users className="h-3.5 w-3.5 text-neutral-500" />
                           {children.length}{" "}
                           {children.length === 1 ? "Child" : "Children"}
                         </span>
                       </td>
 
                       {/* Total Amount */}
-                      <td className="py-4 px-6 text-right font-extrabold text-emerald-400 text-sm">
+                      <td className="py-4 px-6 text-right font-extrabold text-emerald-600 text-sm">
                         {formatCurrency(item.totalAmount)}
                       </td>
 
                       {/* Date */}
-                      <td className="py-4 px-6 text-neutral-300 font-medium text-xs">
+                      <td className="py-4 px-6 text-neutral-600 font-medium text-xs">
                         {formatDate(item.createdAt)}
                       </td>
 
@@ -467,14 +467,14 @@ export default function CampRegistrationsPage() {
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => setSelectedItem(item)}
-                            className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-200 hover:text-white border border-white/10 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-900 border border-neutral-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                             title="View Details"
                           >
                             <Eye className="h-3.5 w-3.5" />
                           </button>
                           <button
                             onClick={() => setItemToDelete(item)}
-                            className="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/20 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#D32F2F] hover:text-red-700 border border-red-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                             title="Delete Registration"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -489,11 +489,11 @@ export default function CampRegistrationsPage() {
           </div>
 
           {/* Pagination Controls */}
-            <div className="px-6 py-4 border-t border-white/10 bg-[#0f0f0f] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-              <div className="text-neutral-400">
-                Showing <span className="font-bold text-white">{startIndex}</span> to{" "}
-                <span className="font-bold text-white">{endIndex}</span> of{" "}
-                <span className="font-bold text-white">{filteredList.length}</span> registrations
+            <div className="px-6 py-4 border-t border-neutral-200 bg-neutral-50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <div className="text-neutral-600">
+                Showing <span className="font-bold text-neutral-900">{startIndex}</span> to{" "}
+                <span className="font-bold text-neutral-900">{endIndex}</span> of{" "}
+                <span className="font-bold text-neutral-900">{filteredList.length}</span> registrations
               </div>
 
               {totalPages > 1 && (
@@ -502,7 +502,7 @@ export default function CampRegistrationsPage() {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={validCurrentPage === 1}
-                    className="p-2 rounded-xl border border-white/10 bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                    className="p-2 rounded-xl border border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                     title="Previous Page"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -511,7 +511,7 @@ export default function CampRegistrationsPage() {
                   {getPageNumbers().map((pageNum, idx) => {
                     if (pageNum === "...") {
                       return (
-                        <span key={`ellipsis-${idx}`} className="px-2 text-neutral-500 font-bold">
+                        <span key={`ellipsis-${idx}`} className="px-2 text-neutral-400 font-bold">
                           ...
                         </span>
                       );
@@ -527,8 +527,8 @@ export default function CampRegistrationsPage() {
                         onClick={() => setCurrentPage(page)}
                         className={`min-w-8 h-8 px-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                           isActive
-                            ? "bg-[#D9001B] text-white shadow-md shadow-red-950/50 font-bold"
-                            : "bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white border border-white/10"
+                            ? "bg-[#D9001B] text-white shadow-sm font-bold"
+                            : "bg-white hover:bg-neutral-100 text-neutral-700 hover:text-neutral-900 border border-neutral-200"
                         }`}
                       >
                         {page}
@@ -540,7 +540,7 @@ export default function CampRegistrationsPage() {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={validCurrentPage === totalPages}
-                    className="p-2 rounded-xl border border-white/10 bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                    className="p-2 rounded-xl border border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                     title="Next Page"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -564,15 +564,15 @@ export default function CampRegistrationsPage() {
           <div className="space-y-6">
             {/* Parent & Contact Grid */}
             <div>
-              <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-3">
+              <h4 className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-3">
                 Parent / Guardian Information
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#0f0f0f] border border-white/5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4 rounded-2xl bg-neutral-50 border border-neutral-200">
                 <div>
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">
                     Parent Name
                   </p>
-                  <p className="text-sm font-bold text-white mt-0.5">
+                  <p className="text-sm font-bold text-neutral-900 mt-0.5">
                     {selectedItem.parentGuardianName}
                   </p>
                 </div>
@@ -580,7 +580,7 @@ export default function CampRegistrationsPage() {
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">
                     Relation
                   </p>
-                  <p className="text-sm text-neutral-300 mt-0.5">
+                  <p className="text-sm text-neutral-700 mt-0.5">
                     {selectedItem.relationToChild || "N/A"}
                   </p>
                 </div>
@@ -588,7 +588,7 @@ export default function CampRegistrationsPage() {
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">
                     Email
                   </p>
-                  <p className="text-sm text-neutral-300 mt-0.5">
+                  <p className="text-sm text-neutral-700 mt-0.5">
                     {selectedItem.email}
                   </p>
                 </div>
@@ -596,7 +596,7 @@ export default function CampRegistrationsPage() {
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">
                     Primary Contact
                   </p>
-                  <p className="text-sm text-neutral-300 mt-0.5">
+                  <p className="text-sm text-neutral-700 mt-0.5">
                     {selectedItem.countryCode} {selectedItem.contactNumber}
                   </p>
                 </div>
@@ -605,7 +605,7 @@ export default function CampRegistrationsPage() {
                     <p className="text-[10px] text-neutral-500 uppercase font-semibold">
                       Secondary Contact
                     </p>
-                    <p className="text-sm text-neutral-300 mt-0.5">
+                    <p className="text-sm text-neutral-700 mt-0.5">
                       {selectedItem.secondaryCountryCode}{" "}
                       {selectedItem.secondaryContactNumber}
                     </p>
@@ -615,7 +615,7 @@ export default function CampRegistrationsPage() {
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">
                     Location
                   </p>
-                  <p className="text-sm text-neutral-300 mt-0.5">
+                  <p className="text-sm text-neutral-700 mt-0.5">
                     {[
                       selectedItem.address,
                       selectedItem.city,
@@ -631,7 +631,7 @@ export default function CampRegistrationsPage() {
 
             {/* Children List */}
             <div>
-              <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-3">
+              <h4 className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-3">
                 Registered Children
               </h4>
               <div className="space-y-3">
@@ -653,23 +653,23 @@ export default function CampRegistrationsPage() {
                   return children.map((c: any, index: number) => (
                     <div
                       key={index}
-                      className="p-4 rounded-2xl bg-[#0f0f0f] border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="h-6 w-6 rounded-full bg-red-950/60 border border-red-500/30 text-red-400 font-bold text-xs flex items-center justify-center">
+                          <span className="h-6 w-6 rounded-full bg-red-50 border border-red-200 text-[#D32F2F] font-bold text-xs flex items-center justify-center">
                             {index + 1}
                           </span>
-                          <span className="font-bold text-white text-sm">
+                          <span className="font-bold text-neutral-900 text-sm">
                             {c.name || c.childName || `Child ${index + 1}`}
                           </span>
                           {c.gender && (
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-neutral-400 uppercase">
+                            <span className="text-[10px] px-2 py-0.5 rounded bg-white border border-neutral-200 text-neutral-600 uppercase">
                               {c.gender}
                             </span>
                           )}
                         </div>
-                        <div className="mt-1 text-xs text-neutral-400 flex flex-wrap gap-x-4 gap-y-1">
+                        <div className="mt-1 text-xs text-neutral-500 flex flex-wrap gap-x-4 gap-y-1">
                           {c.dateOfBirth && (
                             <span>DOB: {formatDate(c.dateOfBirth)}</span>
                           )}
@@ -677,12 +677,12 @@ export default function CampRegistrationsPage() {
                             <span>Age: {c.age} yrs</span>
                           )}
                           {c.tierLabel && (
-                            <span className="text-neutral-300 font-medium">
+                            <span className="text-neutral-700 font-medium">
                               Tier: {c.tierLabel}
                             </span>
                           )}
                           {c.discountLabel && c.discountPercent > 0 && (
-                            <span className="text-amber-400 font-medium">
+                            <span className="text-amber-600 font-medium">
                               {c.discountLabel}
                             </span>
                           )}
@@ -691,7 +691,7 @@ export default function CampRegistrationsPage() {
                           )}
                         </div>
                         {c.medicalConditions && (
-                          <p className="mt-1.5 text-xs text-amber-400/90 font-medium">
+                          <p className="mt-1.5 text-xs text-amber-700 font-medium">
                             Medical notes: {c.medicalConditions}
                           </p>
                         )}
@@ -702,7 +702,7 @@ export default function CampRegistrationsPage() {
                           <p className="text-[10px] text-neutral-500 uppercase font-semibold">
                             Tier Fee
                           </p>
-                          <p className="text-sm font-bold text-emerald-400">
+                          <p className="text-sm font-bold text-emerald-600">
                             {formatCurrency(c.fee)}
                           </p>
                         </div>
@@ -715,34 +715,34 @@ export default function CampRegistrationsPage() {
 
             {/* Payment Breakdown */}
             <div>
-              <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-3">
+              <h4 className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-3">
                 Payment &amp; Transaction Breakdown
               </h4>
-              <div className="p-4 rounded-2xl bg-[#0f0f0f] border border-white/5 space-y-2 text-xs">
-                <div className="flex justify-between text-neutral-300">
+              <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2 text-xs">
+                <div className="flex justify-between text-neutral-700">
                   <span>Subtotal</span>
                   <span>{formatCurrency(selectedItem.subtotal)}</span>
                 </div>
                 {parseFloat(selectedItem.siblingDiscount || 0) > 0 && (
-                  <div className="flex justify-between text-amber-400">
+                  <div className="flex justify-between text-amber-600">
                     <span>Sibling Discount</span>
                     <span>-{formatCurrency(selectedItem.siblingDiscount)}</span>
                   </div>
                 )}
                 {parseFloat(selectedItem.processingFee || 0) > 0 && (
-                  <div className="flex justify-between text-neutral-400">
+                  <div className="flex justify-between text-neutral-500">
                     <span>Processing Fee</span>
                     <span>+{formatCurrency(selectedItem.processingFee)}</span>
                   </div>
                 )}
-                <div className="pt-2 border-t border-white/10 flex justify-between font-extrabold text-sm text-white">
+                <div className="pt-2 border-t border-neutral-200 flex justify-between font-extrabold text-sm text-neutral-900">
                   <span>Total Paid</span>
-                  <span className="text-emerald-400">
+                  <span className="text-emerald-600">
                     {formatCurrency(selectedItem.totalAmount)}
                   </span>
                 </div>
                 {selectedItem.stripeCheckoutSessionId && (
-                  <div className="pt-2 border-t border-white/5 flex justify-between text-[11px] text-neutral-500 font-mono">
+                  <div className="pt-2 border-t border-neutral-200 flex justify-between text-[11px] text-neutral-500 font-mono">
                     <span>Stripe Session ID</span>
                     <span className="truncate max-w-[200px]">
                       {selectedItem.stripeCheckoutSessionId}
@@ -754,17 +754,17 @@ export default function CampRegistrationsPage() {
 
             {selectedItem.message && (
               <div>
-                <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-2">
+                <h4 className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-2">
                   Parent Message / Notes
                 </h4>
-                <div className="p-4 rounded-2xl bg-[#0f0f0f] border border-white/5 text-xs text-neutral-300 leading-relaxed">
+                <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-700 leading-relaxed">
                   {selectedItem.message}
                 </div>
               </div>
             )}
 
             {/* Delete button inside modal */}
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+            <div className="pt-4 border-t border-neutral-200 flex items-center justify-between">
               <span className="text-xs text-neutral-500">Delete this record?</span>
               <button
                 type="button"
@@ -773,7 +773,7 @@ export default function CampRegistrationsPage() {
                   setSelectedItem(null);
                   setItemToDelete(target);
                 }}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 transition cursor-pointer"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#D32F2F] hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete Registration</span>

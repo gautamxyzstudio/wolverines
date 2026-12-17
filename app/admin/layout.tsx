@@ -36,14 +36,14 @@ export default function AdminLayout({
   }, [pathname, isAuthPage, router]);
 
   if (isAuthPage) {
-    return <div className="min-h-screen bg-[#0b0b0b] text-white">{children}</div>;
+    return <div className="min-h-screen bg-white text-neutral-900">{children}</div>;
   }
 
   if (isCheckingAuth) {
     return (
-      <div className="min-h-screen bg-[#0b0b0b] flex flex-col items-center justify-center text-white">
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center text-neutral-900">
         <Loader2 className="h-10 w-10 animate-spin text-[#D32F2F] mb-4" />
-        <p className="text-sm font-semibold text-neutral-400 tracking-wider uppercase">
+        <p className="text-sm font-semibold text-neutral-600 tracking-wider uppercase">
           Verifying Admin Credentials...
         </p>
       </div>
@@ -91,7 +91,7 @@ export default function AdminLayout({
   const headerInfo = getHeaderInfo();
 
   return (
-    <div className="min-h-screen bg-[#0b0b0b] text-white flex">
+    <div className="min-h-screen bg-white text-neutral-900 flex">
       {/* Sidebar */}
       <AdminSidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
 

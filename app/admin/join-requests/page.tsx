@@ -198,8 +198,8 @@ export default function JoinRequestsPage() {
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Toast Notification */}
       {successToast && (
-        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top-4">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shadow-lg flex items-center gap-2 animate-in slide-in-from-top-4">
+          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
           <span>{successToast}</span>
         </div>
       )}
@@ -208,13 +208,13 @@ export default function JoinRequestsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-center gap-3 flex-1 max-w-xl">
           <div className="relative flex-1 w-full">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search applicants by child, parent, email, city..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#141414] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] transition-all"
+              className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white border border-neutral-200 text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] shadow-xs transition-all"
             />
           </div>
 
@@ -222,7 +222,7 @@ export default function JoinRequestsPage() {
             <button
               type="button"
               onClick={handleSelectAllFiltered}
-              className="px-3.5 py-2.5 rounded-2xl border border-white/10 bg-[#141414] hover:bg-white/10 text-xs font-semibold text-neutral-300 hover:text-white transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto flex items-center justify-center"
+              className="px-3.5 py-2.5 rounded-2xl border border-neutral-200 bg-white hover:bg-neutral-50 text-xs font-semibold text-neutral-700 hover:text-neutral-900 shadow-xs transition cursor-pointer whitespace-nowrap self-stretch sm:self-auto flex items-center justify-center"
             >
               {selectedIds.length === filteredRequests.length && filteredRequests.length > 0
                 ? "Deselect All"
@@ -235,7 +235,7 @@ export default function JoinRequestsPage() {
           <button
             onClick={fetchJoinRequests}
             disabled={isLoading}
-            className="p-2.5 rounded-xl bg-[#141414] border border-white/10 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl bg-white border border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 shadow-xs transition-colors cursor-pointer"
             title="Refresh requests"
           >
             <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
@@ -245,29 +245,29 @@ export default function JoinRequestsPage() {
 
       {/* Bulk Action Bar */}
       {selectedIds.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-red-950/40 border border-red-500/30 text-white shadow-xl shadow-red-950/30 animate-in slide-in-from-top-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-red-50 border border-red-200 text-neutral-900 shadow-sm animate-in slide-in-from-top-2">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-lg bg-[#D9001B] text-xs font-bold text-white shadow-sm">
               {selectedIds.length}
             </span>
-            <span className="text-xs font-bold text-white">
+            <span className="text-xs font-bold text-neutral-900">
               {selectedIds.length} request(s) selected
             </span>
-            <span className="text-white/20">|</span>
+            <span className="text-neutral-300">|</span>
             <button
               type="button"
               onClick={handleSelectAllFiltered}
-              className="text-xs text-red-400 hover:text-red-300 font-semibold underline cursor-pointer"
+              className="text-xs text-[#D9001B] hover:text-red-800 font-semibold underline cursor-pointer"
             >
               {selectedIds.length === filteredRequests.length
                 ? "Deselect all"
                 : `Select all ${filteredRequests.length} filtered`}
             </button>
-            <span className="text-white/20">|</span>
+            <span className="text-neutral-300">|</span>
             <button
               type="button"
               onClick={() => setSelectedIds([])}
-              className="text-xs text-neutral-400 hover:text-white transition cursor-pointer"
+              className="text-xs text-neutral-600 hover:text-neutral-900 transition cursor-pointer"
             >
               Clear selection
             </button>
@@ -276,7 +276,7 @@ export default function JoinRequestsPage() {
           <button
             type="button"
             onClick={() => setIsBulkDeleteModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9001B] hover:bg-[#b90017] text-white text-xs font-bold shadow-lg shadow-red-950/50 transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9001B] hover:bg-[#b90017] text-white text-xs font-bold shadow-sm transition cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Delete Selected ({selectedIds.length})</span>
@@ -285,9 +285,9 @@ export default function JoinRequestsPage() {
       )}
 
       {/* Requests Table */}
-      <div className="rounded-3xl bg-[#141414] border border-white/10 overflow-hidden shadow-2xl">
+      <div className="rounded-3xl bg-white border border-neutral-200 overflow-hidden shadow-sm">
         {isLoading ? (
-          <div className="py-20 flex flex-col items-center justify-center text-neutral-400">
+          <div className="py-20 flex flex-col items-center justify-center text-neutral-500">
             <Loader2 className="h-8 w-8 animate-spin text-[#D32F2F] mb-3" />
             <p className="text-xs uppercase tracking-wider font-semibold">Loading join requests...</p>
           </div>
@@ -300,7 +300,7 @@ export default function JoinRequestsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-white/10 bg-[#0f0f0f] text-neutral-400 uppercase tracking-wider text-[11px] font-bold">
+                <tr className="border-b border-neutral-200 bg-neutral-50 text-neutral-600 uppercase tracking-wider text-[11px] font-bold">
                   <th className="py-4 px-4 w-10 text-center">
                     <input
                       type="checkbox"
@@ -309,7 +309,7 @@ export default function JoinRequestsPage() {
                         paginatedRequests.every((r) => selectedIds.includes(r.id))
                       }
                       onChange={handleSelectPage}
-                      className="w-4 h-4 rounded border-white/20 bg-white/5 accent-[#D9001B] cursor-pointer align-middle"
+                      className="w-4 h-4 rounded border-neutral-300 bg-white accent-[#D9001B] cursor-pointer align-middle"
                       title={
                         paginatedRequests.every((r) => selectedIds.includes(r.id))
                           ? "Deselect page"
@@ -325,7 +325,7 @@ export default function JoinRequestsPage() {
                   <th className="py-4 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-neutral-100">
                 {paginatedRequests.map((r) => {
                   const isSelected = selectedIds.includes(r.id);
 
@@ -334,8 +334,8 @@ export default function JoinRequestsPage() {
                       key={r.id}
                       className={`transition-colors ${
                         isSelected
-                          ? "bg-red-500/10 hover:bg-red-500/15"
-                          : "hover:bg-white/[0.02]"
+                          ? "bg-red-50/80 hover:bg-red-100/60"
+                          : "hover:bg-neutral-50"
                       }`}
                     >
                       {/* Checkbox */}
@@ -344,17 +344,17 @@ export default function JoinRequestsPage() {
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelect(r.id)}
-                          className="w-4 h-4 rounded border-white/20 bg-white/5 accent-[#D9001B] cursor-pointer align-middle"
+                          className="w-4 h-4 rounded border-neutral-300 bg-white accent-[#D9001B] cursor-pointer align-middle"
                         />
                       </td>
                     {/* Child Name */}
                     <td className="py-4 px-6">
-                      <div className="font-bold text-white text-sm">
+                      <div className="font-bold text-neutral-900 text-sm">
                         {r.childName}
                       </div>
                       {r.gender && (
-                        <div className="text-[11px] text-neutral-400 mt-0.5">
-                          <span className="px-1.5 py-0.5 rounded bg-white/5 uppercase text-[10px]">
+                        <div className="text-[11px] text-neutral-500 mt-0.5">
+                          <span className="px-1.5 py-0.5 rounded bg-neutral-100 border border-neutral-200 text-neutral-600 uppercase text-[10px]">
                             {r.gender}
                           </span>
                         </div>
@@ -363,22 +363,22 @@ export default function JoinRequestsPage() {
 
                     {/* Parent Name */}
                     <td className="py-4 px-6">
-                      <div className="font-semibold text-neutral-200">
+                      <div className="font-semibold text-neutral-800">
                         {r.parentGuardianName}
                       </div>
-                      <div className="text-[11px] text-neutral-400">
+                      <div className="text-[11px] text-neutral-500">
                         {r.relationToChild || "Parent"}
                       </div>
                     </td>
 
                     {/* Contact */}
-                    <td className="py-4 px-6 text-neutral-300 space-y-0.5">
+                    <td className="py-4 px-6 text-neutral-700 space-y-0.5">
                       <div className="flex items-center gap-1.5">
-                        <Mail className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                        <Mail className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
                         <span>{r.email}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-neutral-400 text-[11px]">
-                        <Phone className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                      <div className="flex items-center gap-1.5 text-neutral-500 text-[11px]">
+                        <Phone className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
                         <span>
                           {r.countryCode} {r.contactNumber}
                         </span>
@@ -386,15 +386,15 @@ export default function JoinRequestsPage() {
                     </td>
 
                     {/* Location */}
-                    <td className="py-4 px-6 text-neutral-400">
+                    <td className="py-4 px-6 text-neutral-600">
                       <div className="flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                        <MapPin className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
                         <span>{r.city || "Abbotsford"}, {r.country || "Canada"}</span>
                       </div>
                     </td>
 
                     {/* Date */}
-                    <td className="py-4 px-6 text-neutral-400">
+                    <td className="py-4 px-6 text-neutral-600">
                       {formatDate(r.createdAt)}
                     </td>
 
@@ -403,14 +403,14 @@ export default function JoinRequestsPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           onClick={() => setSelectedRequest(r)}
-                          className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-200 hover:text-white border border-white/10 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-900 border border-neutral-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                           title="View Details"
                         >
                           <Eye className="h-3.5 w-3.5" />
                         </button>
                         <button
                           onClick={() => setItemToDelete(r)}
-                          className="px-3.5 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/20 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#D32F2F] hover:text-red-700 border border-red-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                           title="Delete Join Request"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -425,11 +425,11 @@ export default function JoinRequestsPage() {
           </div>
 
           {/* Pagination Controls */}
-            <div className="px-6 py-4 border-t border-white/10 bg-[#0f0f0f] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-              <div className="text-neutral-400">
-                Showing <span className="font-bold text-white">{startIndex}</span> to{" "}
-                <span className="font-bold text-white">{endIndex}</span> of{" "}
-                <span className="font-bold text-white">{filteredRequests.length}</span> requests
+            <div className="px-6 py-4 border-t border-neutral-200 bg-neutral-50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <div className="text-neutral-600">
+                Showing <span className="font-bold text-neutral-900">{startIndex}</span> to{" "}
+                <span className="font-bold text-neutral-900">{endIndex}</span> of{" "}
+                <span className="font-bold text-neutral-900">{filteredRequests.length}</span> requests
               </div>
 
               {totalPages > 1 && (
@@ -438,7 +438,7 @@ export default function JoinRequestsPage() {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={validCurrentPage === 1}
-                    className="p-2 rounded-xl border border-white/10 bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                    className="p-2 rounded-xl border border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                     title="Previous Page"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -447,7 +447,7 @@ export default function JoinRequestsPage() {
                   {getPageNumbers().map((pageNum, idx) => {
                     if (pageNum === "...") {
                       return (
-                        <span key={`ellipsis-${idx}`} className="px-2 text-neutral-500 font-bold">
+                        <span key={`ellipsis-${idx}`} className="px-2 text-neutral-400 font-bold">
                           ...
                         </span>
                       );
@@ -463,8 +463,8 @@ export default function JoinRequestsPage() {
                         onClick={() => setCurrentPage(page)}
                         className={`min-w-8 h-8 px-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                           isActive
-                            ? "bg-[#D9001B] text-white shadow-md shadow-red-950/50 font-bold"
-                            : "bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white border border-white/10"
+                            ? "bg-[#D9001B] text-white shadow-sm font-bold"
+                            : "bg-white hover:bg-neutral-100 text-neutral-700 hover:text-neutral-900 border border-neutral-200"
                         }`}
                       >
                         {page}
@@ -476,7 +476,7 @@ export default function JoinRequestsPage() {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={validCurrentPage === totalPages}
-                    className="p-2 rounded-xl border border-white/10 bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                    className="p-2 rounded-xl border border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                     title="Next Page"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -500,46 +500,46 @@ export default function JoinRequestsPage() {
           <div className="space-y-6">
             {/* Child Profile */}
             <div>
-              <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-3">
+              <h4 className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-3">
                 Child / Player Profile
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#0f0f0f] border border-white/5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-neutral-50 border border-neutral-200">
                 <div>
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">Child Full Name</p>
-                  <p className="text-sm font-bold text-white mt-0.5">{selectedRequest.childName}</p>
+                  <p className="text-sm font-bold text-neutral-900 mt-0.5">{selectedRequest.childName}</p>
                 </div>
                 <div>
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">Date of Birth</p>
-                  <p className="text-sm text-neutral-300 mt-0.5">{formatDate(selectedRequest.dateOfBirth)}</p>
+                  <p className="text-sm text-neutral-700 mt-0.5">{formatDate(selectedRequest.dateOfBirth)}</p>
                 </div>
                 <div>
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">Gender</p>
-                  <p className="text-sm text-neutral-300 mt-0.5 capitalize">{selectedRequest.gender || "Not specified"}</p>
+                  <p className="text-sm text-neutral-700 mt-0.5 capitalize">{selectedRequest.gender || "Not specified"}</p>
                 </div>
               </div>
             </div>
 
             {/* Parent & Contact Details */}
             <div>
-              <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-3">
+              <h4 className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-3">
                 Parent / Guardian Contact
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#0f0f0f] border border-white/5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-neutral-50 border border-neutral-200">
                 <div>
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">Guardian Name</p>
-                  <p className="text-sm font-bold text-white mt-0.5">{selectedRequest.parentGuardianName}</p>
+                  <p className="text-sm font-bold text-neutral-900 mt-0.5">{selectedRequest.parentGuardianName}</p>
                 </div>
                 <div>
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">Relation</p>
-                  <p className="text-sm text-neutral-300 mt-0.5">{selectedRequest.relationToChild || "Parent"}</p>
+                  <p className="text-sm text-neutral-700 mt-0.5">{selectedRequest.relationToChild || "Parent"}</p>
                 </div>
                 <div>
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">Email Address</p>
-                  <p className="text-sm text-neutral-300 mt-0.5">{selectedRequest.email}</p>
+                  <p className="text-sm text-neutral-700 mt-0.5">{selectedRequest.email}</p>
                 </div>
                 <div>
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">Phone Number</p>
-                  <p className="text-sm text-neutral-300 mt-0.5">
+                  <p className="text-sm text-neutral-700 mt-0.5">
                     {selectedRequest.countryCode} {selectedRequest.contactNumber}
                   </p>
                 </div>
@@ -547,19 +547,19 @@ export default function JoinRequestsPage() {
                   <>
                     <div>
                       <p className="text-[10px] text-neutral-500 uppercase font-semibold">Secondary Contact</p>
-                      <p className="text-sm text-neutral-300 mt-0.5">
+                      <p className="text-sm text-neutral-700 mt-0.5">
                         {selectedRequest.secondaryCountryCode} {selectedRequest.secondaryContactNumber}
                       </p>
                     </div>
                     <div>
                       <p className="text-[10px] text-neutral-500 uppercase font-semibold">Secondary Relation</p>
-                      <p className="text-sm text-neutral-300 mt-0.5">{selectedRequest.secondaryRelationToChild || "N/A"}</p>
+                      <p className="text-sm text-neutral-700 mt-0.5">{selectedRequest.secondaryRelationToChild || "N/A"}</p>
                     </div>
                   </>
                 )}
                 <div className="sm:col-span-2">
                   <p className="text-[10px] text-neutral-500 uppercase font-semibold">Residential Address</p>
-                  <p className="text-sm text-neutral-300 mt-0.5">
+                  <p className="text-sm text-neutral-700 mt-0.5">
                     {[selectedRequest.address, selectedRequest.city, selectedRequest.postalCode, selectedRequest.country]
                       .filter(Boolean)
                       .join(", ") || "N/A"}
@@ -571,10 +571,10 @@ export default function JoinRequestsPage() {
             {/* Notes / Message */}
             {selectedRequest.message && (
               <div>
-                <h4 className="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-2">
+                <h4 className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-2">
                   Applicant Message / Notes
                 </h4>
-                <div className="p-4 rounded-2xl bg-[#0f0f0f] border border-white/5 text-xs text-neutral-300 leading-relaxed whitespace-pre-wrap">
+                <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 text-xs text-neutral-700 leading-relaxed whitespace-pre-wrap">
                   {selectedRequest.message}
                 </div>
               </div>
@@ -586,7 +586,7 @@ export default function JoinRequestsPage() {
             </div>
 
             {/* Delete button inside modal */}
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+            <div className="pt-4 border-t border-neutral-200 flex items-center justify-between">
               <span className="text-xs text-neutral-500">Delete this application?</span>
               <button
                 type="button"
@@ -595,7 +595,7 @@ export default function JoinRequestsPage() {
                   setSelectedRequest(null);
                   setItemToDelete(target);
                 }}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 transition cursor-pointer"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#D32F2F] hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete Application</span>

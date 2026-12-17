@@ -366,8 +366,8 @@ export default function EventsManagementPage() {
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Toast Notification */}
       {successToast && (
-        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top-4">
-          <CheckCircle className="h-4 w-4 text-emerald-400 shrink-0" />
+        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shadow-lg flex items-center gap-2 animate-in slide-in-from-top-4">
+          <CheckCircle className="h-4 w-4 text-emerald-600 shrink-0" />
           {successToast}
         </div>
       )}
@@ -376,14 +376,14 @@ export default function EventsManagementPage() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
           {/* Tabs */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[#141414] border border-white/10 self-start">
+          <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-neutral-100 border border-neutral-200 self-start">
             <button
               type="button"
               onClick={() => setActiveTab("UPCOMING")}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "UPCOMING"
                   ? "bg-[#D32F2F] text-white shadow-sm"
-                  : "text-neutral-400 hover:text-white"
+                  : "text-neutral-600 hover:text-neutral-900"
               }`}
             >
               Upcoming ({upcomingCount})
@@ -393,8 +393,8 @@ export default function EventsManagementPage() {
               onClick={() => setActiveTab("PAST")}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "PAST"
-                  ? "bg-white/15 text-white shadow-sm"
-                  : "text-neutral-400 hover:text-white"
+                  ? "bg-white text-neutral-900 shadow-sm border border-neutral-200/80"
+                  : "text-neutral-600 hover:text-neutral-900"
               }`}
             >
               Past ({pastCount})
@@ -404,8 +404,8 @@ export default function EventsManagementPage() {
               onClick={() => setActiveTab("ALL")}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "ALL"
-                  ? "bg-white/15 text-white shadow-sm"
-                  : "text-neutral-400 hover:text-white"
+                  ? "bg-white text-neutral-900 shadow-sm border border-neutral-200/80"
+                  : "text-neutral-600 hover:text-neutral-900"
               }`}
             >
               All ({events.length})
@@ -413,13 +413,13 @@ export default function EventsManagementPage() {
           </div>
 
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by day, date, or location..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#141414] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] transition-all"
+              className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white border border-neutral-200 text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] shadow-xs transition-all"
             />
           </div>
         </div>
@@ -428,7 +428,7 @@ export default function EventsManagementPage() {
           <button
             onClick={fetchEvents}
             disabled={isLoading}
-            className="p-2.5 rounded-xl bg-[#141414] border border-white/10 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl bg-white border border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 shadow-xs transition-colors cursor-pointer"
             title="Refresh events"
           >
             <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
@@ -436,7 +436,7 @@ export default function EventsManagementPage() {
 
           <button
             onClick={handleOpenBulk}
-            className="px-4 py-2.5 rounded-xl bg-[#141414] border border-red-500/30 text-red-400 hover:bg-red-950/30 hover:text-red-300 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-[#D32F2F] hover:bg-red-100 hover:text-red-700 text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
           >
             <CalendarRange className="h-4 w-4" />
             Add Recurring Schedule
@@ -444,7 +444,7 @@ export default function EventsManagementPage() {
 
           <button
             onClick={handleOpenCreate}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-950/50 hover:brightness-110 flex items-center gap-2 transition-all cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-md shadow-red-600/20 hover:brightness-110 flex items-center gap-2 transition-all cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             Add New Event
@@ -454,15 +454,15 @@ export default function EventsManagementPage() {
 
       {/* Events Grid */}
       {isLoading ? (
-        <div className="py-20 flex flex-col items-center justify-center text-neutral-400">
+        <div className="py-20 flex flex-col items-center justify-center text-neutral-500">
           <Loader2 className="h-8 w-8 animate-spin text-[#D32F2F] mb-3" />
           <p className="text-xs uppercase tracking-wider font-semibold">Loading events...</p>
         </div>
       ) : filteredEvents.length === 0 ? (
-        <div className="py-20 rounded-3xl bg-[#141414] border border-white/10 text-center text-neutral-500">
-          <Calendar className="h-12 w-12 mx-auto text-neutral-600 mb-3" />
-          <h3 className="text-base font-bold text-white">No Events Found</h3>
-          <p className="text-xs text-neutral-400 mt-1 max-w-sm mx-auto">
+        <div className="py-20 rounded-3xl bg-white border border-neutral-200 text-center text-neutral-500 shadow-sm">
+          <Calendar className="h-12 w-12 mx-auto text-neutral-300 mb-3" />
+          <h3 className="text-base font-bold text-neutral-900">No Events Found</h3>
+          <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
             {searchQuery
               ? "No events match your search term."
               : "No sessions in this category. Click 'Add New Event' or 'Add Recurring Schedule' to add dates."}
@@ -477,8 +477,8 @@ export default function EventsManagementPage() {
             return (
               <div
                 key={ev.id}
-                className={`relative overflow-hidden rounded-3xl bg-[#141414] border p-6 shadow-xl hover:border-white/20 transition-all flex flex-col justify-between group ${
-                  isPast ? "border-white/5 opacity-75" : "border-white/10"
+                className={`relative overflow-hidden rounded-3xl bg-white border p-6 shadow-sm hover:border-neutral-300 hover:shadow-md transition-all flex flex-col justify-between group ${
+                  isPast ? "border-neutral-200 opacity-75" : "border-neutral-200"
                 }`}
               >
                 <div className="space-y-4">
@@ -487,8 +487,8 @@ export default function EventsManagementPage() {
                     <div
                       className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${
                         isPast
-                          ? "bg-white/5 border-white/10 text-neutral-400"
-                          : "bg-red-950/50 border-red-500/30 text-red-400"
+                          ? "bg-neutral-100 border-neutral-200 text-neutral-500"
+                          : "bg-red-50 border-red-200 text-[#D32F2F]"
                       }`}
                     >
                       <Calendar className="h-3.5 w-3.5" />
@@ -502,14 +502,14 @@ export default function EventsManagementPage() {
                       <button
                         onClick={() => handleOpenEdit(ev)}
                         title="Edit event"
-                        className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
                       >
                         <Edit className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => setDeleteEvent(ev)}
                         title="Delete event"
-                        className="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-950/30 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-neutral-500 hover:text-[#D32F2F] hover:bg-red-50 transition-colors cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -518,20 +518,20 @@ export default function EventsManagementPage() {
 
                   {/* Location */}
                   <div>
-                    <h4 className="text-base font-bold text-white flex items-start gap-2">
+                    <h4 className="text-base font-bold text-neutral-900 flex items-start gap-2">
                       <MapPin className="h-4 w-4 text-[#D32F2F] shrink-0 mt-1" />
                       <span>{ev.location}</span>
                     </h4>
                   </div>
 
                   {/* Times */}
-                  <div className="pt-3 border-t border-white/5 flex items-center justify-between text-xs text-neutral-400">
+                  <div className="pt-3 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-600">
                     <span className="flex items-center gap-1.5 font-medium">
-                      <Clock className="h-3.5 w-3.5 text-neutral-500" />
+                      <Clock className="h-3.5 w-3.5 text-neutral-400" />
                       Start: {formatTime(ev.startTime)}
                     </span>
                     <span className="flex items-center gap-1.5 font-medium">
-                      <Clock className="h-3.5 w-3.5 text-neutral-500" />
+                      <Clock className="h-3.5 w-3.5 text-neutral-400" />
                       End: {formatTime(ev.endTime)}
                     </span>
                   </div>
@@ -545,23 +545,23 @@ export default function EventsManagementPage() {
       {/* Create / Edit Single Event Modal */}
       {isFormOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px] animate-in fade-in">
-          <div className="relative w-full max-w-lg rounded-3xl bg-[#141414] border border-white/10 p-6 sm:p-8 shadow-2xl">
+          <div className="relative w-full max-w-lg rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 shadow-2xl shadow-neutral-900/15">
             <button
               onClick={() => setIsFormOpen(false)}
-              className="absolute top-5 right-5 p-1.5 rounded-xl text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="absolute top-5 right-5 p-1.5 rounded-xl text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <h3 className="text-xl font-bold text-white tracking-tight">
+            <h3 className="text-xl font-bold text-neutral-900 tracking-tight">
               {editingEvent ? "Edit Event" : "Create New Event"}
             </h3>
-            <p className="text-xs text-neutral-400 mt-1">
+            <p className="text-xs text-neutral-500 mt-1">
               Fill in the date, venue location, and session schedule times.
             </p>
 
             {formError && (
-              <div className="mt-4 p-3 rounded-xl bg-red-950/50 border border-red-500/30 text-red-300 text-xs font-medium">
+              <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
                 {formError}
               </div>
             )}
@@ -575,7 +575,7 @@ export default function EventsManagementPage() {
               />
 
               <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2">
                   Venue / Location
                 </label>
                 <input
@@ -584,7 +584,7 @@ export default function EventsManagementPage() {
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                   placeholder="e.g. Address - 32470 Haida Dr, Abbotsford, BC V2T 5A6"
                   required
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#D32F2F] transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:bg-white focus:outline-none focus:border-[#D32F2F] transition-all"
                 />
               </div>
 
@@ -608,19 +608,19 @@ export default function EventsManagementPage() {
                 />
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-end gap-3">
+              <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
                   disabled={isSubmitting}
-                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-300 hover:text-white hover:bg-white/5 border border-white/10 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 border border-neutral-200 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-950/50 hover:brightness-110 flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-md shadow-red-600/20 hover:brightness-110 flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   {editingEvent ? "Save Changes" : "Create Event"}
@@ -633,25 +633,25 @@ export default function EventsManagementPage() {
 
       {/* Bulk Recurring Schedule Modal */}
       {isBulkOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px] animate-in fade-in">
-          <div className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#141414] border border-white/10 p-6 sm:p-8 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px] animate-in fade-in">
+          <div className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 shadow-2xl shadow-neutral-900/15">
             <button
               onClick={() => setIsBulkOpen(false)}
-              className="absolute top-5 right-5 p-1.5 rounded-xl text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="absolute top-5 right-5 p-1.5 rounded-xl text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <h3 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+            <h3 className="text-xl font-bold text-neutral-900 tracking-tight flex items-center gap-2">
               <CalendarRange className="h-5 w-5 text-[#D32F2F]" />
               <span>Add Recurring Training Schedule</span>
             </h3>
-            <p className="text-xs text-neutral-400 mt-1">
+            <p className="text-xs text-neutral-500 mt-1">
               Select a date range, training days, venue, and timing to schedule multiple sessions at once (duplicates are automatically skipped).
             </p>
 
             {bulkError && (
-              <div className="mt-4 p-3 rounded-xl bg-red-950/50 border border-red-500/30 text-red-300 text-xs font-medium">
+              <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
                 {bulkError}
               </div>
             )}
@@ -673,7 +673,7 @@ export default function EventsManagementPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2">
                   Training Days
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -687,7 +687,7 @@ export default function EventsManagementPage() {
                         className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                           active
                             ? "bg-[#D32F2F] text-white border-[#D32F2F] shadow-sm"
-                            : "bg-white/[0.04] text-neutral-400 border-white/10 hover:text-white"
+                            : "bg-neutral-50 text-neutral-600 border-neutral-200 hover:bg-neutral-100 hover:text-neutral-900"
                         }`}
                       >
                         {d.label}
@@ -698,7 +698,7 @@ export default function EventsManagementPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2">
                   Venue / Location
                 </label>
                 <input
@@ -707,7 +707,7 @@ export default function EventsManagementPage() {
                   onChange={(e) => setBulkForm({ ...bulkForm, location: e.target.value })}
                   placeholder={DEFAULT_VENUE}
                   required
-                  className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#D32F2F] transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:bg-white focus:outline-none focus:border-[#D32F2F] transition-all"
                 />
               </div>
 
@@ -731,12 +731,12 @@ export default function EventsManagementPage() {
               </div>
 
               {/* Date Preview */}
-              <div className="rounded-2xl bg-black/30 border border-white/10 p-4 space-y-2">
+              <div className="rounded-2xl bg-neutral-50 border border-neutral-200 p-4 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-neutral-300 uppercase tracking-wider">
+                  <span className="font-bold text-neutral-700 uppercase tracking-wider">
                     Matching Dates Preview
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-red-500/15 text-red-400 font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-red-50 text-[#D32F2F] border border-red-200 font-bold">
                     {previewBulkDates.length} session(s)
                   </span>
                 </div>
@@ -745,7 +745,7 @@ export default function EventsManagementPage() {
                     {previewBulkDates.map((dStr) => (
                       <span
                         key={dStr}
-                        className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-neutral-300"
+                        className="px-2.5 py-1 rounded-lg bg-white border border-neutral-200 text-[11px] font-mono text-neutral-700"
                       >
                         {getUtcWeekdayShort(`${dStr}T00:00:00Z`)} {dStr}
                       </span>
@@ -758,19 +758,19 @@ export default function EventsManagementPage() {
                 )}
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-neutral-200 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsBulkOpen(false)}
                   disabled={isBulkSubmitting}
-                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-300 hover:text-white hover:bg-white/5 border border-white/10 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 border border-neutral-200 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isBulkSubmitting || previewBulkDates.length === 0}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-950/50 hover:brightness-110 flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-md shadow-red-600/20 hover:brightness-110 flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
                 >
                   {isBulkSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   Add {previewBulkDates.length} Session(s)

@@ -167,9 +167,9 @@ export default function RichTextEditor({
   const activeOption = FORMAT_OPTIONS.find((o) => o.value === currentFormat) || FORMAT_OPTIONS[0];
 
   return (
-    <div className="w-full rounded-2xl bg-[#141414] border border-white/10 overflow-hidden shadow-lg focus-within:border-[#D32F2F] transition-all">
+    <div className="w-full rounded-2xl bg-white border border-neutral-200 overflow-hidden shadow-sm focus-within:border-[#D32F2F] transition-all">
       {/* Editor Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-1 p-2 bg-[#0f0f0f] border-b border-white/10 text-neutral-300 select-none">
+      <div className="flex flex-wrap items-center justify-between gap-1 p-2 bg-neutral-50 border-b border-neutral-200 text-neutral-600 select-none">
         {/* Left Toolbar Actions */}
         <div className="flex flex-wrap items-center gap-1">
           {/* Custom Styled Block Format Dropdown */}
@@ -178,21 +178,21 @@ export default function RichTextEditor({
               type="button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
               disabled={isSourceMode}
-              className={`px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border ${
-                isDropdownOpen ? "border-[#D32F2F] ring-1 ring-[#D32F2F]" : "border-white/10"
-              } text-xs font-semibold text-white flex items-center gap-2 transition-all cursor-pointer disabled:opacity-30`}
+              className={`px-3 py-1.5 rounded-xl bg-white hover:bg-neutral-100 border ${
+                isDropdownOpen ? "border-[#D32F2F] ring-1 ring-[#D32F2F]" : "border-neutral-300"
+              } text-xs font-semibold text-neutral-800 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-30`}
             >
               <span>{activeOption.label}</span>
               <ChevronDown
-                className={`h-3.5 w-3.5 text-neutral-400 transition-transform duration-200 ${
-                  isDropdownOpen ? "rotate-180 text-white" : ""
+                className={`h-3.5 w-3.5 text-neutral-500 transition-transform duration-200 ${
+                  isDropdownOpen ? "rotate-180 text-neutral-900" : ""
                 }`}
               />
             </button>
 
-            {/* Custom Dark Dropdown Popover */}
+            {/* Custom Light Dropdown Popover */}
             {isDropdownOpen && (
-              <div className="absolute top-full left-0 mt-1.5 z-50 w-52 rounded-2xl bg-[#181818] border border-white/15 p-1.5 shadow-2xl shadow-black/95 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute top-full left-0 mt-1.5 z-50 w-52 rounded-2xl bg-white border border-neutral-200 p-1.5 shadow-xl shadow-neutral-900/15 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150">
                 {FORMAT_OPTIONS.map((opt) => {
                   const isSelected = opt.value === currentFormat;
                   return (
@@ -202,8 +202,8 @@ export default function RichTextEditor({
                       onClick={() => handleSelectFormat(opt.value)}
                       className={`w-full px-3 py-2 rounded-xl text-left text-xs transition-all flex items-center justify-between cursor-pointer ${
                         isSelected
-                          ? "bg-[#D32F2F] text-white font-bold shadow-md shadow-red-950"
-                          : "text-neutral-300 hover:bg-white/10 hover:text-white"
+                          ? "bg-[#D32F2F] text-white font-bold shadow-sm shadow-red-600/20"
+                          : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900"
                       }`}
                     >
                       <div>
@@ -220,14 +220,14 @@ export default function RichTextEditor({
             )}
           </div>
 
-          <div className="h-4 w-[1px] bg-white/10 mx-1" />
+          <div className="h-4 w-[1px] bg-neutral-200 mx-1" />
 
           {/* Inline Styles */}
           <button
             type="button"
             onClick={() => exec("bold")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Bold (Ctrl+B)"
           >
             <Bold className="h-4 w-4" />
@@ -236,7 +236,7 @@ export default function RichTextEditor({
             type="button"
             onClick={() => exec("italic")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Italic (Ctrl+I)"
           >
             <Italic className="h-4 w-4" />
@@ -245,7 +245,7 @@ export default function RichTextEditor({
             type="button"
             onClick={() => exec("underline")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Underline (Ctrl+U)"
           >
             <Underline className="h-4 w-4" />
@@ -254,20 +254,20 @@ export default function RichTextEditor({
             type="button"
             onClick={() => exec("strikeThrough")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Strikethrough"
           >
             <Strikethrough className="h-4 w-4" />
           </button>
 
-          <div className="h-4 w-[1px] bg-white/10 mx-1" />
+          <div className="h-4 w-[1px] bg-neutral-200 mx-1" />
 
           {/* Lists */}
           <button
             type="button"
             onClick={() => exec("insertUnorderedList")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Bullet List"
           >
             <List className="h-4 w-4" />
@@ -276,7 +276,7 @@ export default function RichTextEditor({
             type="button"
             onClick={() => exec("insertOrderedList")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Numbered List"
           >
             <ListOrdered className="h-4 w-4" />
@@ -285,20 +285,20 @@ export default function RichTextEditor({
             type="button"
             onClick={() => exec("formatBlock", "<blockquote>")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Quote Block"
           >
             <Quote className="h-4 w-4" />
           </button>
 
-          <div className="h-4 w-[1px] bg-white/10 mx-1" />
+          <div className="h-4 w-[1px] bg-neutral-200 mx-1" />
 
           {/* Alignment */}
           <button
             type="button"
             onClick={() => exec("justifyLeft")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Align Left"
           >
             <AlignLeft className="h-4 w-4" />
@@ -307,7 +307,7 @@ export default function RichTextEditor({
             type="button"
             onClick={() => exec("justifyCenter")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Align Center"
           >
             <AlignCenter className="h-4 w-4" />
@@ -316,20 +316,20 @@ export default function RichTextEditor({
             type="button"
             onClick={() => exec("justifyRight")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Align Right"
           >
             <AlignRight className="h-4 w-4" />
           </button>
 
-          <div className="h-4 w-[1px] bg-white/10 mx-1" />
+          <div className="h-4 w-[1px] bg-neutral-200 mx-1" />
 
           {/* Media & Inserts */}
           <button
             type="button"
             onClick={handleAddLink}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Insert Link"
           >
             <LinkIcon className="h-4 w-4" />
@@ -338,7 +338,7 @@ export default function RichTextEditor({
             type="button"
             onClick={handleAddImage}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Insert Image by URL"
           >
             <ImageIcon className="h-4 w-4" />
@@ -347,7 +347,7 @@ export default function RichTextEditor({
             type="button"
             onClick={() => exec("insertHorizontalRule")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Horizontal Divider"
           >
             <Minus className="h-4 w-4" />
@@ -356,20 +356,20 @@ export default function RichTextEditor({
             type="button"
             onClick={() => exec("removeFormat")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Clear Formatting"
           >
             <RemoveFormatting className="h-4 w-4" />
           </button>
 
-          <div className="h-4 w-[1px] bg-white/10 mx-1" />
+          <div className="h-4 w-[1px] bg-neutral-200 mx-1" />
 
           {/* Undo / Redo */}
           <button
             type="button"
             onClick={() => exec("undo")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Undo"
           >
             <RotateCcw className="h-4 w-4" />
@@ -378,7 +378,7 @@ export default function RichTextEditor({
             type="button"
             onClick={() => exec("redo")}
             disabled={isSourceMode}
-            className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-colors cursor-pointer disabled:opacity-30"
+            className="p-1.5 rounded-lg hover:bg-neutral-200/70 hover:text-neutral-900 transition-colors cursor-pointer disabled:opacity-30"
             title="Redo"
           >
             <RotateCw className="h-4 w-4" />
@@ -392,7 +392,7 @@ export default function RichTextEditor({
           className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
             isSourceMode
               ? "bg-[#D32F2F] text-white"
-              : "bg-white/5 hover:bg-white/10 text-neutral-300"
+              : "bg-white border border-neutral-200 hover:bg-neutral-100 text-neutral-700"
           }`}
           title={isSourceMode ? "Switch to Visual Mode" : "Switch to HTML Code Mode"}
         >
@@ -416,7 +416,7 @@ export default function RichTextEditor({
           value={htmlSource}
           onChange={handleSourceChange}
           placeholder="Edit raw HTML source code here..."
-          className="w-full p-4 bg-[#101010] text-emerald-400 font-mono text-xs focus:outline-none resize-y leading-relaxed"
+          className="w-full p-4 bg-neutral-50 text-emerald-800 font-mono text-xs focus:outline-none resize-y leading-relaxed"
           style={{ minHeight }}
         />
       ) : (
@@ -426,20 +426,20 @@ export default function RichTextEditor({
           onInput={handleInput}
           onKeyDown={handleKeyDown}
           data-placeholder={placeholder}
-          className="p-4 text-white text-sm focus:outline-none overflow-y-auto leading-relaxed prose prose-invert max-w-none empty:before:content-[attr(data-placeholder)] empty:before:text-neutral-500 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:text-white [&_h3]:text-lg [&_h3]:font-bold [&_h3]:mt-3 [&_h3]:mb-1.5 [&_h3]:text-white [&_h4]:text-base [&_h4]:font-semibold [&_h4]:mt-2 [&_h4]:mb-1 [&_p]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_blockquote]:border-l-2 [&_blockquote]:border-[#D32F2F] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-neutral-300 [&_blockquote]:my-3 [&_a]:text-[#D32F2F] [&_a]:underline [&_img]:rounded-xl [&_img]:max-h-72 [&_img]:my-3 [&_hr]:border-white/10 [&_hr]:my-4"
+          className="p-4 bg-white text-neutral-900 text-sm focus:outline-none overflow-y-auto leading-relaxed prose max-w-none empty:before:content-[attr(data-placeholder)] empty:before:text-neutral-400 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:text-neutral-900 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:mt-3 [&_h3]:mb-1.5 [&_h3]:text-neutral-900 [&_h4]:text-base [&_h4]:font-semibold [&_h4]:mt-2 [&_h4]:mb-1 [&_p]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_blockquote]:border-l-2 [&_blockquote]:border-[#D32F2F] [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-neutral-600 [&_blockquote]:my-3 [&_a]:text-[#D32F2F] [&_a]:underline [&_img]:rounded-xl [&_img]:max-h-72 [&_img]:my-3 [&_hr]:border-neutral-200 [&_hr]:my-4"
           style={{ minHeight }}
         />
       )}
 
       {/* Editor Footer Status */}
-      <div className="flex items-center justify-between px-4 py-2 bg-[#0f0f0f] border-t border-white/10 text-[11px] text-neutral-500">
+      <div className="flex items-center justify-between px-4 py-2 bg-neutral-50 border-t border-neutral-200 text-[11px] text-neutral-500">
         <div className="flex items-center gap-3">
           <span>{wordCount} words</span>
           <span>•</span>
           <span>{charCount} characters</span>
         </div>
         <div>
-          <span className="text-neutral-400 font-mono">
+          <span className="text-neutral-600 font-mono">
             {isSourceMode ? "HTML Source Mode" : "WYSIWYG Visual Mode"}
           </span>
         </div>

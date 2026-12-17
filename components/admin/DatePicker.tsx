@@ -188,7 +188,7 @@ export default function DatePicker({
   return (
     <div className="relative" ref={containerRef}>
       {label && (
-        <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
+        <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2">
           {label}
         </label>
       )}
@@ -197,19 +197,19 @@ export default function DatePicker({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border ${
-          isOpen ? "border-[#D32F2F] ring-1 ring-[#D32F2F]" : "border-white/10 hover:border-white/20"
-        } text-white text-sm flex items-center justify-between transition-all cursor-pointer group`}
+        className={`w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border ${
+          isOpen ? "border-[#D32F2F] ring-1 ring-[#D32F2F] bg-white" : "border-neutral-200 hover:border-neutral-300"
+        } text-neutral-900 text-sm flex items-center justify-between transition-all cursor-pointer group`}
       >
         <div className="flex items-center gap-2.5">
           <CalendarIcon className="h-4 w-4 text-[#D32F2F] shrink-0 group-hover:scale-110 transition-transform" />
-          <span className="font-medium text-white text-sm">
+          <span className={`font-medium text-sm ${value ? "text-neutral-900" : "text-neutral-500"}`}>
             {displayDateText}
           </span>
         </div>
         <ChevronDown
-          className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${
-            isOpen ? "rotate-180 text-white" : ""
+          className={`h-4 w-4 text-neutral-500 transition-transform duration-200 ${
+            isOpen ? "rotate-180 text-neutral-900" : ""
           }`}
         />
       </button>
@@ -217,27 +217,27 @@ export default function DatePicker({
       {/* Popover Calendar */}
       {isOpen && (
         <div
-          className={`absolute ${verticalClass} left-0 z-50 w-72 rounded-2xl bg-[#161616] border border-white/15 p-3.5 shadow-2xl shadow-black/95 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150`}
+          className={`absolute ${verticalClass} left-0 z-50 w-72 rounded-2xl bg-white border border-neutral-200 p-3.5 shadow-xl shadow-neutral-900/15 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150`}
         >
           {/* Header Navigation */}
-          <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
+          <div className="flex items-center justify-between pb-2.5 border-b border-neutral-200">
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
               title="Previous Month"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
 
-            <span className="text-xs font-bold text-white tracking-wide">
+            <span className="text-xs font-bold text-neutral-900 tracking-wide">
               {MONTH_NAMES[viewMonth]} {viewYear}
             </span>
 
             <button
               type="button"
               onClick={handleNextMonth}
-              className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
               title="Next Month"
             >
               <ChevronRight className="h-4 w-4" />
@@ -267,12 +267,12 @@ export default function DatePicker({
                   onClick={() => handleSelectDay(cell.year, cell.month, cell.day)}
                   className={`h-7 w-7 mx-auto rounded-lg text-xs font-medium transition-all flex items-center justify-center cursor-pointer ${
                     isSelected
-                      ? "bg-[#D32F2F] text-white font-bold shadow-md shadow-red-950"
+                      ? "bg-[#D32F2F] text-white font-bold shadow-sm shadow-red-600/30"
                       : isToday
-                      ? "border border-red-500/50 text-white font-semibold hover:bg-white/10"
+                      ? "border border-[#D32F2F]/60 text-[#D32F2F] font-semibold hover:bg-red-50"
                       : cell.isCurrentMonth
-                      ? "text-neutral-200 hover:bg-white/10 hover:text-white"
-                      : "text-neutral-600 hover:text-neutral-400 hover:bg-white/5"
+                      ? "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900"
+                      : "text-neutral-400 hover:text-neutral-600 hover:bg-neutral-50"
                   }`}
                 >
                   {cell.day}
@@ -282,18 +282,18 @@ export default function DatePicker({
           </div>
 
           {/* Footer Controls */}
-          <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between">
+          <div className="mt-2.5 pt-2 border-t border-neutral-200 flex items-center justify-between">
             <button
               type="button"
               onClick={handleSelectToday}
-              className="text-[11px] font-semibold text-neutral-400 hover:text-[#D32F2F] transition-colors cursor-pointer px-1 py-0.5 rounded hover:bg-white/5"
+              className="text-[11px] font-semibold text-neutral-600 hover:text-[#D32F2F] transition-colors cursor-pointer px-1 py-0.5 rounded hover:bg-neutral-100"
             >
               Today
             </button>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold transition-all cursor-pointer"
+              className="px-3 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[11px] font-semibold transition-all cursor-pointer"
             >
               Close
             </button>

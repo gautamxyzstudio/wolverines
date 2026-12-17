@@ -248,7 +248,7 @@ export default function ProfileModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 backdrop-blur-[2px] animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-[#141414] border border-white/15 p-6 sm:p-7 shadow-2xl shadow-black/50 animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white border border-neutral-200 p-6 sm:p-7 shadow-2xl shadow-neutral-900/15 animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -260,14 +260,14 @@ export default function ProfileModal({
           }}
           disabled={isLoading}
           aria-label="Close modal"
-          className="absolute top-5 right-5 p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer z-30"
+          className="absolute top-5 right-5 p-2 rounded-xl text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer z-30"
         >
           <X className="h-4.5 w-4.5" />
         </button>
 
         {/* Header */}
         <div className="flex items-start gap-4 mb-5 pr-10">
-          <div className="h-11 w-11 rounded-2xl bg-red-950/50 border border-red-500/30 flex items-center justify-center text-[#D32F2F] shrink-0">
+          <div className="h-11 w-11 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center text-[#D32F2F] shrink-0">
             {activeTab === "details" ? (
               <User className="h-5 w-5" />
             ) : (
@@ -276,17 +276,17 @@ export default function ProfileModal({
           </div>
 
           <div className="pt-0.5">
-            <h3 className="text-xl font-bold text-white tracking-tight">
+            <h3 className="text-xl font-bold text-neutral-900 tracking-tight">
               Profile
             </h3>
-            <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
+            <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
               Manage your personal details and account security.
             </p>
           </div>
         </div>
 
         {/* Unified Tab Switcher */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-white/10 mb-5">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-neutral-100 border border-neutral-200 mb-5">
           <button
             type="button"
             onClick={() => {
@@ -296,7 +296,7 @@ export default function ProfileModal({
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
               activeTab === "details"
                 ? "bg-[#D32F2F] text-white shadow-sm"
-                : "text-neutral-400 hover:text-white"
+                : "text-neutral-600 hover:text-neutral-900"
             }`}
           >
             <User className="h-3.5 w-3.5" />
@@ -312,7 +312,7 @@ export default function ProfileModal({
             className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
               activeTab === "password"
                 ? "bg-[#D32F2F] text-white shadow-sm"
-                : "text-neutral-400 hover:text-white"
+                : "text-neutral-600 hover:text-neutral-900"
             }`}
           >
             <Lock className="h-3.5 w-3.5" />
@@ -322,15 +322,15 @@ export default function ProfileModal({
 
         {/* Alerts */}
         {errorMessage && (
-          <div className="mb-4 p-3.5 rounded-xl bg-red-950/50 border border-red-500/40 text-red-300 text-xs font-medium flex items-center gap-2.5 animate-in fade-in">
-            <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+          <div className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2.5 animate-in fade-in">
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#D32F2F]" />
             <span>{errorMessage}</span>
           </div>
         )}
 
         {successMessage && (
-          <div className="mb-4 p-3.5 rounded-xl bg-green-950/50 border border-green-500/40 text-green-300 text-xs font-medium flex items-center gap-2.5 animate-in fade-in">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-green-400" />
+          <div className="mb-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium flex items-center gap-2.5 animate-in fade-in">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
             <span>{successMessage}</span>
           </div>
         )}
@@ -340,11 +340,11 @@ export default function ProfileModal({
           <form onSubmit={handleSaveProfile} className="space-y-4">
             {/* Full Name (Editable) */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
                 Full Name
               </label>
-              <div className="relative group rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus-within:border-[#D32F2F] transition-all">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500 group-focus-within:text-[#D32F2F] transition-colors">
+              <div className="relative group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-neutral-300 focus-within:border-[#D32F2F] focus-within:bg-white transition-all">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400 group-focus-within:text-[#D32F2F] transition-colors">
                   <User className="h-4 w-4" />
                 </div>
                 <input
@@ -353,7 +353,7 @@ export default function ProfileModal({
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
                   required
-                  className="w-full pl-10 pr-4 py-2.5 bg-transparent text-white placeholder-neutral-500 text-sm focus:outline-none"
+                  className="w-full pl-10 pr-4 py-2.5 bg-transparent text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none"
                 />
               </div>
             </div>
@@ -361,15 +361,15 @@ export default function ProfileModal({
             {/* Email Address (Disabled / Read-only) */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-600">
                   Email Address
                 </label>
                 <span className="text-[10px] text-neutral-500 flex items-center gap-1 font-medium">
                   <Lock className="h-3 w-3" /> Cannot be changed
                 </span>
               </div>
-              <div className="relative rounded-xl bg-white/[0.02] border border-white/5 opacity-70 cursor-not-allowed">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-600">
+              <div className="relative rounded-xl bg-neutral-100 border border-neutral-200 cursor-not-allowed">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400">
                   <Mail className="h-4 w-4" />
                 </div>
                 <input
@@ -377,23 +377,23 @@ export default function ProfileModal({
                   value={email}
                   disabled
                   readOnly
-                  className="w-full pl-10 pr-4 py-2.5 bg-transparent text-neutral-400 text-sm focus:outline-none cursor-not-allowed"
+                  className="w-full pl-10 pr-4 py-2.5 bg-transparent text-neutral-500 text-sm focus:outline-none cursor-not-allowed"
                 />
               </div>
             </div>
 
             {/* System Role (Read-only Badge) */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
                 Role
               </label>
-              <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 flex items-center justify-between">
+              <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div
                     className={`h-8 w-8 rounded-xl flex items-center justify-center shrink-0 ${
                       isSuper
-                        ? "bg-red-950/60 border border-red-500/30 text-[#D32F2F]"
-                        : "bg-white/5 border border-white/10 text-neutral-300"
+                        ? "bg-red-50 border border-red-200 text-[#D32F2F]"
+                        : "bg-white border border-neutral-200 text-neutral-600"
                     }`}
                   >
                     {isSuper ? (
@@ -403,7 +403,7 @@ export default function ProfileModal({
                     )}
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-white">
+                    <p className="text-xs font-bold text-neutral-900">
                       {isSuper ? "Super Administrator" : "Administrator"}
                     </p>
                     <p className="text-[11px] text-neutral-500">
@@ -416,8 +416,8 @@ export default function ProfileModal({
                 <span
                   className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${
                     isSuper
-                      ? "bg-red-950/60 border-red-500/40 text-red-300"
-                      : "bg-white/5 border-white/10 text-neutral-300"
+                      ? "bg-red-50 border-red-200 text-[#D32F2F]"
+                      : "bg-white border-neutral-200 text-neutral-700"
                   }`}
                 >
                   {role ? role.replace("_", " ") : "ADMIN"}
@@ -426,12 +426,12 @@ export default function ProfileModal({
             </div>
 
             {/* Footer Actions */}
-            <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+            <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-neutral-200">
               <button
                 type="button"
                 onClick={onClose}
                 disabled={isLoading}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-400 hover:text-white hover:bg-white/5 border border-white/10 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 border border-neutral-200 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -459,11 +459,11 @@ export default function ProfileModal({
           <form onSubmit={handleUpdatePassword} className="space-y-4">
             {/* Current Password */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
                 Current Password
               </label>
-              <div className="relative group rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus-within:border-[#D32F2F] transition-all">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500 group-focus-within:text-[#D32F2F] transition-colors">
+              <div className="relative group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-neutral-300 focus-within:border-[#D32F2F] focus-within:bg-white transition-all">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400 group-focus-within:text-[#D32F2F] transition-colors">
                   <Lock className="h-4 w-4" />
                 </div>
                 <input
@@ -472,12 +472,12 @@ export default function ProfileModal({
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="Enter current password"
                   required
-                  className="w-full pl-10 pr-11 py-2.5 bg-transparent text-white placeholder-neutral-500 text-sm focus:outline-none"
+                  className="w-full pl-10 pr-11 py-2.5 bg-transparent text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
                 >
                   {showCurrentPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -490,11 +490,11 @@ export default function ProfileModal({
 
             {/* New Password */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
                 New Password
               </label>
-              <div className="relative group rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus-within:border-[#D32F2F] transition-all">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500 group-focus-within:text-[#D32F2F] transition-colors">
+              <div className="relative group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-neutral-300 focus-within:border-[#D32F2F] focus-within:bg-white transition-all">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400 group-focus-within:text-[#D32F2F] transition-colors">
                   <Lock className="h-4 w-4" />
                 </div>
                 <input
@@ -503,12 +503,12 @@ export default function ProfileModal({
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="At least 6 characters"
                   required
-                  className="w-full pl-10 pr-11 py-2.5 bg-transparent text-white placeholder-neutral-500 text-sm focus:outline-none"
+                  className="w-full pl-10 pr-11 py-2.5 bg-transparent text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowNewPassword(!showNewPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
                 >
                   {showNewPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -523,8 +523,8 @@ export default function ProfileModal({
                 <span
                   className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border transition-colors ${
                     isLongEnough
-                      ? "bg-green-950/40 text-green-400 border-green-500/30"
-                      : "bg-white/[0.02] text-neutral-500 border-white/5"
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-neutral-100 text-neutral-500 border-neutral-200"
                   }`}
                 >
                   {isLongEnough ? <Check className="h-3 w-3" /> : "•"}
@@ -534,8 +534,8 @@ export default function ProfileModal({
                   <span
                     className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border transition-colors ${
                       isDifferent
-                        ? "bg-green-950/40 text-green-400 border-green-500/30"
-                        : "bg-red-950/40 text-red-400 border-red-500/30"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : "bg-red-50 text-red-700 border-red-200"
                     }`}
                   >
                     {isDifferent ? <Check className="h-3 w-3" /> : "•"}
@@ -547,11 +547,11 @@ export default function ProfileModal({
 
             {/* Confirm New Password */}
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
                 Confirm New Password
               </label>
-              <div className="relative group rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus-within:border-[#D32F2F] transition-all">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500 group-focus-within:text-[#D32F2F] transition-colors">
+              <div className="relative group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-neutral-300 focus-within:border-[#D32F2F] focus-within:bg-white transition-all">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400 group-focus-within:text-[#D32F2F] transition-colors">
                   <ShieldCheck className="h-4 w-4" />
                 </div>
                 <input
@@ -560,12 +560,12 @@ export default function ProfileModal({
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter new password"
                   required
-                  className="w-full pl-10 pr-11 py-2.5 bg-transparent text-white placeholder-neutral-500 text-sm focus:outline-none"
+                  className="w-full pl-10 pr-11 py-2.5 bg-transparent text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
                 >
                   {showConfirmPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -579,11 +579,11 @@ export default function ProfileModal({
               {confirmPassword.length > 0 && (
                 <div className="mt-1.5 text-[11px]">
                   {isMatching ? (
-                    <span className="text-emerald-400 font-medium flex items-center gap-1">
+                    <span className="text-emerald-600 font-medium flex items-center gap-1">
                       <Check className="h-3 w-3" /> Passwords match
                     </span>
                   ) : (
-                    <span className="text-amber-400 font-medium">
+                    <span className="text-amber-600 font-medium">
                       Passwords do not match yet
                     </span>
                   )}
@@ -592,12 +592,12 @@ export default function ProfileModal({
             </div>
 
             {/* Footer Actions */}
-            <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+            <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-neutral-200">
               <button
                 type="button"
                 onClick={onClose}
                 disabled={isLoading}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-400 hover:text-white hover:bg-white/5 border border-white/10 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 border border-neutral-200 transition-colors cursor-pointer"
               >
                 Cancel
               </button>

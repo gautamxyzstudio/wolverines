@@ -135,7 +135,7 @@ export default function TimePicker({
   return (
     <div className="relative" ref={containerRef}>
       {label && (
-        <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
+        <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2">
           {label}
         </label>
       )}
@@ -144,21 +144,21 @@ export default function TimePicker({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border ${
+        className={`w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border ${
           isOpen
-            ? "border-[#D32F2F] ring-1 ring-[#D32F2F]"
-            : "border-white/10 hover:border-white/20"
-        } text-white text-sm flex items-center justify-between transition-all cursor-pointer group`}
+            ? "border-[#D32F2F] ring-1 ring-[#D32F2F] bg-white"
+            : "border-neutral-200 hover:border-neutral-300"
+        } text-neutral-900 text-sm flex items-center justify-between transition-all cursor-pointer group`}
       >
         <div className="flex items-center gap-2">
           <Clock className="h-4 w-4 text-[#D32F2F] shrink-0 group-hover:scale-110 transition-transform" />
-          <span className="font-semibold tracking-wide text-white text-sm">
+          <span className="font-semibold tracking-wide text-neutral-900 text-sm">
             {displayTime}
           </span>
         </div>
         <ChevronDown
-          className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${
-            isOpen ? "rotate-180 text-white" : ""
+          className={`h-4 w-4 text-neutral-500 transition-transform duration-200 ${
+            isOpen ? "rotate-180 text-neutral-900" : ""
           }`}
         />
       </button>
@@ -166,14 +166,14 @@ export default function TimePicker({
       {/* Compact 12-hour Popover */}
       {isOpen && (
         <div
-          className={`absolute ${verticalClass} ${horizontalClass} z-50 w-60 rounded-2xl bg-[#161616] border border-white/15 p-3 shadow-2xl shadow-black/95 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150`}
+          className={`absolute ${verticalClass} ${horizontalClass} z-50 w-60 rounded-2xl bg-white border border-neutral-200 p-3 shadow-xl shadow-neutral-900/15 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150`}
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-2 border-b border-white/10">
-            <span className="text-[11px] text-neutral-400 font-medium">
+          <div className="flex items-center justify-between pb-2 border-b border-neutral-200">
+            <span className="text-[11px] text-neutral-500 font-medium">
               Select Time
             </span>
-            <span className="text-xs font-bold text-white px-2 py-0.5 rounded bg-white/10 font-mono">
+            <span className="text-xs font-bold text-neutral-900 px-2 py-0.5 rounded bg-neutral-100 font-mono">
               {displayTime}
             </span>
           </div>
@@ -182,7 +182,7 @@ export default function TimePicker({
           <div className="grid grid-cols-3 gap-1.5 mt-2 text-center">
             {/* Hours Column */}
             <div>
-              <div className="text-[10px] uppercase font-bold text-neutral-400 mb-1">
+              <div className="text-[10px] uppercase font-bold text-neutral-500 mb-1">
                 Hour
               </div>
               <div className="max-h-32 overflow-y-auto space-y-0.5 pr-0.5 custom-scrollbar">
@@ -196,7 +196,7 @@ export default function TimePicker({
                       className={`w-full py-1 rounded-md text-xs font-semibold font-mono transition-all cursor-pointer ${
                         isSelected
                           ? "bg-[#D32F2F] text-white shadow-sm"
-                          : "text-neutral-300 hover:bg-white/10 hover:text-white"
+                          : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900"
                       }`}
                     >
                       {h}
@@ -208,7 +208,7 @@ export default function TimePicker({
 
             {/* Minutes Column */}
             <div>
-              <div className="text-[10px] uppercase font-bold text-neutral-400 mb-1">
+              <div className="text-[10px] uppercase font-bold text-neutral-500 mb-1">
                 Min
               </div>
               <div className="max-h-32 overflow-y-auto space-y-0.5 pr-0.5 custom-scrollbar">
@@ -222,7 +222,7 @@ export default function TimePicker({
                       className={`w-full py-1 rounded-md text-xs font-semibold font-mono transition-all cursor-pointer ${
                         isSelected
                           ? "bg-[#D32F2F] text-white shadow-sm"
-                          : "text-neutral-300 hover:bg-white/10 hover:text-white"
+                          : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900"
                       }`}
                     >
                       {m}
@@ -234,7 +234,7 @@ export default function TimePicker({
 
             {/* Period Column (Capital AM / PM) */}
             <div>
-              <div className="text-[10px] uppercase font-bold text-neutral-400 mb-1">
+              <div className="text-[10px] uppercase font-bold text-neutral-500 mb-1">
                 Period
               </div>
               <div className="space-y-1.5 pt-0.5">
@@ -248,7 +248,7 @@ export default function TimePicker({
                       className={`w-full py-2 rounded-md text-xs font-bold font-mono transition-all cursor-pointer ${
                         isSelected
                           ? "bg-[#D32F2F] text-white shadow-sm"
-                          : "bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-white border border-white/5"
+                          : "bg-neutral-50 text-neutral-700 hover:bg-neutral-100 hover:text-neutral-900 border border-neutral-200"
                       }`}
                     >
                       {p}
@@ -260,11 +260,11 @@ export default function TimePicker({
           </div>
 
           {/* Done Button */}
-          <div className="mt-2.5 pt-2 border-t border-white/10 flex justify-end">
+          <div className="mt-2.5 pt-2 border-t border-neutral-200 flex justify-end">
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="w-full py-1.5 rounded-lg bg-[#D32F2F]/20 hover:bg-[#D32F2F] text-red-400 hover:text-white text-xs font-semibold flex items-center justify-center gap-1 transition-all cursor-pointer border border-red-500/30"
+              className="w-full py-1.5 rounded-lg bg-red-50 hover:bg-[#D32F2F] text-[#D32F2F] hover:text-white text-xs font-semibold flex items-center justify-center gap-1 transition-all cursor-pointer border border-red-200"
             >
               <Check className="h-3.5 w-3.5" />
               Set Time

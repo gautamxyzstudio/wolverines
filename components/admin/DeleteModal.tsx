@@ -40,45 +40,45 @@ export default function DeleteModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 backdrop-blur-[2px] animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px] animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-2xl bg-[#141414] border border-white/10 p-6 shadow-2xl shadow-black/50"
+        className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white border border-neutral-200 p-6 shadow-2xl shadow-neutral-900/15"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
           disabled={isLoading}
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="flex items-start gap-4">
-          <div className="h-11 w-11 rounded-2xl bg-red-950/40 border border-red-500/25 flex items-center justify-center shrink-0 text-[#D32F2F]">
+          <div className="h-11 w-11 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center shrink-0 text-[#D32F2F]">
             {icon || <Trash2 className="h-5 w-5" />}
           </div>
 
           <div className="flex-1 pr-4">
-            <h3 className="text-lg font-bold text-white tracking-tight">
+            <h3 className="text-lg font-bold text-neutral-900 tracking-tight">
               {title}
             </h3>
             {itemTitle && (
-              <p className="mt-1 text-sm font-semibold text-red-400 font-mono break-all">
+              <p className="mt-1 text-sm font-semibold text-[#D32F2F] font-mono break-all">
                 "{itemTitle}"
               </p>
             )}
-            <p className="mt-2 text-xs text-neutral-400 leading-relaxed">
+            <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
               {description}
             </p>
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+        <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-neutral-200">
           <button
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-300 hover:text-white hover:bg-white/5 border border-white/10 transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 border border-neutral-200 transition-colors cursor-pointer"
           >
             Cancel
           </button>

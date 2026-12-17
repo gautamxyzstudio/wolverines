@@ -391,8 +391,8 @@ export default function EventRegistrationsAdminPage() {
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Toast Notification */}
       {successToast && (
-        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top-4">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shadow-lg flex items-center gap-2 animate-in slide-in-from-top-4">
+          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
           <span>{successToast}</span>
         </div>
       )}
@@ -401,14 +401,14 @@ export default function EventRegistrationsAdminPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-red-500/10 text-red-400">
+            <span className="p-1.5 rounded-lg bg-red-50 border border-red-200 text-[#D32F2F]">
               <Sparkles className="w-5 h-5" />
             </span>
-            <h1 className="text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-2xl font-bold text-neutral-900 tracking-tight">
               {YEAR_END_EVENT_CONFIG.eventName}
             </h1>
           </div>
-          <p className="text-sm text-neutral-400 mt-1">
+          <p className="text-sm text-neutral-500 mt-1">
             Manage registrations, attendee tickets, Stripe payment verification, and export attendee lists.
           </p>
         </div>
@@ -417,7 +417,7 @@ export default function EventRegistrationsAdminPage() {
           <button
             onClick={fetchRegistrations}
             disabled={isLoading}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-neutral-300 text-sm font-medium border border-white/10 transition"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-neutral-50 text-neutral-700 hover:text-neutral-900 text-sm font-medium border border-neutral-200 shadow-xs transition cursor-pointer"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
             <span>Refresh</span>
@@ -426,7 +426,7 @@ export default function EventRegistrationsAdminPage() {
           <button
             onClick={handleExportCSV}
             disabled={isExporting || confirmedList.length === 0}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9001B] hover:bg-[#b90017] text-white text-sm font-bold shadow-lg shadow-red-600/20 transition disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9001B] hover:bg-[#b90017] text-white text-sm font-bold shadow-sm shadow-red-600/20 transition disabled:opacity-50 cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>Export CSV</span>
@@ -437,91 +437,91 @@ export default function EventRegistrationsAdminPage() {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Revenue */}
-        <div className="p-5 rounded-2xl bg-[#141414] border border-white/10 relative overflow-hidden">
+        <div className="p-5 rounded-2xl bg-white border border-neutral-200 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs uppercase font-bold text-neutral-400 tracking-wider">
+            <span className="text-xs uppercase font-bold text-neutral-500 tracking-wider">
               Total Revenue
             </span>
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white">
+          <div className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
             ${(stats?.totalRevenue || 0).toLocaleString("en-CA", { minimumFractionDigits: 2 })}
-            <span className="text-xs text-neutral-400 ml-1 font-normal">CAD</span>
+            <span className="text-xs text-neutral-500 ml-1 font-normal">CAD</span>
           </div>
-          <div className="text-xs text-neutral-400 mt-2">
+          <div className="text-xs text-neutral-500 mt-2">
             Includes 3% processing fees (${(stats?.totalProcessingFees || 0).toFixed(2)})
           </div>
         </div>
 
         {/* Confirmed Registrations */}
-        <div className="p-5 rounded-2xl bg-[#141414] border border-white/10 relative overflow-hidden">
+        <div className="p-5 rounded-2xl bg-white border border-neutral-200 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs uppercase font-bold text-neutral-400 tracking-wider">
+            <span className="text-xs uppercase font-bold text-neutral-500 tracking-wider">
               Paid Registrations
             </span>
-            <div className="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-red-400">
+            <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-[#D32F2F]">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white">
+          <div className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
             {stats?.totalConfirmed || 0}
           </div>
-          <div className="text-xs text-neutral-400 mt-2">
+          <div className="text-xs text-neutral-500 mt-2">
             {stats?.totalPending || 0} pending in checkout
           </div>
         </div>
 
         {/* Total Attendees */}
-        <div className="p-5 rounded-2xl bg-[#141414] border border-white/10 relative overflow-hidden">
+        <div className="p-5 rounded-2xl bg-white border border-neutral-200 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs uppercase font-bold text-neutral-400 tracking-wider">
+            <span className="text-xs uppercase font-bold text-neutral-500 tracking-wider">
               Total Attendees
             </span>
-            <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400">
+            <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-white">
+          <div className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
             {stats?.totalAttendees || 0}
           </div>
-          <div className="text-xs text-neutral-400 mt-2">
+          <div className="text-xs text-neutral-500 mt-2">
             Across all confirmed submissions
           </div>
         </div>
 
         {/* Ticket Breakdown */}
-        <div className="p-5 rounded-2xl bg-[#141414] border border-white/10 relative overflow-hidden">
+        <div className="p-5 rounded-2xl bg-white border border-neutral-200 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs uppercase font-bold text-neutral-400 tracking-wider">
+            <span className="text-xs uppercase font-bold text-neutral-500 tracking-wider">
               Ticket Categories
             </span>
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
+            <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
               <Ticket className="w-4 h-4" />
             </div>
           </div>
-          <div className="space-y-1 text-xs text-neutral-300 font-medium">
-            <div className="flex justify-between text-emerald-400">
+          <div className="space-y-1 text-xs text-neutral-600 font-medium">
+            <div className="flex justify-between text-emerald-600">
               <span>Under 5 (Free):</span>
               <span className="font-bold">{stats?.ticketBreakdown?.under5 || 0}</span>
             </div>
             <div className="flex justify-between">
               <span>Kids (5–10):</span>
-              <span className="font-bold text-white">{stats?.ticketBreakdown?.child5to10 || 0}</span>
+              <span className="font-bold text-neutral-900">{stats?.ticketBreakdown?.child5to10 || 0}</span>
             </div>
             <div className="flex justify-between">
               <span>Ages 11+:</span>
-              <span className="font-bold text-white">{stats?.ticketBreakdown?.ages11Plus || 0}</span>
+              <span className="font-bold text-neutral-900">{stats?.ticketBreakdown?.ages11Plus || 0}</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Filter Tabs & Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-[#141414] border border-white/10">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-neutral-200 shadow-xs">
         {/* Tabs */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white/5 border border-white/5 w-full sm:w-auto">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-neutral-100 border border-neutral-200 w-full sm:w-auto">
           <button
             onClick={() => {
               setActiveTab("ALL");
@@ -529,7 +529,7 @@ export default function EventRegistrationsAdminPage() {
             }}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${activeTab === "ALL"
               ? "bg-[#D9001B] text-white shadow-sm"
-              : "text-neutral-400 hover:text-white"
+              : "text-neutral-600 hover:text-neutral-900"
               }`}
           >
             All ({confirmedList.length + pendingList.length})
@@ -541,7 +541,7 @@ export default function EventRegistrationsAdminPage() {
             }}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${activeTab === "PAID"
               ? "bg-[#D9001B] text-white shadow-sm"
-              : "text-neutral-400 hover:text-white"
+              : "text-neutral-600 hover:text-neutral-900"
               }`}
           >
             Paid ({confirmedList.length})
@@ -553,7 +553,7 @@ export default function EventRegistrationsAdminPage() {
             }}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${activeTab === "PENDING"
               ? "bg-[#D9001B] text-white shadow-sm"
-              : "text-neutral-400 hover:text-white"
+              : "text-neutral-600 hover:text-neutral-900"
               }`}
           >
             Pending ({pendingList.length})
@@ -566,7 +566,7 @@ export default function EventRegistrationsAdminPage() {
             <button
               type="button"
               onClick={handleSelectAllFiltered}
-              className="px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-semibold text-neutral-300 hover:text-white transition cursor-pointer whitespace-nowrap"
+              className="px-3 py-1.5 rounded-xl border border-neutral-200 bg-neutral-50 hover:bg-neutral-100 text-xs font-semibold text-neutral-700 hover:text-neutral-900 transition cursor-pointer whitespace-nowrap"
             >
               {selectedIds.length === combinedList.length && combinedList.length > 0
                 ? "Deselect All"
@@ -582,7 +582,7 @@ export default function EventRegistrationsAdminPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by ID, name, email, phone..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-black/40 border border-white/10 text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500 transition"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 placeholder:text-neutral-400 focus:bg-white focus:outline-none focus:border-[#D32F2F] transition"
             />
           </div>
         </div>
@@ -590,29 +590,29 @@ export default function EventRegistrationsAdminPage() {
 
       {/* Bulk Action Bar */}
       {selectedIds.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-red-950/40 border border-red-500/30 text-white shadow-xl shadow-red-950/30 animate-in slide-in-from-top-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-red-50 border border-red-200 text-neutral-900 shadow-sm animate-in slide-in-from-top-2">
           <div className="flex items-center gap-3 flex-wrap">
             <span className="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-lg bg-[#D9001B] text-xs font-bold text-white shadow-sm">
               {selectedIds.length}
             </span>
-            <span className="text-xs font-bold text-white">
+            <span className="text-xs font-bold text-neutral-900">
               {selectedIds.length} registration{selectedIds.length > 1 ? "s" : ""} selected
             </span>
-            <span className="text-white/20">|</span>
+            <span className="text-neutral-300">|</span>
             <button
               type="button"
               onClick={handleSelectAllFiltered}
-              className="text-xs text-red-400 hover:text-red-300 font-semibold underline cursor-pointer"
+              className="text-xs text-[#D9001B] hover:text-red-800 font-semibold underline cursor-pointer"
             >
               {selectedIds.length === combinedList.length
                 ? "Deselect all"
                 : `Select all ${combinedList.length} filtered`}
             </button>
-            <span className="text-white/20">|</span>
+            <span className="text-neutral-300">|</span>
             <button
               type="button"
               onClick={() => setSelectedIds([])}
-              className="text-xs text-neutral-400 hover:text-white transition cursor-pointer"
+              className="text-xs text-neutral-600 hover:text-neutral-900 transition cursor-pointer"
             >
               Clear selection
             </button>
@@ -621,7 +621,7 @@ export default function EventRegistrationsAdminPage() {
           <button
             type="button"
             onClick={() => setIsBulkDeleteModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9001B] hover:bg-[#b90017] text-white text-xs font-bold shadow-lg shadow-red-950/50 transition cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9001B] hover:bg-[#b90017] text-white text-xs font-bold shadow-sm transition cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Delete Selected ({selectedIds.length})</span>
@@ -630,16 +630,16 @@ export default function EventRegistrationsAdminPage() {
       )}
 
       {/* Registrations Table */}
-      <div className="rounded-2xl bg-[#141414] border border-white/10 overflow-hidden">
+      <div className="rounded-2xl bg-white border border-neutral-200 overflow-hidden shadow-sm">
         {isLoading ? (
-          <div className="py-20 flex flex-col items-center justify-center text-neutral-400">
+          <div className="py-20 flex flex-col items-center justify-center text-neutral-500">
             <Loader2 className="w-8 h-8 text-[#D9001B] animate-spin mb-3" />
             <span className="text-sm">Loading registrations...</span>
           </div>
         ) : combinedList.length === 0 ? (
-          <div className="py-20 text-center text-neutral-400 space-y-2">
-            <Ticket className="w-10 h-10 mx-auto text-neutral-600 mb-2" />
-            <p className="text-base font-bold text-white">No registrations found</p>
+          <div className="py-20 text-center text-neutral-500 space-y-2">
+            <Ticket className="w-10 h-10 mx-auto text-neutral-300 mb-2" />
+            <p className="text-base font-bold text-neutral-900">No registrations found</p>
             <p className="text-xs text-neutral-500 max-w-sm mx-auto">
               {searchQuery
                 ? `No submissions matched "${searchQuery}".`
@@ -650,7 +650,7 @@ export default function EventRegistrationsAdminPage() {
           <>
             <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#0f0f0f] border-b border-white/10 text-neutral-400 font-bold uppercase tracking-wider">
+              <thead className="bg-neutral-50 border-b border-neutral-200 text-neutral-600 font-bold uppercase tracking-wider">
                 <tr>
                   <th className="py-3.5 px-3 w-10 text-center">
                     <input
@@ -660,7 +660,7 @@ export default function EventRegistrationsAdminPage() {
                         paginatedList.every((item) => selectedIds.includes(item.id))
                       }
                       onChange={handleSelectPage}
-                      className="w-4 h-4 rounded border-white/20 bg-white/5 accent-[#D9001B] cursor-pointer align-middle"
+                      className="w-4 h-4 rounded border-neutral-300 bg-white accent-[#D9001B] cursor-pointer align-middle"
                       title={
                         paginatedList.every((item) => selectedIds.includes(item.id))
                           ? "Deselect page"
@@ -677,7 +677,7 @@ export default function EventRegistrationsAdminPage() {
                   <th className="py-3.5 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-neutral-300">
+              <tbody className="divide-y divide-neutral-100 text-neutral-700">
                 {paginatedList.map((item) => {
                   const details = item.ticketDetails || {};
                   const under5 = details.under5?.quantity || 0;
@@ -695,8 +695,8 @@ export default function EventRegistrationsAdminPage() {
                       key={item.id}
                       className={`transition-colors ${
                         isSelected
-                          ? "bg-red-500/10 hover:bg-red-500/15"
-                          : "hover:bg-white/[0.02]"
+                          ? "bg-red-50/80 hover:bg-red-100/60"
+                          : "hover:bg-neutral-50"
                       }`}
                     >
                       {/* Checkbox */}
@@ -705,20 +705,20 @@ export default function EventRegistrationsAdminPage() {
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleSelect(item.id)}
-                          className="w-4 h-4 rounded border-white/20 bg-white/5 accent-[#D9001B] cursor-pointer align-middle mt-1"
+                          className="w-4 h-4 rounded border-neutral-300 bg-white accent-[#D9001B] cursor-pointer align-middle mt-1"
                         />
                       </td>
                       {/* Registration ID */}
-                      <td className="py-4 px-4 font-mono font-bold text-white align-top">
-                        <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-red-400 inline-block">
+                      <td className="py-4 px-4 font-mono font-bold text-neutral-900 align-top">
+                        <span className="px-2.5 py-1 rounded-md bg-red-50 border border-red-200 text-[#D32F2F] inline-block">
                           {item.registrationId}
                         </span>
                         <div className="mt-1.5">
                           <span
                             className={`text-[10px] font-bold px-2 py-0.5 rounded-full inline-block ${
                               regType === "FAMILY"
-                                ? "bg-purple-500/10 text-purple-400 border border-purple-500/20"
-                                : "bg-blue-500/10 text-blue-400 border border-blue-500/20"
+                                ? "bg-purple-50 text-purple-700 border border-purple-200"
+                                : "bg-blue-50 text-blue-700 border border-blue-200"
                             }`}
                           >
                             {regType === "FAMILY" ? "Family Package" : "Individual"}
@@ -728,15 +728,15 @@ export default function EventRegistrationsAdminPage() {
 
                       {/* Contact Info */}
                       <td className="py-4 px-4 align-top">
-                        <div className="font-bold text-white text-sm capitalize">
+                        <div className="font-bold text-neutral-900 text-sm capitalize">
                           {capitalizeWords(item.primaryContactName)}
                         </div>
-                        <div className="text-neutral-400 text-[11px] mt-0.5 flex items-center gap-1">
-                          <Mail className="w-3 h-3 text-neutral-500" />
+                        <div className="text-neutral-600 text-[11px] mt-0.5 flex items-center gap-1">
+                          <Mail className="w-3 h-3 text-neutral-400" />
                           <span>{item.email}</span>
                         </div>
                         <div className="text-neutral-500 text-[11px] mt-0.5 flex items-center gap-1">
-                          <Phone className="w-3 h-3 text-neutral-500" />
+                          <Phone className="w-3 h-3 text-neutral-400" />
                           <span>
                             {item.countryCode} {item.contactNumber}
                           </span>
@@ -746,23 +746,23 @@ export default function EventRegistrationsAdminPage() {
                       {/* Attendees with Name & DOB */}
                       <td className="py-4 px-4 align-top min-w-[240px] max-w-sm">
                         <div className="flex items-center gap-2 mb-1.5">
-                          <span className="font-bold text-white flex items-center gap-1">
-                            <Users className="w-3.5 h-3.5 text-neutral-400" />
+                          <span className="font-bold text-neutral-900 flex items-center gap-1">
+                            <Users className="w-3.5 h-3.5 text-neutral-500" />
                             {item.totalAttendees} {item.totalAttendees === 1 ? "Attendee" : "Attendees"}
                           </span>
-                          <div className="text-[10px] text-neutral-400 flex flex-wrap gap-1">
+                          <div className="text-[10px] text-neutral-500 flex flex-wrap gap-1">
                             {under5 > 0 && (
-                              <span className="px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/20">
+                              <span className="px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
                                 Under 5: {under5}
                               </span>
                             )}
                             {child5to10 > 0 && (
-                              <span className="px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-400 font-semibold border border-blue-500/20">
+                              <span className="px-1.5 py-0.2 rounded bg-blue-50 text-blue-700 font-semibold border border-blue-200">
                                 Kids: {child5to10}
                               </span>
                             )}
                             {ages11 > 0 && (
-                              <span className="px-1.5 py-0.2 rounded bg-white/5 text-neutral-300 font-semibold border border-white/10">
+                              <span className="px-1.5 py-0.2 rounded bg-neutral-100 text-neutral-700 font-semibold border border-neutral-200">
                                 11+: {ages11}
                               </span>
                             )}
@@ -775,10 +775,10 @@ export default function EventRegistrationsAdminPage() {
 
                       {/* Total Amount */}
                       <td className="py-4 px-4 align-top">
-                        <div className="font-bold text-white text-sm">
+                        <div className="font-bold text-neutral-900 text-sm">
                           ${Number(item.totalAmount || 0).toFixed(2)} CAD
                         </div>
-                        <div className="text-[10px] text-neutral-400">
+                        <div className="text-[10px] text-neutral-500">
                           Fee (3%): ${Number(item.processingFee || 0).toFixed(2)}
                         </div>
                       </td>
@@ -786,12 +786,12 @@ export default function EventRegistrationsAdminPage() {
                       {/* Status */}
                       <td className="py-4 px-4 align-top">
                         {isPaid ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                             <CheckCircle2 className="w-3 h-3" />
                             PAID
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
                             <Clock className="w-3 h-3" />
                             PENDING
                           </span>
@@ -799,7 +799,7 @@ export default function EventRegistrationsAdminPage() {
                       </td>
 
                       {/* Date */}
-                      <td className="py-4 px-4 text-neutral-400 align-top">
+                      <td className="py-4 px-4 text-neutral-600 align-top">
                         {new Date(item.createdAt).toLocaleDateString("en-CA", {
                           month: "short",
                           day: "numeric",
@@ -813,7 +813,7 @@ export default function EventRegistrationsAdminPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedItem(item)}
-                            className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white transition cursor-pointer"
+                            className="p-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-neutral-900 border border-neutral-200 transition cursor-pointer"
                             title="View Details"
                           >
                             <Eye className="w-4 h-4" />
@@ -821,7 +821,7 @@ export default function EventRegistrationsAdminPage() {
                           <button
                             type="button"
                             onClick={() => setItemToDelete(item)}
-                            className="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 transition cursor-pointer"
+                            className="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-[#D32F2F] hover:text-red-700 border border-red-200 transition cursor-pointer"
                             title="Delete Registration"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -836,11 +836,11 @@ export default function EventRegistrationsAdminPage() {
           </div>
 
           {/* Pagination Controls */}
-          <div className="px-6 py-4 border-t border-white/10 bg-[#0f0f0f] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <div className="text-neutral-400">
-              Showing <span className="font-bold text-white">{startIndex}</span> to{" "}
-              <span className="font-bold text-white">{endIndex}</span> of{" "}
-              <span className="font-bold text-white">{combinedList.length}</span> registrations
+          <div className="px-6 py-4 border-t border-neutral-200 bg-neutral-50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div className="text-neutral-600">
+              Showing <span className="font-bold text-neutral-900">{startIndex}</span> to{" "}
+              <span className="font-bold text-neutral-900">{endIndex}</span> of{" "}
+              <span className="font-bold text-neutral-900">{combinedList.length}</span> registrations
             </div>
 
             {totalPages > 1 && (
@@ -849,7 +849,7 @@ export default function EventRegistrationsAdminPage() {
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={validCurrentPage === 1}
-                  className="p-2 rounded-xl border border-white/10 bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                  className="p-2 rounded-xl border border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                   title="Previous Page"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -858,7 +858,7 @@ export default function EventRegistrationsAdminPage() {
                 {getPageNumbers().map((pageNum, idx) => {
                   if (pageNum === "...") {
                     return (
-                      <span key={`ellipsis-${idx}`} className="px-2 text-neutral-500 font-bold">
+                      <span key={`ellipsis-${idx}`} className="px-2 text-neutral-400 font-bold">
                         ...
                       </span>
                     );
@@ -874,8 +874,8 @@ export default function EventRegistrationsAdminPage() {
                       onClick={() => setCurrentPage(page)}
                       className={`min-w-8 h-8 px-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                         isActive
-                          ? "bg-[#D9001B] text-white shadow-md shadow-red-950/50 font-bold"
-                          : "bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white border border-white/10"
+                          ? "bg-[#D9001B] text-white shadow-sm font-bold"
+                          : "bg-white hover:bg-neutral-100 text-neutral-700 hover:text-neutral-900 border border-neutral-200"
                       }`}
                     >
                       {page}
@@ -887,7 +887,7 @@ export default function EventRegistrationsAdminPage() {
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   disabled={validCurrentPage === totalPages}
-                  className="p-2 rounded-xl border border-white/10 bg-white/5 text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer"
+                  className="p-2 rounded-xl border border-neutral-200 bg-white text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                   title="Next Page"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -908,44 +908,44 @@ export default function EventRegistrationsAdminPage() {
           subtitle={`Submitted on ${new Date(selectedItem.createdAt).toLocaleString("en-CA")}`}
           badge={
             selectedItem.paymentStatus === "PAID" ? (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                 PAID
               </span>
             ) : (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
                 PENDING CHECKOUT
               </span>
             )
           }
         >
-          <div className="p-6 space-y-6 text-sm text-neutral-300">
+          <div className="p-6 space-y-6 text-sm text-neutral-700">
             {/* Contact Person Details */}
-            <div className="bg-white/5 rounded-xl p-4 border border-white/5 space-y-3">
-              <h4 className="text-xs font-bold uppercase text-neutral-400 tracking-wider flex items-center gap-2">
-                <User className="w-4 h-4 text-red-400" />
+            <div className="bg-neutral-50 rounded-xl p-4 border border-neutral-200 space-y-3">
+              <h4 className="text-xs font-bold uppercase text-neutral-500 tracking-wider flex items-center gap-2">
+                <User className="w-4 h-4 text-[#D32F2F]" />
                 Contact Information
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
-                  <span className="text-neutral-400 block">Full Name:</span>
-                  <span className="font-bold text-white text-sm capitalize">
+                  <span className="text-neutral-500 block">Full Name:</span>
+                  <span className="font-bold text-neutral-900 text-sm capitalize">
                     {capitalizeWords(selectedItem.primaryContactName)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-neutral-400 block">Email Address:</span>
-                  <span className="font-bold text-white">{selectedItem.email}</span>
+                  <span className="text-neutral-500 block">Email Address:</span>
+                  <span className="font-bold text-neutral-900">{selectedItem.email}</span>
                 </div>
                 <div>
-                  <span className="text-neutral-400 block">Phone Number:</span>
-                  <span className="font-bold text-white">
+                  <span className="text-neutral-500 block">Phone Number:</span>
+                  <span className="font-bold text-neutral-900">
                     {selectedItem.countryCode} {selectedItem.contactNumber}
                   </span>
                 </div>
                 {selectedItem.secondaryContactNumber && (
                   <div>
-                    <span className="text-neutral-400 block">Secondary Phone:</span>
-                    <span className="font-bold text-white">
+                    <span className="text-neutral-500 block">Secondary Phone:</span>
+                    <span className="font-bold text-neutral-900">
                       {selectedItem.secondaryCountryCode} {selectedItem.secondaryContactNumber}
                     </span>
                   </div>
@@ -955,15 +955,15 @@ export default function EventRegistrationsAdminPage() {
 
             {/* Family Members & Attendees */}
             {selectedAttendees.length > 0 && (
-              <div className="bg-white/5 rounded-xl p-4 border border-white/5 space-y-3">
+              <div className="bg-neutral-50 rounded-xl p-4 border border-neutral-200 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold uppercase text-neutral-400 tracking-wider flex items-center gap-2">
-                    <Users className="w-4 h-4 text-blue-400" />
+                  <h4 className="text-xs font-bold uppercase text-neutral-500 tracking-wider flex items-center gap-2">
+                    <Users className="w-4 h-4 text-blue-600" />
                     Family Members & Attendees ({selectedAttendees.length})
                   </h4>
-                  <span className="text-xs text-neutral-400">
+                  <span className="text-xs text-neutral-500">
                     Registration Type:{" "}
-                    <strong className="text-white font-bold">
+                    <strong className="text-neutral-900 font-bold">
                       {selectedItem.ticketDetails?.registrationType === "FAMILY"
                         ? "Family Package"
                         : "Individual"}
@@ -971,27 +971,27 @@ export default function EventRegistrationsAdminPage() {
                   </span>
                 </div>
 
-                <div className="divide-y divide-white/5 rounded-lg overflow-hidden border border-white/5 bg-black/30">
+                <div className="divide-y divide-neutral-200 rounded-lg overflow-hidden border border-neutral-200 bg-white">
                   {selectedAttendees.map((att, idx) => (
                     <div
                       key={idx}
                       className="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-6 h-6 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold flex items-center justify-center flex-shrink-0">
+                        <div className="w-6 h-6 rounded-full bg-red-50 border border-red-200 text-[#D32F2F] text-xs font-bold flex items-center justify-center flex-shrink-0">
                           {idx + 1}
                         </div>
                         <div>
-                          <div className="font-bold text-white text-sm flex items-center gap-2">
+                          <div className="font-bold text-neutral-900 text-sm flex items-center gap-2">
                             {att.name}
                             {idx === 0 && (
-                              <span className="text-[10px] font-normal px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">
+                              <span className="text-[10px] font-normal px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-600 border border-neutral-200">
                                 Primary Contact
                               </span>
                             )}
                           </div>
                           {att.categoryLabel && (
-                            <div className="text-[11px] text-neutral-400">
+                            <div className="text-[11px] text-neutral-500">
                               {att.categoryLabel}
                             </div>
                           )}
@@ -1000,22 +1000,22 @@ export default function EventRegistrationsAdminPage() {
 
                       <div className="flex items-center gap-3 text-xs pl-9 sm:pl-0">
                         {att.dateOfBirth ? (
-                          <div className="flex items-center gap-1.5 text-neutral-300 bg-white/5 px-2.5 py-1 rounded-md border border-white/5">
-                            <Calendar className="w-3.5 h-3.5 text-red-400" />
+                          <div className="flex items-center gap-1.5 text-neutral-700 bg-neutral-50 px-2.5 py-1 rounded-md border border-neutral-200">
+                            <Calendar className="w-3.5 h-3.5 text-[#D32F2F]" />
                             <span>
                               DOB:{" "}
-                              <strong className="font-mono text-white">
+                              <strong className="font-mono text-neutral-900">
                                 {att.dateOfBirth}
                               </strong>
                             </span>
                             {typeof att.age === "number" && (
-                              <span className="text-[11px] text-neutral-400">
+                              <span className="text-[11px] text-neutral-500">
                                 (Age: {att.age} yrs)
                               </span>
                             )}
                           </div>
                         ) : (
-                          <span className="text-neutral-500 italic text-xs">
+                          <span className="text-neutral-400 italic text-xs">
                             DOB not recorded
                           </span>
                         )}
@@ -1023,7 +1023,7 @@ export default function EventRegistrationsAdminPage() {
                         {typeof att.price === "number" && (
                           <span
                             className={`font-bold ${
-                              att.price === 0 ? "text-emerald-400" : "text-white"
+                              att.price === 0 ? "text-emerald-600" : "text-neutral-900"
                             }`}
                           >
                             {att.price === 0 ? "FREE" : `$${att.price.toFixed(2)} CAD`}
@@ -1037,15 +1037,15 @@ export default function EventRegistrationsAdminPage() {
             )}
 
             {/* Ticket Breakdown */}
-            <div className="bg-white/5 rounded-xl p-4 border border-white/5 space-y-3">
-              <h4 className="text-xs font-bold uppercase text-neutral-400 tracking-wider flex items-center gap-2">
-                <Ticket className="w-4 h-4 text-amber-400" />
+            <div className="bg-neutral-50 rounded-xl p-4 border border-neutral-200 space-y-3">
+              <h4 className="text-xs font-bold uppercase text-neutral-500 tracking-wider flex items-center gap-2">
+                <Ticket className="w-4 h-4 text-amber-600" />
                 Ticket Breakdown
               </h4>
 
               <div className="space-y-2 text-xs">
                 {selectedItem.ticketDetails?.under5?.quantity > 0 && (
-                  <div className="flex justify-between py-1 border-b border-white/5 text-emerald-400">
+                  <div className="flex justify-between py-1 border-b border-neutral-200 text-emerald-600">
                     <span>
                       Children Under 5 &times; {selectedItem.ticketDetails.under5.quantity}
                     </span>
@@ -1054,84 +1054,84 @@ export default function EventRegistrationsAdminPage() {
                 )}
 
                 {selectedItem.ticketDetails?.child5to10?.quantity > 0 && (
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex justify-between py-1 border-b border-neutral-200">
                     <span>
                       Children (5–10) &times; {selectedItem.ticketDetails.child5to10.quantity}
                     </span>
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-neutral-900">
                       ${Number(selectedItem.ticketDetails.child5to10.subtotal).toFixed(2)} CAD
                     </span>
                   </div>
                 )}
 
                 {selectedItem.ticketDetails?.ages11Plus?.quantity > 0 && (
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex justify-between py-1 border-b border-neutral-200">
                     <span>
                       Ages 11+ &times; {selectedItem.ticketDetails.ages11Plus.quantity}
                     </span>
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-neutral-900">
                       ${Number(selectedItem.ticketDetails.ages11Plus.subtotal).toFixed(2)} CAD
                     </span>
                   </div>
                 )}
 
                 {selectedItem.ticketDetails?.familyOf4?.quantity > 0 && (
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex justify-between py-1 border-b border-neutral-200">
                     <span>
                       Family of 4 &times; {selectedItem.ticketDetails.familyOf4.quantity}
                     </span>
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-neutral-900">
                       ${Number(selectedItem.ticketDetails.familyOf4.subtotal).toFixed(2)} CAD
                     </span>
                   </div>
                 )}
 
                 {selectedItem.ticketDetails?.familyOf5?.quantity > 0 && (
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex justify-between py-1 border-b border-neutral-200">
                     <span>
                       Family of 5 &times; {selectedItem.ticketDetails.familyOf5.quantity}
                     </span>
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-neutral-900">
                       ${Number(selectedItem.ticketDetails.familyOf5.subtotal).toFixed(2)} CAD
                     </span>
                   </div>
                 )}
 
                 {selectedItem.ticketDetails?.individual?.quantity > 0 && (
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex justify-between py-1 border-b border-neutral-200">
                     <span>
                       Individual Ticket &times; {selectedItem.ticketDetails.individual.quantity}
                     </span>
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-neutral-900">
                       ${Number(selectedItem.ticketDetails.individual.subtotal).toFixed(2)} CAD
                     </span>
                   </div>
                 )}
 
                 {selectedItem.ticketDetails?.family?.quantity > 0 && (
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex justify-between py-1 border-b border-neutral-200">
                     <span>
                       Family Package &times; {selectedItem.ticketDetails.family.quantity}
                     </span>
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-neutral-900">
                       ${Number(selectedItem.ticketDetails.family.subtotal).toFixed(2)} CAD
                     </span>
                   </div>
                 )}
 
-                <div className="flex justify-between pt-2 text-neutral-400">
+                <div className="flex justify-between pt-2 text-neutral-600">
                   <span>Tickets Subtotal</span>
                   <span>${Number(selectedItem.subtotal).toFixed(2)} CAD</span>
                 </div>
 
-                <div className="flex justify-between text-neutral-400">
+                <div className="flex justify-between text-neutral-600">
                   <span>Processing Fee (3%)</span>
                   <span>${Number(selectedItem.processingFee).toFixed(2)} CAD</span>
                 </div>
 
-                <div className="flex justify-between pt-2 border-t border-white/10 text-sm font-bold text-white">
+                <div className="flex justify-between pt-2 border-t border-neutral-200 text-sm font-bold text-neutral-900">
                   <span>Total Payable Amount</span>
-                  <span className="text-red-400">
+                  <span className="text-[#D32F2F]">
                     ${Number(selectedItem.totalAmount).toFixed(2)} CAD
                   </span>
                 </div>
@@ -1140,18 +1140,18 @@ export default function EventRegistrationsAdminPage() {
 
             {/* Special Notes */}
             {selectedItem.notes && (
-              <div className="bg-white/5 rounded-xl p-4 border border-white/5 space-y-1">
-                <span className="text-xs font-bold uppercase text-neutral-400 tracking-wider">
+              <div className="bg-neutral-50 rounded-xl p-4 border border-neutral-200 space-y-1">
+                <span className="text-xs font-bold uppercase text-neutral-500 tracking-wider">
                   Special Notes / Dietary Requirements:
                 </span>
-                <p className="text-xs text-white leading-relaxed">{selectedItem.notes}</p>
+                <p className="text-xs text-neutral-800 leading-relaxed">{selectedItem.notes}</p>
               </div>
             )}
 
             {/* Payment & Stripe Identifiers */}
-            <div className="bg-black/30 rounded-xl p-4 border border-white/5 space-y-2 text-[11px] font-mono text-neutral-400">
-              <div className="flex items-center gap-1.5 text-neutral-300 font-bold mb-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="bg-neutral-50 rounded-xl p-4 border border-neutral-200 space-y-2 text-[11px] font-mono text-neutral-600">
+              <div className="flex items-center gap-1.5 text-neutral-800 font-bold mb-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Payment Identifiers</span>
               </div>
               <div className="break-all">
@@ -1167,7 +1167,7 @@ export default function EventRegistrationsAdminPage() {
             </div>
 
             {/* Delete button in modal footer */}
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+            <div className="pt-4 border-t border-neutral-200 flex items-center justify-between">
               <span className="text-xs text-neutral-500">Delete this record?</span>
               <button
                 type="button"
@@ -1176,7 +1176,7 @@ export default function EventRegistrationsAdminPage() {
                   setSelectedItem(null);
                   setItemToDelete(target);
                 }}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 transition cursor-pointer"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#D32F2F] hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete Registration</span>

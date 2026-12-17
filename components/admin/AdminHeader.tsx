@@ -51,22 +51,22 @@ export default function AdminHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-20 flex h-18 items-center justify-between border-b border-white/10 bg-[#0b0b0b]/80 backdrop-blur-xl px-4 sm:px-8">
+      <header className="sticky top-0 z-20 flex h-18 items-center justify-between border-b border-neutral-200 bg-white/95 backdrop-blur-xl px-4 sm:px-8">
         <div className="flex items-center gap-4">
           <button
             onClick={onOpenMobileMenu}
-            className="p-2 -ml-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 lg:hidden transition-colors"
+            className="p-2 -ml-2 rounded-xl text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 lg:hidden transition-colors"
             aria-label="Open sidebar"
           >
             <Menu className="h-6 w-6" />
           </button>
 
           <div>
-            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2.5">
+            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-neutral-900 flex items-center gap-2.5">
               {title}
             </h1>
             {subtitle && (
-              <p className="hidden sm:block text-xs text-neutral-400 font-normal mt-0.5">
+              <p className="hidden sm:block text-xs text-neutral-500 font-normal mt-0.5">
                 {subtitle}
               </p>
             )}
@@ -78,33 +78,33 @@ export default function AdminHeader({
           <div
             className={`hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-semibold uppercase tracking-wider ${
               user?.role === "SUPER_ADMIN"
-                ? "bg-red-950/50 border-red-500/30 text-red-400"
-                : "bg-white/[0.04] border-white/10 text-neutral-300"
+                ? "bg-red-50 border-red-200 text-red-700"
+                : "bg-neutral-100 border-neutral-200 text-neutral-700"
             }`}
           >
             {user?.role === "SUPER_ADMIN" ? (
-              <Crown className="h-3.5 w-3.5 text-red-400" />
+              <Crown className="h-3.5 w-3.5 text-[#D32F2F]" />
             ) : (
-              <ShieldCheck className="h-3.5 w-3.5 text-neutral-400" />
+              <ShieldCheck className="h-3.5 w-3.5 text-neutral-500" />
             )}
             <span>{user?.role ? user.role.replace("_", " ") : "ADMIN"}</span>
           </div>
 
           {/* User Profile Pill & Dropdown */}
-          <div className="relative pl-2 border-l border-white/10" ref={dropdownRef}>
+          <div className="relative pl-2 border-l border-neutral-200" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setProfileDropdownOpen((prev) => !prev)}
-              className="flex items-center gap-2 p-1.5 pr-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 transition-all cursor-pointer group"
+              className="flex items-center gap-2 p-1.5 pr-2.5 rounded-xl bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 hover:border-neutral-300 transition-all cursor-pointer group"
             >
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#D32F2F] to-[#7f1d1d] flex items-center justify-center font-bold text-xs text-white shadow-md shadow-red-950/40">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-[#D32F2F] to-[#7f1d1d] flex items-center justify-center font-bold text-xs text-white shadow-sm shadow-red-600/20">
                 {user?.name ? user.name.charAt(0).toUpperCase() : <User className="h-3.5 w-3.5" />}
               </div>
-              <span className="hidden md:block text-xs font-semibold text-neutral-200 group-hover:text-white max-w-[120px] truncate">
+              <span className="hidden md:block text-xs font-semibold text-neutral-800 group-hover:text-neutral-950 max-w-[120px] truncate">
                 {user?.name || "Admin"}
               </span>
               <ChevronDown
-                className={`h-3.5 w-3.5 text-neutral-400 group-hover:text-white transition-transform duration-200 ${
+                className={`h-3.5 w-3.5 text-neutral-500 group-hover:text-neutral-900 transition-transform duration-200 ${
                   profileDropdownOpen ? "rotate-180" : ""
                 }`}
               />
@@ -112,7 +112,7 @@ export default function AdminHeader({
 
             {/* Profile Dropdown Menu */}
             {profileDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-44 rounded-2xl bg-[#141414] border border-white/10 p-1.5 shadow-2xl shadow-black/80 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150 z-50">
+              <div className="absolute right-0 mt-2 w-44 rounded-2xl bg-white border border-neutral-200 p-1.5 shadow-xl shadow-neutral-900/10 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150 z-50">
                 {/* Profile (Unified Details & Password) */}
                 <button
                   type="button"
@@ -120,9 +120,9 @@ export default function AdminHeader({
                     setProfileDropdownOpen(false);
                     setProfileModalOpen(true);
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-neutral-300 hover:text-white hover:bg-white/10 transition-colors text-left cursor-pointer group"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 transition-colors text-left cursor-pointer group"
                 >
-                  <div className="p-1 rounded-lg bg-white/5 text-neutral-400 group-hover:text-[#D32F2F] group-hover:bg-red-950/30 transition-colors">
+                  <div className="p-1 rounded-lg bg-neutral-100 text-neutral-600 group-hover:text-[#D32F2F] group-hover:bg-red-50 transition-colors">
                     <User className="h-3.5 w-3.5" />
                   </div>
                   <span>Profile</span>
@@ -132,9 +132,9 @@ export default function AdminHeader({
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-red-400 hover:text-red-300 hover:bg-red-950/20 transition-colors text-left cursor-pointer mt-0.5 group"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#D32F2F] hover:text-red-700 hover:bg-red-50 transition-colors text-left cursor-pointer mt-0.5 group"
                 >
-                  <div className="p-1 rounded-lg bg-red-950/30 text-red-400 group-hover:text-red-300 transition-colors">
+                  <div className="p-1 rounded-lg bg-red-50 text-[#D32F2F] group-hover:text-red-700 transition-colors">
                     <LogOut className="h-3.5 w-3.5" />
                   </div>
                   <span>Sign Out</span>

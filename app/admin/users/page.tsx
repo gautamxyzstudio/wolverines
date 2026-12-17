@@ -363,12 +363,12 @@ export default function UsersManagementPage() {
     <div className="space-y-6">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-neutral-900 border border-white/10 text-white text-xs font-semibold shadow-2xl shadow-black/80 animate-in fade-in slide-in-from-bottom-5">
-          <CheckCircle className="h-4 w-4 text-emerald-400 shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-neutral-200 text-neutral-900 text-xs font-semibold shadow-xl shadow-neutral-900/15 animate-in fade-in slide-in-from-bottom-5">
+          <CheckCircle className="h-4 w-4 text-emerald-600 shrink-0" />
           <span>{toastMessage}</span>
           <button
             onClick={() => setToastMessage(null)}
-            className="p-1 rounded-lg text-neutral-400 hover:text-white transition-colors cursor-pointer ml-2"
+            className="p-1 rounded-lg text-neutral-400 hover:text-neutral-900 transition-colors cursor-pointer ml-2"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -378,59 +378,59 @@ export default function UsersManagementPage() {
       {/* Header Cards & Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Users */}
-        <div className="p-5 rounded-2xl bg-[#141414] border border-white/10 flex items-center justify-between shadow-xl">
+        <div className="p-5 rounded-2xl bg-white border border-neutral-200 flex items-center justify-between shadow-sm">
           <div>
-            <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
               Total Users
             </p>
-            <p className="text-2xl font-black text-white mt-1">{users.length}</p>
+            <p className="text-2xl font-black text-neutral-900 mt-1">{users.length}</p>
           </div>
-          <div className="h-11 w-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-neutral-300">
+          <div className="h-11 w-11 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-600">
             <Users className="h-5 w-5" />
           </div>
         </div>
 
         {/* Super Admins */}
-        <div className="p-5 rounded-2xl bg-[#141414] border border-white/10 flex items-center justify-between shadow-xl">
+        <div className="p-5 rounded-2xl bg-white border border-neutral-200 flex items-center justify-between shadow-sm">
           <div>
-            <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
               Super Admins
             </p>
-            <p className="text-2xl font-black text-white mt-1">{superAdminCount}</p>
+            <p className="text-2xl font-black text-neutral-900 mt-1">{superAdminCount}</p>
           </div>
-          <div className="h-11 w-11 rounded-xl bg-red-950/40 border border-red-500/30 flex items-center justify-center text-[#D32F2F]">
+          <div className="h-11 w-11 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-[#D32F2F]">
             <Crown className="h-5 w-5" />
           </div>
         </div>
 
         {/* Regular Admins */}
-        <div className="p-5 rounded-2xl bg-[#141414] border border-white/10 flex items-center justify-between shadow-xl">
+        <div className="p-5 rounded-2xl bg-white border border-neutral-200 flex items-center justify-between shadow-sm">
           <div>
-            <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
               Admins
             </p>
-            <p className="text-2xl font-black text-white mt-1">{adminCount}</p>
+            <p className="text-2xl font-black text-neutral-900 mt-1">{adminCount}</p>
           </div>
-          <div className="h-11 w-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-neutral-300">
+          <div className="h-11 w-11 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-600">
             <ShieldCheck className="h-5 w-5" />
           </div>
         </div>
 
         {/* Blocked Accounts */}
-        <div className="p-5 rounded-2xl bg-[#141414] border border-white/10 flex items-center justify-between shadow-xl">
+        <div className="p-5 rounded-2xl bg-white border border-neutral-200 flex items-center justify-between shadow-sm">
           <div>
-            <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
               Blocked Users
             </p>
-            <p className={`text-2xl font-black mt-1 ${blockedCount > 0 ? "text-amber-400" : "text-white"}`}>
+            <p className={`text-2xl font-black mt-1 ${blockedCount > 0 ? "text-amber-600" : "text-neutral-900"}`}>
               {blockedCount}
             </p>
           </div>
           <div
             className={`h-11 w-11 rounded-xl border flex items-center justify-center ${
               blockedCount > 0
-                ? "bg-amber-950/40 border-amber-500/30 text-amber-400"
-                : "bg-white/[0.04] border-white/10 text-neutral-500"
+                ? "bg-amber-50 border-amber-200 text-amber-600"
+                : "bg-neutral-100 border-neutral-200 text-neutral-400"
             }`}
           >
             <Ban className="h-5 w-5" />
@@ -439,22 +439,22 @@ export default function UsersManagementPage() {
       </div>
 
       {/* Search, Filter & Actions Toolbar */}
-      <div className="p-4 rounded-2xl bg-[#141414] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xl">
+      <div className="p-4 rounded-2xl bg-white border border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
           {/* Search Input */}
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by name or email..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-neutral-500 text-xs focus:outline-none focus:border-[#D32F2F] transition-all"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 placeholder-neutral-400 text-xs focus:bg-white focus:outline-none focus:border-[#D32F2F] transition-all"
             />
           </div>
 
           {/* Role Filter Tabs */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10 w-full sm:w-auto overflow-x-auto">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-neutral-100 border border-neutral-200 w-full sm:w-auto overflow-x-auto">
             {(["ALL", "SUPER_ADMIN", "ADMIN", "BLOCKED"] as const).map((role) => (
               <button
                 key={role}
@@ -464,7 +464,7 @@ export default function UsersManagementPage() {
                     ? role === "BLOCKED"
                       ? "bg-amber-600 text-white shadow-sm"
                       : "bg-[#D32F2F] text-white shadow-sm"
-                    : "text-neutral-400 hover:text-white"
+                    : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
                 {role === "ALL"
@@ -485,14 +485,14 @@ export default function UsersManagementPage() {
             onClick={fetchUsers}
             disabled={isLoading}
             title="Refresh users list"
-            className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-neutral-300 hover:text-white transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-neutral-600 hover:text-neutral-900 transition-colors cursor-pointer"
           >
             <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
           </button>
 
           <button
             onClick={handleOpenCreate}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-md"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D32F2F] hover:bg-[#b71c1c] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-sm"
           >
             <UserPlus className="h-4 w-4" />
             <span>Add User</span>
@@ -501,10 +501,10 @@ export default function UsersManagementPage() {
       </div>
 
       {/* Users Table */}
-      <div className="overflow-hidden rounded-2xl bg-[#141414] border border-white/10 shadow-2xl">
+      <div className="overflow-hidden rounded-2xl bg-white border border-neutral-200 shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-white/10 bg-white/[0.02] text-neutral-400 font-bold uppercase tracking-wider">
+            <thead className="border-b border-neutral-200 bg-neutral-50 text-neutral-600 font-bold uppercase tracking-wider">
               <tr>
                 <th className="py-4 px-6">User</th>
                 <th className="py-4 px-6">Role</th>
@@ -513,19 +513,19 @@ export default function UsersManagementPage() {
                 <th className="py-4 px-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-neutral-100">
               {isLoading && users.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-neutral-400">
+                  <td colSpan={5} className="py-12 text-center text-neutral-500">
                     <Loader2 className="h-6 w-6 animate-spin mx-auto text-[#D32F2F] mb-2" />
                     <span>Loading administrators...</span>
                   </td>
                 </tr>
               ) : filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-neutral-400">
-                    <Users className="h-8 w-8 mx-auto text-neutral-600 mb-2" />
-                    <p className="font-semibold text-white">No administrators found</p>
+                  <td colSpan={5} className="py-12 text-center text-neutral-500">
+                    <Users className="h-8 w-8 mx-auto text-neutral-300 mb-2" />
+                    <p className="font-semibold text-neutral-900">No administrators found</p>
                     <p className="text-[11px] text-neutral-500 mt-1">
                       {searchQuery
                         ? "Try clearing your search query or filters."
@@ -542,32 +542,32 @@ export default function UsersManagementPage() {
                   return (
                     <tr
                       key={user.id}
-                      className="hover:bg-white/[0.02] transition-colors group"
+                      className="hover:bg-neutral-50 transition-colors group"
                     >
                       {/* User Info */}
                       <td className="py-4 px-6">
                         <div className="flex items-center gap-3">
                           <div
-                            className={`h-9 w-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 text-white ${
+                            className={`h-9 w-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
                               isSuper
-                                ? "bg-gradient-to-br from-[#D32F2F] to-[#7f1d1d] border border-red-500/40 shadow-sm"
-                                : "bg-neutral-800 border border-white/10 text-neutral-300"
+                                ? "bg-gradient-to-br from-[#D32F2F] to-[#7f1d1d] border border-red-200 text-white shadow-sm"
+                                : "bg-neutral-100 border border-neutral-200 text-neutral-700"
                             }`}
                           >
                             {user.name ? user.name.charAt(0).toUpperCase() : "U"}
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <p className="font-bold text-white truncate text-sm">
+                              <p className="font-bold text-neutral-900 truncate text-sm">
                                 {user.name}
                               </p>
                               {isCurrent && (
-                                <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-950/50 border border-emerald-500/30 text-emerald-400">
+                                <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700">
                                   You
                                 </span>
                               )}
                             </div>
-                            <p className="text-neutral-400 text-xs truncate mt-0.5">
+                            <p className="text-neutral-500 text-xs truncate mt-0.5">
                               {user.email}
                             </p>
                           </div>
@@ -577,13 +577,13 @@ export default function UsersManagementPage() {
                       {/* Role Badge */}
                       <td className="py-4 px-6">
                         {isSuper ? (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/60 border border-red-500/30 text-[11px] font-bold text-red-300 uppercase tracking-wider">
-                            <Crown className="h-3.5 w-3.5 text-red-400" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-[11px] font-bold text-[#D32F2F] uppercase tracking-wider">
+                            <Crown className="h-3.5 w-3.5 text-[#D32F2F]" />
                             SUPER ADMIN
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-bold text-neutral-300 uppercase tracking-wider">
-                            <ShieldCheck className="h-3.5 w-3.5 text-neutral-400" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-[11px] font-bold text-neutral-700 uppercase tracking-wider">
+                            <ShieldCheck className="h-3.5 w-3.5 text-neutral-500" />
                             ADMIN
                           </span>
                         )}
@@ -592,12 +592,12 @@ export default function UsersManagementPage() {
                       {/* Status Badge */}
                       <td className="py-4 px-6">
                         {user.blocked ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-950/60 border border-red-500/40 text-[10px] font-bold text-red-400 uppercase tracking-wider">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-50 border border-red-200 text-[10px] font-bold text-[#D32F2F] uppercase tracking-wider">
                             <Ban className="h-3 w-3" />
                             Blocked
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-[10px] font-semibold text-emerald-400 uppercase tracking-wider">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-semibold text-emerald-700 uppercase tracking-wider">
                             <CheckCircle className="h-3 w-3" />
                             Active
                           </span>
@@ -605,9 +605,9 @@ export default function UsersManagementPage() {
                       </td>
 
                       {/* Created Date */}
-                      <td className="py-4 px-6 text-neutral-400">
+                      <td className="py-4 px-6 text-neutral-600">
                         <div className="flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5 text-neutral-500" />
+                          <Calendar className="h-3.5 w-3.5 text-neutral-400" />
                           <span>{formatDate(user.createdAt)}</span>
                         </div>
                       </td>
@@ -628,8 +628,8 @@ export default function UsersManagementPage() {
                             }
                             className={`p-2 rounded-lg transition-colors ${
                               isCurrent || isOtherSuper
-                                ? "text-neutral-600 cursor-not-allowed opacity-30 hover:bg-transparent"
-                                : "text-neutral-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                                ? "text-neutral-300 cursor-not-allowed opacity-50 hover:bg-transparent"
+                                : "text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 cursor-pointer"
                             }`}
                           >
                             <Edit className="h-4 w-4" />
@@ -650,10 +650,10 @@ export default function UsersManagementPage() {
                             }
                             className={`p-2 rounded-lg transition-colors ${
                               isCurrent || isOtherSuper
-                                ? "text-neutral-600 cursor-not-allowed opacity-30 hover:bg-transparent"
+                                ? "text-neutral-300 cursor-not-allowed opacity-50 hover:bg-transparent"
                                 : user.blocked
-                                ? "text-emerald-400 hover:text-emerald-300 hover:bg-emerald-950/30 cursor-pointer"
-                                : "text-neutral-400 hover:text-amber-400 hover:bg-amber-950/30 cursor-pointer"
+                                ? "text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 cursor-pointer"
+                                : "text-neutral-500 hover:text-amber-600 hover:bg-amber-50 cursor-pointer"
                             }`}
                           >
                             {user.blocked ? (
@@ -676,8 +676,8 @@ export default function UsersManagementPage() {
                             }
                             className={`p-2 rounded-lg transition-colors ${
                               isCurrent || isOtherSuper
-                                ? "text-neutral-600 cursor-not-allowed opacity-30 hover:bg-transparent"
-                                : "text-neutral-400 hover:text-[#D32F2F] hover:bg-red-950/30 cursor-pointer"
+                                ? "text-neutral-300 cursor-not-allowed opacity-50 hover:bg-transparent"
+                                : "text-neutral-500 hover:text-[#D32F2F] hover:bg-red-50 cursor-pointer"
                             }`}
                           >
                             <Trash2 className="h-4 w-4" />
@@ -695,9 +695,9 @@ export default function UsersManagementPage() {
 
       {/* Create / Edit Modal */}
       {isFormOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 backdrop-blur-[2px] animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px] animate-in fade-in duration-200">
           <div
-            className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-[#141414] border border-white/15 p-6 sm:p-7 shadow-2xl shadow-black/50 animate-in zoom-in-95 duration-200"
+            className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-white border border-neutral-200 p-6 sm:p-7 shadow-2xl shadow-neutral-900/15 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -705,14 +705,14 @@ export default function UsersManagementPage() {
               type="button"
               onClick={() => setIsFormOpen(false)}
               disabled={isSubmitting}
-              className="absolute top-5 right-5 p-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer z-30"
+              className="absolute top-5 right-5 p-2 rounded-xl text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer z-30"
             >
               <X className="h-4.5 w-4.5" />
             </button>
 
             {/* Modal Header */}
             <div className="flex items-start gap-4 mb-6 pr-10">
-              <div className="h-11 w-11 rounded-2xl bg-red-950/50 border border-red-500/30 flex items-center justify-center text-[#D32F2F] shrink-0">
+              <div className="h-11 w-11 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center text-[#D32F2F] shrink-0">
                 {editingUser ? (
                   <UserCog className="h-5 w-5" />
                 ) : (
@@ -720,10 +720,10 @@ export default function UsersManagementPage() {
                 )}
               </div>
               <div className="pt-0.5">
-                <h3 className="text-xl font-bold text-white tracking-tight">
+                <h3 className="text-xl font-bold text-neutral-900 tracking-tight">
                   {editingUser ? "Edit Administrator" : "Add New Administrator"}
                 </h3>
-                <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
+                <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
                   {editingUser
                     ? "Update administrator account details and system privileges."
                     : "Create a new administrator credential with granular privileges."}
@@ -733,8 +733,8 @@ export default function UsersManagementPage() {
 
             {/* Error Banner */}
             {formError && (
-              <div className="mb-5 p-3.5 rounded-xl bg-red-950/50 border border-red-500/40 text-red-300 text-xs font-medium flex items-center gap-2.5 animate-in fade-in">
-                <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+              <div className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2.5 animate-in fade-in">
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#D32F2F]" />
                 <span>{formError}</span>
               </div>
             )}
@@ -743,11 +743,11 @@ export default function UsersManagementPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Name */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
                   Full Name
                 </label>
-                <div className="relative group rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus-within:border-[#D32F2F] transition-all">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500">
+                <div className="relative group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-neutral-300 focus-within:bg-white focus-within:border-[#D32F2F] transition-all">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400">
                     <UserIcon className="h-4 w-4" />
                   </div>
                   <input
@@ -758,18 +758,18 @@ export default function UsersManagementPage() {
                     }
                     placeholder="e.g. John Doe"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 bg-transparent text-white placeholder-neutral-500 text-sm focus:outline-none"
+                    className="w-full pl-10 pr-4 py-2.5 bg-transparent text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
                   Email Address
                 </label>
-                <div className="relative group rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus-within:border-[#D32F2F] transition-all">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500">
+                <div className="relative group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-neutral-300 focus-within:bg-white focus-within:border-[#D32F2F] transition-all">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400">
                     <Mail className="h-4 w-4" />
                   </div>
                   <input
@@ -780,14 +780,14 @@ export default function UsersManagementPage() {
                     }
                     placeholder="user@example.com"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 bg-transparent text-white placeholder-neutral-500 text-sm focus:outline-none"
+                    className="w-full pl-10 pr-4 py-2.5 bg-transparent text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Role Select */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
                   Role
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -796,23 +796,23 @@ export default function UsersManagementPage() {
                     onClick={() => setFormData({ ...formData, role: "ADMIN" })}
                     className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       formData.role === "ADMIN"
-                        ? "bg-white/[0.08] border-white/30 text-white shadow-sm ring-1 ring-white/20"
-                        : "bg-white/[0.02] border-white/10 text-neutral-400 hover:text-white hover:border-white/20"
+                        ? "bg-neutral-100 border-neutral-400 text-neutral-900 shadow-xs ring-1 ring-neutral-300"
+                        : "bg-neutral-50 border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:border-neutral-300"
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 font-bold text-xs text-white">
+                    <div className="flex items-center gap-2.5 font-bold text-xs text-neutral-900">
                       <div
                         className={`h-6 w-6 rounded-lg flex items-center justify-center transition-colors ${
                           formData.role === "ADMIN"
-                            ? "bg-white/20 text-white"
-                            : "bg-white/5 text-neutral-400"
+                            ? "bg-white text-neutral-900 border border-neutral-200"
+                            : "bg-neutral-200/60 text-neutral-500"
                         }`}
                       >
                         <ShieldCheck className="h-3.5 w-3.5" />
                       </div>
                       <span>Admin</span>
                     </div>
-                    <p className="text-[10px] text-neutral-400 mt-1.5 leading-snug">
+                    <p className="text-[10px] text-neutral-500 mt-1.5 leading-snug">
                       Manages registrations, events, inquiries, blogs & camp pricing.
                     </p>
                   </button>
@@ -822,23 +822,23 @@ export default function UsersManagementPage() {
                     onClick={() => setFormData({ ...formData, role: "SUPER_ADMIN" })}
                     className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                       formData.role === "SUPER_ADMIN"
-                        ? "bg-red-950/60 border-[#D32F2F] text-white shadow-sm ring-1 ring-red-500/40"
-                        : "bg-white/[0.02] border-white/10 text-neutral-400 hover:text-white hover:border-white/20"
+                        ? "bg-red-50 border-[#D32F2F] text-neutral-900 shadow-xs ring-1 ring-red-200"
+                        : "bg-neutral-50 border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:border-neutral-300"
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 font-bold text-xs text-red-400">
+                    <div className="flex items-center gap-2.5 font-bold text-xs text-[#D32F2F]">
                       <div
                         className={`h-6 w-6 rounded-lg flex items-center justify-center transition-colors ${
                           formData.role === "SUPER_ADMIN"
-                            ? "bg-red-500/25 text-[#D32F2F]"
-                            : "bg-white/5 text-neutral-400"
+                            ? "bg-red-100 text-[#D32F2F]"
+                            : "bg-neutral-200/60 text-neutral-500"
                         }`}
                       >
                         <Crown className="h-3.5 w-3.5" />
                       </div>
                       <span>Super Admin</span>
                     </div>
-                    <p className="text-[10px] text-neutral-400 mt-1.5 leading-snug">
+                    <p className="text-[10px] text-neutral-500 mt-1.5 leading-snug">
                       Full system control including managing administrators & users.
                     </p>
                   </button>
@@ -847,11 +847,11 @@ export default function UsersManagementPage() {
 
               {/* Password */}
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
                   {editingUser ? "New Password (optional)" : "Account Password"}
                 </label>
-                <div className="relative group rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 focus-within:border-[#D32F2F] transition-all">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-500">
+                <div className="relative group rounded-xl bg-neutral-50 border border-neutral-200 hover:border-neutral-300 focus-within:bg-white focus-within:border-[#D32F2F] transition-all">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-neutral-400">
                     <Lock className="h-4 w-4" />
                   </div>
                   <input
@@ -866,12 +866,12 @@ export default function UsersManagementPage() {
                         : "Minimum 6 characters"
                     }
                     required={!editingUser}
-                    className="w-full pl-10 pr-11 py-2.5 bg-transparent text-white placeholder-neutral-500 text-sm focus:outline-none"
+                    className="w-full pl-10 pr-11 py-2.5 bg-transparent text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-neutral-500 hover:text-neutral-900 transition-colors cursor-pointer"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4" />
@@ -888,12 +888,12 @@ export default function UsersManagementPage() {
               </div>
 
               {/* Modal Footer Actions */}
-              <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+              <div className="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-neutral-200">
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
                   disabled={isSubmitting}
-                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-400 hover:text-white hover:bg-white/5 border border-white/10 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 border border-neutral-200 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -936,15 +936,15 @@ export default function UsersManagementPage() {
 
       {/* Block / Recover Confirmation Modal */}
       {blockTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/25 backdrop-blur-[2px] animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px] animate-in fade-in duration-200">
           <div
-            className="relative w-full max-w-md overflow-hidden rounded-2xl bg-[#141414] border border-white/10 p-6 shadow-2xl shadow-black/50 animate-in zoom-in-95 duration-200"
+            className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white border border-neutral-200 p-6 shadow-2xl shadow-neutral-900/15 animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setBlockTarget(null)}
               disabled={isBlocking}
-              className="absolute top-4 right-4 p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -953,8 +953,8 @@ export default function UsersManagementPage() {
               <div
                 className={`h-11 w-11 rounded-2xl border flex items-center justify-center shrink-0 ${
                   blockTarget.blocked
-                    ? "bg-emerald-950/40 border-emerald-500/30 text-emerald-400"
-                    : "bg-red-950/40 border-red-500/30 text-[#D32F2F]"
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-600"
+                    : "bg-red-50 border-red-200 text-[#D32F2F]"
                 }`}
               >
                 {blockTarget.blocked ? (
@@ -965,13 +965,13 @@ export default function UsersManagementPage() {
               </div>
 
               <div className="flex-1 pr-4">
-                <h3 className="text-lg font-bold text-white tracking-tight">
+                <h3 className="text-lg font-bold text-neutral-900 tracking-tight">
                   {blockTarget.blocked ? "Recover Administrator" : "Block Administrator"}
                 </h3>
-                <p className="mt-1 text-sm font-semibold text-neutral-300 font-mono break-all">
+                <p className="mt-1 text-sm font-semibold text-neutral-800 font-mono break-all">
                   "{blockTarget.name}" ({blockTarget.email})
                 </p>
-                <p className="mt-2 text-xs text-neutral-400 leading-relaxed">
+                <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
                   {blockTarget.blocked
                     ? "Are you sure you want to unblock this administrator? Their login access will be immediately restored and an email notification will be sent."
                     : "Are you sure you want to block this administrator? They will immediately be prevented from logging in to the admin portal and an email notification will be sent."}
@@ -979,12 +979,12 @@ export default function UsersManagementPage() {
               </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+            <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-neutral-200">
               <button
                 type="button"
                 onClick={() => setBlockTarget(null)}
                 disabled={isBlocking}
-                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-300 hover:text-white hover:bg-white/5 border border-white/10 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 border border-neutral-200 transition-colors cursor-pointer"
               >
                 Cancel
               </button>

@@ -267,8 +267,8 @@ export default function BlogsManagementPage() {
     <div className="space-y-6 animate-in fade-in duration-300">
       {/* Toast Notification */}
       {successToast && (
-        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top-4">
-          <CheckCircle className="h-4 w-4 text-emerald-400 shrink-0" />
+        <div className="fixed top-6 right-6 z-50 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shadow-lg flex items-center gap-2 animate-in slide-in-from-top-4">
+          <CheckCircle className="h-4 w-4 text-emerald-600 shrink-0" />
           {successToast}
         </div>
       )}
@@ -276,13 +276,13 @@ export default function BlogsManagementPage() {
       {/* Top Header & Search */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search blogs by title, slug, publishedDate..."
-            className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-[#141414] border border-white/10 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] transition-all"
+            className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white border border-neutral-200 text-neutral-900 placeholder-neutral-400 text-sm focus:outline-none focus:border-[#D32F2F] focus:ring-1 focus:ring-[#D32F2F] shadow-xs transition-all"
           />
         </div>
 
@@ -290,7 +290,7 @@ export default function BlogsManagementPage() {
           <button
             onClick={fetchBlogs}
             disabled={isLoading}
-            className="p-2.5 rounded-xl bg-[#141414] border border-white/10 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+            className="p-2.5 rounded-xl bg-white border border-neutral-200 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50 shadow-xs transition-colors cursor-pointer"
             title="Refresh blogs"
           >
             <RefreshCw
@@ -300,7 +300,7 @@ export default function BlogsManagementPage() {
 
           <button
             onClick={handleOpenCreate}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-950/50 hover:brightness-110 flex items-center gap-2 transition-all cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-md shadow-red-600/20 hover:brightness-110 flex items-center gap-2 transition-all cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             Write New Blog
@@ -310,19 +310,19 @@ export default function BlogsManagementPage() {
 
       {/* Blogs Grid */}
       {isLoading ? (
-        <div className="py-20 flex flex-col items-center justify-center text-neutral-400">
+        <div className="py-20 flex flex-col items-center justify-center text-neutral-500">
           <Loader2 className="h-8 w-8 animate-spin text-[#D32F2F] mb-3" />
           <p className="text-xs uppercase tracking-wider font-semibold">
             Loading blogs...
           </p>
         </div>
       ) : filteredBlogs.length === 0 ? (
-        <div className="py-20 rounded-3xl bg-[#141414] border border-white/10 text-center text-neutral-500">
-          <FileText className="h-12 w-12 mx-auto text-neutral-600 mb-3" />
-          <h3 className="text-base font-bold text-white">
+        <div className="py-20 rounded-3xl bg-white border border-neutral-200 text-center text-neutral-500 shadow-sm">
+          <FileText className="h-12 w-12 mx-auto text-neutral-300 mb-3" />
+          <h3 className="text-base font-bold text-neutral-900">
             No Blog Posts Found
           </h3>
-          <p className="text-xs text-neutral-400 mt-1 max-w-sm mx-auto">
+          <p className="text-xs text-neutral-500 mt-1 max-w-sm mx-auto">
             {searchQuery
               ? "No articles match your search."
               : "You have not published any blogs yet. Click 'Write New Blog' to create one."}
@@ -333,10 +333,10 @@ export default function BlogsManagementPage() {
           {filteredBlogs.map((blog) => (
             <div
               key={blog.id}
-              className="overflow-hidden rounded-3xl bg-[#141414] border border-white/10 shadow-xl hover:border-white/20 transition-all flex flex-col justify-between group"
+              className="overflow-hidden rounded-3xl bg-white border border-neutral-200 shadow-sm hover:border-neutral-300 hover:shadow-md transition-all flex flex-col justify-between group"
             >
               {/* Featured Image */}
-              <div className="relative h-48 w-full bg-neutral-900 overflow-hidden">
+              <div className="relative h-48 w-full bg-neutral-100 overflow-hidden">
                 {blog.featuredImage ? (
                   <img
                     src={blog.featuredImage}
@@ -344,11 +344,11 @@ export default function BlogsManagementPage() {
                     className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 ) : (
-                  <div className="h-full w-full flex items-center justify-center text-neutral-600">
+                  <div className="h-full w-full flex items-center justify-center text-neutral-400">
                     <FileText className="h-10 w-10" />
                   </div>
                 )}
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-bold text-neutral-200 flex items-center gap-1.5">
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[10px] font-bold text-white flex items-center gap-1.5">
                   <Calendar className="h-3 w-3 text-[#D32F2F]" />
                   {formatDate(blog.date)}
                 </div>
@@ -357,16 +357,16 @@ export default function BlogsManagementPage() {
               {/* Content Body */}
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
-                  <h4 className="text-base font-bold text-white line-clamp-2 leading-snug">
+                  <h4 className="text-base font-bold text-neutral-900 line-clamp-2 leading-snug">
                     {blog.title}
                   </h4>
-                  <p className="text-xs text-neutral-400 line-clamp-2">
+                  <p className="text-xs text-neutral-500 line-clamp-2">
                     {blog.shortDescription ||
                       blog.content?.slice(0, 120) + "..."}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/5 flex items-center justify-between">
+                <div className="pt-4 border-t border-neutral-100 flex items-center justify-between">
                   <div className="text-[11px] font-mono text-neutral-500 truncate max-w-[150px]">
                     /{blog.slug}
                   </div>
@@ -377,21 +377,21 @@ export default function BlogsManagementPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       title="View live blog post"
-                      className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
                     >
                       <Eye className="h-4 w-4" />
                     </a>
                     <button
                       onClick={() => handleOpenEdit(blog)}
                       title="Edit blog post"
-                      className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
                     >
                       <Edit className="h-4 w-4" />
                     </button>
                     <button
                       onClick={() => setDeleteBlog(blog)}
                       title="Delete blog post"
-                      className="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-950/30 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg text-neutral-500 hover:text-[#D32F2F] hover:bg-red-50 transition-colors cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -405,22 +405,22 @@ export default function BlogsManagementPage() {
 
       {/* Create / Edit Modal */}
       {isFormOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/25 backdrop-blur-[2px] overflow-y-auto animate-in fade-in">
-          <div className="relative w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden rounded-3xl bg-[#141414] border border-white/10 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-[2px] overflow-y-auto animate-in fade-in">
+          <div className="relative w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden rounded-3xl bg-white border border-neutral-200 shadow-2xl shadow-neutral-900/15">
             {/* Header */}
-            <div className="shrink-0 flex items-center justify-between px-6 py-5 border-b border-white/10 bg-[#0f0f0f]">
+            <div className="shrink-0 flex items-center justify-between px-6 py-5 border-b border-neutral-200 bg-neutral-50">
               <div>
-                <h3 className="text-xl font-bold text-white tracking-tight">
+                <h3 className="text-xl font-bold text-neutral-900 tracking-tight">
                   {editingBlog ? "Edit Blog" : "New Blog"}
                 </h3>
-                <p className="text-xs text-neutral-400 mt-0.5">
+                <p className="text-xs text-neutral-500 mt-0.5">
                   Publish club articles, match updates, training guides, and
                   community announcements.
                 </p>
               </div>
               <button
                 onClick={() => setIsFormOpen(false)}
-                className="p-1.5 rounded-xl text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl text-neutral-500 hover:text-neutral-900 hover:bg-neutral-200/70 transition-colors cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -433,7 +433,7 @@ export default function BlogsManagementPage() {
               className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 custom-scrollbar"
             >
               {formError && (
-                <div className="p-4 rounded-xl bg-red-950/50 border border-red-500/30 text-red-300 text-xs font-medium">
+                <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
                   {formError}
                 </div>
               )}
@@ -441,7 +441,7 @@ export default function BlogsManagementPage() {
               {/* Title & Slug */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2">
                     Blog Title *
                   </label>
                   <input
@@ -450,12 +450,12 @@ export default function BlogsManagementPage() {
                     onChange={(e) => handleTitleChange(e.target.value)}
                     placeholder="e.g. Wolverines Winter Training Highlights"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#D32F2F] transition-all"
+                    className="w-full px-4 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:bg-white focus:outline-none focus:border-[#D32F2F] transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2">
                     URL Slug *
                   </label>
                   <input
@@ -464,7 +464,7 @@ export default function BlogsManagementPage() {
                     onChange={(e) => setSlug(generateSlug(e.target.value))}
                     placeholder="wolverines-winter-training"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white font-mono text-sm focus:outline-none focus:border-[#D32F2F] transition-all"
+                    className="w-full px-4 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 font-mono text-sm focus:bg-white focus:outline-none focus:border-[#D32F2F] transition-all"
                   />
                 </div>
               </div>
@@ -481,7 +481,7 @@ export default function BlogsManagementPage() {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2">
                     Short Description *
                   </label>
                   <input
@@ -490,19 +490,19 @@ export default function BlogsManagementPage() {
                     onChange={(e) => setShortDescription(e.target.value)}
                     placeholder="Brief 1-2 sentence preview for cards and social shares"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-sm focus:outline-none focus:border-[#D32F2F] transition-all"
+                    className="w-full px-4 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-neutral-900 text-sm focus:bg-white focus:outline-none focus:border-[#D32F2F] transition-all"
                   />
                 </div>
               </div>
 
               {/* Featured Image Upload */}
               <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2">
                   Featured Image {!editingBlog && "*"}
                 </label>
-                <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-dashed border-white/15">
+                <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-neutral-50 border border-dashed border-neutral-300">
                   {imagePreview ? (
-                    <div className="relative h-28 w-44 rounded-xl overflow-hidden bg-neutral-900 border border-white/10 shrink-0">
+                    <div className="relative h-28 w-44 rounded-xl overflow-hidden bg-neutral-100 border border-neutral-200 shrink-0">
                       <img
                         src={imagePreview}
                         alt="Preview"
@@ -510,7 +510,7 @@ export default function BlogsManagementPage() {
                       />
                     </div>
                   ) : (
-                    <div className="h-28 w-44 rounded-xl bg-white/5 border border-white/10 flex flex-col items-center justify-center text-neutral-500 shrink-0">
+                    <div className="h-28 w-44 rounded-xl bg-white border border-neutral-200 flex flex-col items-center justify-center text-neutral-400 shrink-0">
                       <Upload className="h-6 w-6 mb-1" />
                       <span className="text-[10px]">No image selected</span>
                     </div>
@@ -526,7 +526,7 @@ export default function BlogsManagementPage() {
                     />
                     <label
                       htmlFor="featuredImageInput"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-300 shadow-xs text-xs font-semibold cursor-pointer transition-colors"
                     >
                       <Upload className="h-3.5 w-3.5" />
                       {imagePreview ? "Change Image" : "Upload Image"}
@@ -540,7 +540,7 @@ export default function BlogsManagementPage() {
 
               {/* Full Blog Content */}
               <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2">
                   Content *
                 </label>
                 <RichTextEditor
@@ -552,13 +552,13 @@ export default function BlogsManagementPage() {
               </div>
 
               {/* SEO Meta Fields Accordion */}
-              <div className="p-4 rounded-2xl bg-[#0f0f0f] border border-white/5 space-y-4">
-                <p className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
+              <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-4">
+                <p className="text-xs font-bold text-neutral-600 uppercase tracking-wider">
                   SEO & Social Meta Tags (Optional)
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-semibold text-neutral-400 mb-1">
+                    <label className="block text-[11px] font-semibold text-neutral-600 mb-1">
                       Meta Title
                     </label>
                     <input
@@ -566,11 +566,11 @@ export default function BlogsManagementPage() {
                       value={metaTitle}
                       onChange={(e) => setMetaTitle(e.target.value)}
                       placeholder="Custom page title for Google"
-                      className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-[#D32F2F]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-neutral-200 text-neutral-900 text-xs focus:outline-none focus:border-[#D32F2F]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-neutral-400 mb-1">
+                    <label className="block text-[11px] font-semibold text-neutral-600 mb-1">
                       Meta Description
                     </label>
                     <input
@@ -578,7 +578,7 @@ export default function BlogsManagementPage() {
                       value={metaDescription}
                       onChange={(e) => setMetaDescription(e.target.value)}
                       placeholder="Custom search snippet description"
-                      className="w-full px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-[#D32F2F]"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white border border-neutral-200 text-neutral-900 text-xs focus:outline-none focus:border-[#D32F2F]"
                     />
                   </div>
                 </div>
@@ -586,12 +586,12 @@ export default function BlogsManagementPage() {
             </form>
 
             {/* Sticky Modal Footer */}
-            <div className="shrink-0 px-6 py-4 border-t border-white/10 bg-[#0f0f0f] flex items-center justify-end gap-3">
+            <div className="shrink-0 px-6 py-4 border-t border-neutral-200 bg-neutral-50 flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setIsFormOpen(false)}
                 disabled={isSubmitting}
-                className="px-5 py-2.5 rounded-xl text-xs font-semibold text-neutral-300 hover:text-white hover:bg-white/5 border border-white/10 transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-xl text-xs font-semibold text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60 border border-neutral-200 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -599,7 +599,7 @@ export default function BlogsManagementPage() {
                 type="submit"
                 form="blogForm"
                 disabled={isSubmitting}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-950/50 hover:brightness-110 flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#D32F2F] to-[#b91c1c] text-white text-xs font-bold uppercase tracking-wider shadow-md shadow-red-600/20 hover:brightness-110 flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
               >
                 {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 {editingBlog ? "Save Updates" : "Publish Blog"}
